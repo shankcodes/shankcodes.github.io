@@ -212,6 +212,22 @@ ul.points li::marker { color: var(--accent); }
 .sql-error { color: #b42318; font-family: var(--font-mono); font-size: 0.85rem; }
 :root[data-theme="dark"] .sql-error { color: #ff9b8f; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sql-error { color: #ff9b8f; } }
+.sql-more { border-top: 1px solid var(--line); }
+.sql-more summary { cursor: pointer; padding: 14px 16px; font-weight: 600; color: var(--accent); min-height: 44px; }
+.sql-more[open] summary { border-bottom: 1px solid var(--line); }
+.fold { margin-top: 40px; border-top: 1px solid var(--line); }
+.fold > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-block: 16px; font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after { content: "Show"; font-family: var(--font-body); font-size: var(--step--1); font-weight: 600; color: var(--accent); }
+.fold[open] > summary::after { content: "Hide"; }
+.fold .cert-list { margin-top: 0; }
+.award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin-top: 16px; }
+@media (max-width: 760px) { .award-grid { grid-template-columns: minmax(0, 1fr); } }
+.award-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
+.award-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.award-card figcaption { padding: 16px 18px 18px; display: grid; gap: 4px; }
+.award-card h4 { font-family: var(--font-display); font-size: var(--step-1); margin: 0; }
+.award-card p { color: var(--muted); }
 .schema { margin-top: 12px; font-size: var(--step--1); color: var(--muted); }
 .schema code { font-family: var(--font-mono); color: var(--ink); }
 
@@ -297,7 +313,7 @@ footer .wrap { display: grid; gap: 4px; }
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
       <a href="#research">Research</a>
-      <a href="#sql">Query my résumé</a>
+      <a href="#sql">Ask my résumé</a>
       <a href="#skills">Skills</a>
       <a href="#education">Education</a>
       <a href="#analytics">Site analytics</a>
@@ -315,7 +331,7 @@ footer .wrap { display: grid; gap: 4px; }
       <p class="kicker">M.S. Information Systems · University of Cincinnati</p>
       <h1>Sashaank Suresh</h1>
       <dl class="intro">
-        <div><dt>Now</dt><dd>Graduate student at UC's Lindner College of Business (GPA 4.00, graduating December 2027) and a Graduate Teaching Assistant.</dd></div>
+        <div><dt>Now</dt><dd>Graduate student at UC's Lindner College of Business (GPA 4.00, graduating December 2027) and a Graduate Teaching Assistant. Part of the UC team that won <span class="num">1st place</span> at the ERPsim Year-End Cup WEST 2026.</dd></div>
         <div><dt>Before</dt><dd>Nearly 3 years at Psiog Digital on the integration team for a US FinTech client, growing from Graduate Trainee to Senior Software Engineer.</dd></div>
         <div><dt>Results</dt><dd><span class="num">7</span> enterprise data migrations, <span class="num">75%</span> faster data ingestion, <span class="num">15%</span> better data accuracy and <span class="num">55%</span> shorter delivery timelines.</dd></div>
         <div><dt>Next</dt><dd>Summer 2027 internships in data engineering, data analytics, business intelligence, and business or systems analysis.</dd></div>
@@ -329,7 +345,7 @@ footer .wrap { display: grid; gap: 4px; }
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
           LinkedIn <span class="sr-only">(opens in a new tab)</span>
         </a>
-        <a class="btn" href="#sql">Query my résumé in SQL</a>
+        <a class="btn" href="#projects">See my projects</a>
       </div>
     </div>
     <figure class="portrait">
@@ -525,36 +541,38 @@ footer .wrap { display: grid; gap: 4px; }
     </div>
   </section>
 
-  <!-- SQL playground -->
+  <!-- Ask my résumé -->
   <section class="block" id="sql" aria-labelledby="sql-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="sql-h">Query my résumé</h2>
-        <p>My résumé, loaded into a real SQLite database that runs in your browser. Pick a starter query or write your own. Nothing you type leaves this page.</p>
+        <h2 id="sql-h">Ask my résumé a question</h2>
+        <p>Pick a question and get the answer straight from my résumé. Each answer comes from a small database running in your browser, so you can also open the query behind it.</p>
       </div>
       <div class="section-body">
         <div class="sql">
           <div class="sql-bar" role="group" aria-labelledby="starter-label">
-            <span class="lbl" id="starter-label">Starter queries:</span>
-            <button class="chip" type="button" data-q="0">Biggest results</button>
-            <button class="chip" type="button" data-q="1">Career timeline</button>
-            <button class="chip" type="button" data-q="2">Skills by category</button>
-            <button class="chip" type="button" data-q="3">Currently learning</button>
-            <button class="chip" type="button" data-q="4">Research</button>
+            <span class="lbl" id="starter-label">Questions:</span>
+            <button class="chip" type="button" data-q="0" aria-pressed="false">What were his biggest results?</button>
+            <button class="chip" type="button" data-q="1" aria-pressed="false">Where has he worked?</button>
+            <button class="chip" type="button" data-q="2" aria-pressed="false">What tools does he know?</button>
+            <button class="chip" type="button" data-q="4" aria-pressed="false">What awards has he won?</button>
+            <button class="chip" type="button" data-q="3" aria-pressed="false">What is he learning now?</button>
+            <button class="chip" type="button" data-q="5" aria-pressed="false">What has he published?</button>
           </div>
-          <div class="sql-editor">
-            <label for="sql-input">SQL query</label>
-            <textarea id="sql-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-help">SELECT role, metric, value || unit AS result
-FROM achievements
-ORDER BY value DESC;</textarea>
-            <p id="sql-help" class="sql-meta">Press Ctrl+Enter (or ⌘+Enter) to run. Read-only: only SELECT queries.</p>
-            <div class="sql-row">
-              <button class="btn primary" type="button" id="sql-run">Run query</button>
-              <span class="sql-meta" id="sql-meta" aria-live="polite">Database loads when you run your first query.</span>
+          <div class="sql-out" id="sql-out" tabindex="-1" aria-live="polite"><p class="sql-meta">Pick a question above to see the answer.</p></div>
+          <details class="sql-more" id="sql-more">
+            <summary>See the SQL behind the answer, or write your own</summary>
+            <div class="sql-editor">
+              <label for="sql-input">SQL query</label>
+              <textarea id="sql-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="sql-help"></textarea>
+              <p id="sql-help" class="sql-meta">Press Ctrl+Enter (or ⌘+Enter) to run. Read-only: SELECT queries only.</p>
+              <div class="sql-row">
+                <button class="btn primary" type="button" id="sql-run">Run query</button>
+                <span class="sql-meta" id="sql-meta" aria-live="polite"></span>
+              </div>
+              <p class="schema">Tables: <code>experience</code>(org, role, start_date, end_date, location) · <code>achievements</code>(role, metric, value, unit) · <code>skills</code>(category, skill, status) · <code>awards</code>(award, organization, year) · <code>projects</code>(name, year, context, stack) · <code>publications</code>(title, venue, published, accuracy_pct)</p>
             </div>
-            <p class="schema">Tables: <code>experience</code>(org, role, start_date, end_date, location) · <code>achievements</code>(role, metric, value, unit) · <code>skills</code>(category, skill, status) · <code>projects</code>(name, year, context, stack) · <code>publications</code>(title, venue, published, accuracy_pct)</p>
-          </div>
-          <div class="sql-out" id="sql-out" tabindex="-1"></div>
+          </details>
         </div>
       </div>
     </div>
@@ -616,22 +634,37 @@ ORDER BY value DESC;</textarea>
         </div>
 
         <h3 class="sub-h">Awards</h3>
-        <figure class="award">
-          <picture>
-            <source srcset="img/award.webp" type="image/webp">
-            <img src="img/award.jpg" width="1200" height="800" loading="lazy" alt="Sashaank on stage at Psiog Digital's annual awards, holding a trophy beside the presenter, with a screen behind them reading Workplace Energizer Award and his name.">
-          </picture>
-          <figcaption class="award-text">
-            <span class="issuer">Psiog Digital · FY 2024–25</span>
-            <h4>Workplace Energizer Award</h4>
-            <p>Presented at Psiog Digital's annual awards for the 2024–25 financial year.</p>
-          </figcaption>
-        </figure>
+        <div class="award-grid">
+          <figure class="award-card">
+            <picture>
+              <source srcset="img/erpsim-team.webp" type="image/webp">
+              <img src="img/erpsim-team.jpg" width="1400" height="1050" loading="lazy" alt="The winning University of Cincinnati ERPsim team of six standing in front of a red Lindner College of Business backdrop. Sashaank is second from the left, in a striped polo shirt.">
+            </picture>
+            <figcaption>
+              <span class="issuer">ERPsim Lab, HEC Montréal · December 2026</span>
+              <h4>1st place, ERPsim Year-End Cup WEST 2026</h4>
+              <p>Member of the team representing the University of Cincinnati in this SAP-based business simulation competition. I'm second from the left.</p>
+              <a href="docs/ERPsim_Year_End_Cup_2026_Certificate.pdf" target="_blank" rel="noopener" data-track="erpsim-certificate">View certificate <span class="sr-only">(PDF, opens in a new tab)</span></a>
+            </figcaption>
+          </figure>
+          <figure class="award-card">
+            <picture>
+              <source srcset="img/award.webp" type="image/webp">
+              <img src="img/award.jpg" width="1200" height="800" loading="lazy" alt="Sashaank on stage at Psiog Digital's annual awards, holding a trophy beside the presenter, with a screen behind them reading Workplace Energizer Award and his name.">
+            </picture>
+            <figcaption>
+              <span class="issuer">Psiog Digital · FY 2024–25</span>
+              <h4>Workplace Energizer Award</h4>
+              <p>Presented at Psiog Digital's annual awards for the 2024–25 financial year.</p>
+            </figcaption>
+          </figure>
+        </div>
         <ul class="cert-list">
           <li><div><span class="issuer">Institution of Engineers India (IEI)</span>Best Student Award</div><span class="when">2023</span></li>
         </ul>
 
-        <h3 class="sub-h">Certifications &amp; training</h3>
+        <details class="fold">
+          <summary>Certifications &amp; training</summary>
         <ul class="cert-list">
           <li><div><span class="issuer">Databricks</span>Build Data Pipelines with Apache Spark Declarative Pipelines</div><span class="when">2026</span></li>
           <li><div><span class="issuer">Databricks</span>Data Ingestion with Lakeflow Connect</div><span class="when">2026</span></li>
@@ -642,13 +675,16 @@ ORDER BY value DESC;</textarea>
           <li><div><span class="issuer">MathWorks</span>MATLAB Onramp</div><span class="when"></span></li>
         </ul>
         <p class="cert-note">Databricks courses completed during the Databricks Learning Festival.</p>
+        </details>
 
-        <h3 class="sub-h">Beyond work</h3>
+        <details class="fold">
+          <summary>Beyond work</summary>
         <ul class="cert-list">
           <li><div><span class="issuer">Team Evega Racing, SAE eBAJA</span>Crew member, Electric Powertrain Subsystem. Led the cost and finance division for a national electric vehicle competition team that placed Runner-Up in All Terrain Performance.</div><span class="when">2021–22</span></li>
           <li><div><span class="issuer">Rotary International</span>Member Rotarian</div><span class="when">2022–Present</span></li>
           <li><div><span class="issuer">Edgate Technologies Pvt. Ltd.</span>Student Intern</div><span class="when">Apr–May 2021</span></li>
         </ul>
+        </details>
       </div>
     </div>
   </section>
@@ -665,7 +701,7 @@ ORDER BY value DESC;</textarea>
           <div class="kpi"><dt>Visits, all time</dt><dd id="k-total">–</dd></div>
           <div class="kpi"><dt>Last 30 days</dt><dd id="k-month">–</dd></div>
           <div class="kpi"><dt>Last 7 days</dt><dd id="k-week">–</dd></div>
-          <div class="kpi"><dt>SQL queries run here</dt><dd id="k-sql">–</dd></div>
+          <div class="kpi"><dt>Résumé questions asked</dt><dd id="k-sql">–</dd></div>
         </dl>
         <p class="analytics-note" id="kpi-status" aria-live="polite">Loading live counts…</p>
         <div class="panels">
@@ -849,11 +885,12 @@ ORDER BY value DESC;</textarea>
 
   /* ---------- SQL playground ---------- */
   var QUERIES = [
-    "SELECT role, metric, value || unit AS result\nFROM achievements\nORDER BY value DESC;",
-    "SELECT org, role, start_date, end_date\nFROM experience\nORDER BY start_date;",
-    "SELECT category, COUNT(*) AS skills,\n       GROUP_CONCAT(skill, ', ') AS list\nFROM skills\nWHERE status = 'core'\nGROUP BY category\nORDER BY skills DESC;",
-    "SELECT skill, category\nFROM skills\nWHERE status = 'learning';",
-    "SELECT title, venue, published, accuracy_pct\nFROM publications\nORDER BY published DESC;"
+    "SELECT metric AS \"Result\", value || unit AS \"Number\", role AS \"Role\"\nFROM achievements\nORDER BY value DESC;",
+    "SELECT org AS \"Organization\", role AS \"Role\",\n       start_date AS \"From\", end_date AS \"To\"\nFROM experience\nORDER BY start_date DESC;",
+    "SELECT category AS \"Area\", GROUP_CONCAT(skill, ', ') AS \"Tools\"\nFROM skills\nWHERE status = 'core'\nGROUP BY category\nORDER BY COUNT(*) DESC;",
+    "SELECT skill AS \"Skill\", category AS \"Area\"\nFROM skills\nWHERE status = 'learning';",
+    "SELECT award AS \"Award\", organization AS \"From\", year AS \"Year\"\nFROM awards\nORDER BY year DESC;",
+    "SELECT title AS \"Paper\", venue AS \"Published in\", published AS \"Date\",\n       accuracy_pct || '%' AS \"Model accuracy\"\nFROM publications\nORDER BY published DESC;"
   ];
   var SEED = [
     "CREATE TABLE experience (org TEXT, role TEXT, start_date TEXT, end_date TEXT, location TEXT);",
@@ -871,6 +908,8 @@ ORDER BY value DESC;</textarea>
       ["Programming", ["C#",".NET Core","ReactJS","HTML"]]
     ].map(function (g) { return g[1].map(function (s) { return "('" + g[0].replace(/'/g, "''") + "','" + s + "','core')"; }).join(","); }).join(",") +
       ",('Data engineering','Databricks','learning'),('Data engineering','PySpark','learning'),('Data engineering','Lakeflow','learning'),('Data engineering','CI/CD for data pipelines','learning');",
+    "CREATE TABLE awards (award TEXT, organization TEXT, year INTEGER);",
+    "INSERT INTO awards VALUES ('1st place, ERPsim Year-End Cup WEST 2026 (UC team)','ERPsim Lab, HEC Montréal',2026),('Workplace Energizer Award','Psiog Digital',2025),('Best Student Award','Institution of Engineers India (IEI)',2023);",
     "CREATE TABLE projects (name TEXT, year TEXT, context TEXT, stack TEXT);",
     "INSERT INTO projects VALUES ('Automated Parking Location Finder','2026','Graduate course, team of 4','UML, BPMN, n8n, OpenStreetMap, Gmail'),('E-Ritchie','2023-24','Graduate Trainee, Psiog Digital','ReactJS, REST API, Firebase'),('Sweet Sixteen Alliance','2023-24','Graduate Trainee, Psiog Digital','ReactJS, C# .NET, SQL Server');",
     "CREATE TABLE publications (title TEXT, venue TEXT, published TEXT, accuracy_pct REAL);",
@@ -881,13 +920,13 @@ ORDER BY value DESC;</textarea>
   var input = document.getElementById("sql-input"), out = document.getElementById("sql-out"), meta = document.getElementById("sql-meta");
   function loadDb() {
     if (dbPromise) return dbPromise;
-    meta.textContent = "Loading the database…";
+    meta.textContent = "Loading the database…"; out.setAttribute("aria-busy", "true");
     dbPromise = new Promise(function (resolve, reject) {
       var s = document.createElement("script");
       s.src = "vendor/sqljs/sql-wasm.js";
       s.onload = function () {
         window.initSqlJs({ locateFile: function (f) { return "vendor/sqljs/" + f; } }).then(function (SQL) {
-          var db = new SQL.Database(); db.exec(SEED); resolve(db);
+          var db = new SQL.Database(); db.exec(SEED); out.removeAttribute("aria-busy"); resolve(db);
         }, reject);
       };
       s.onerror = function () { reject(new Error("Could not load the SQL engine.")); };
@@ -900,7 +939,7 @@ ORDER BY value DESC;</textarea>
     if (!res.length) { var p = document.createElement("p"); p.textContent = "The query ran but returned no rows."; out.appendChild(p); return 0; }
     var r = res[res.length - 1];
     var table = document.createElement("table");
-    var cap = document.createElement("caption"); cap.textContent = "Query result: " + r.values.length + " row" + (r.values.length === 1 ? "" : "s") + ", " + ms + " ms"; table.appendChild(cap);
+    var cap = document.createElement("caption"); cap.textContent = (currentQ || "Query result") + " · " + r.values.length + " row" + (r.values.length === 1 ? "" : "s"); table.appendChild(cap);
     var thead = document.createElement("thead"), tr = document.createElement("tr");
     r.columns.forEach(function (c) { var th = document.createElement("th"); th.scope = "col"; th.textContent = c; tr.appendChild(th); });
     thead.appendChild(tr); table.appendChild(thead);
@@ -909,7 +948,7 @@ ORDER BY value DESC;</textarea>
     table.appendChild(tb); out.appendChild(table);
     return r.values.length;
   }
-  function run() {
+  function run(auto) {
     var q = input.value.trim();
     if (!/^\s*(select|with)\b/i.test(q) || /\b(insert|update|delete|drop|alter|create|attach|pragma|replace)\b/i.test(q)) {
       out.innerHTML = ""; var e = document.createElement("p"); e.className = "sql-error"; e.textContent = "This playground is read-only. Start your query with SELECT (or WITH)."; out.appendChild(e);
@@ -924,15 +963,25 @@ ORDER BY value DESC;</textarea>
       var ms = Math.max(1, Math.round(performance.now() - t0));
       var n = renderResult(res, ms);
       meta.textContent = "Returned " + n + " row" + (n === 1 ? "" : "s") + " in " + ms + " ms.";
-      logEvent("Ran SQL query (" + n + " rows)");
-      track("sql-query", "SQL query run");
+      if (!auto) { logEvent("Asked: " + (currentQ || "custom SQL query")); track("sql-query", "SQL query run"); }
     }, function (err) { meta.textContent = err.message + " Please refresh and try again."; });
   }
-  document.getElementById("sql-run").addEventListener("click", run);
-  input.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); run(); } });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-q]"), function (b) {
-    b.addEventListener("click", function () { input.value = QUERIES[+b.getAttribute("data-q")]; run(); });
-  });
+  input.addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); currentQ = ""; run(); } });
+  var qBtns = Array.prototype.slice.call(document.querySelectorAll("[data-q]"));
+  var currentQ = "";
+  function ask(b) {
+    qBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+    currentQ = b.textContent; input.value = QUERIES[+b.getAttribute("data-q")]; run();
+  }
+  qBtns.forEach(function (b) { b.addEventListener("click", function () { ask(b); }); });
+  document.getElementById("sql-run").addEventListener("click", function () { currentQ = ""; qBtns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); }); run(); });
+  input.value = QUERIES[0];
+  if ("IntersectionObserver" in window) {
+    var sqlIo = new IntersectionObserver(function (en) {
+      if (en[0].isIntersecting) { sqlIo.disconnect(); if (!currentQ && out.querySelector("table") === null) { var first = qBtns[0]; qBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === first ? "true" : "false"); }); currentQ = first.textContent; run(true); } }
+    }, { rootMargin: "0px 0px -30% 0px" });
+    sqlIo.observe(document.getElementById("sql"));
+  }
 
   /* ---------- Public analytics (GoatCounter visitor counter) ---------- */
   var GC = "https://shankcodes.goatcounter.com/counter/";
