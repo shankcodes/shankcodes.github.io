@@ -1,25 +1,24 @@
 # Sashaank Suresh – Portfolio
 
-Personal portfolio site. Plain HTML/CSS/JS, no build step.
+Personal portfolio site. Plain HTML/CSS/JS, no build step. Live at https://shankcodes.github.io
 
 ## Files
-- `index.html` – the whole site (styles and script are inline)
-- `resume.pdf` – opened by the **View resume** button. Replace it with your latest Overleaf export (keep the name `resume.pdf`).
-- `404.html` – friendly page for broken links
-- `.nojekyll` – tells GitHub Pages to serve files as-is
+- `index.html` – the site (styles and script inline)
+- `admin.html` – private analytics dashboard (shows nothing until you enter your GoatCounter API key)
+- `resume.pdf` – opened by the **View résumé** button. Replace it with your latest export (keep the name).
+- `img/` – portrait and award photos
+- `vendor/sqljs/` – SQLite engine for the "Query my résumé" section (sql.js, MIT licence)
+- `404.html`, `robots.txt`, `sitemap.xml`, `.nojekyll` – housekeeping for GitHub Pages
 
-## Publish on GitHub Pages
-1. Create a new **public** repository on GitHub.
-   - Name it `<your-username>.github.io` to get the URL `https://<your-username>.github.io`
-   - Any other name (e.g. `portfolio`) gives `https://<your-username>.github.io/portfolio`
-2. Upload `index.html`, `resume.pdf`, `404.html`, `.nojekyll`, and this README to the repository root
-   (**Add file → Upload files**, then **Commit changes**).
-3. Go to **Settings → Pages**. Under **Build and deployment**, set **Source** to *Deploy from a branch*,
-   pick branch `main` and folder `/ (root)`, then **Save**.
-4. Wait 1–2 minutes and open the URL shown on that page.
+## Turn on visit counting (GoatCounter, free, no cookies)
+1. Sign up at https://www.goatcounter.com/signup and choose the code **shankcodes**
+   (the site already points to `shankcodes.goatcounter.com`).
+2. In GoatCounter go to **Settings** and tick **"Allow adding visitor counts on your website"**, then save.
+   This powers the public *Site analytics* section.
+3. For the admin page: your username (top right) → **API** → **New API key**, tick only
+   **Read statistics**, and save. Open `https://shankcodes.github.io/admin.html` and paste the key.
 
-## Updating
-Edit `index.html` (or replace `resume.pdf`), commit, and GitHub Pages redeploys automatically.
-
-## Tip
-Windows hides files that start with a dot. If `.nojekyll` doesn't show up in the upload dialog, create it on GitHub instead: **Add file → Create new file**, name it `.nojekyll`, leave it empty, and commit.
+## Publish or update
+Upload every file and folder to the root of the `shankcodes.github.io` repository
+(**Add file → Upload files**, drag the whole unzipped folder contents in, then **Commit changes**).
+GitHub Pages redeploys automatically in 1–2 minutes.
