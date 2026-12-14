@@ -16,7 +16,7 @@
 <link rel="canonical" href="https://shankcodes.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231c4f9c'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ESS%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Sashaank Suresh","url":"https://shankcodes.github.io/","image":"https://shankcodes.github.io/img/portrait.jpg","jobTitle":"M.S. Information Systems student","email":"mailto:sureshs8@mail.uc.edu","address":{"@type":"PostalAddress","addressLocality":"Cincinnati","addressRegion":"OH","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},{"@type":"CollegeOrUniversity","name":"Sri Sai Ram Engineering College"}],"sameAs":["https://www.linkedin.com/in/sashaanksuresh/"],"knowsAbout":["Data engineering","Data analytics","Business intelligence","ETL/ELT","SQL","Python","Data integration","Power BI","Boomi"]}
+{"@context":"https://schema.org","@type":"Person","name":"Sashaank Suresh","url":"https://shankcodes.github.io/","image":"https://shankcodes.github.io/img/portrait.jpg","jobTitle":"M.S. Information Systems student","email":["mailto:sureshs8@mail.uc.edu","mailto:sashaanksuresh@gmail.com"],"address":{"@type":"PostalAddress","addressLocality":"Cincinnati","addressRegion":"OH","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},{"@type":"CollegeOrUniversity","name":"Sri Sai Ram Engineering College"}],"sameAs":["https://www.linkedin.com/in/sashaanksuresh/"],"knowsAbout":["Data engineering","Data analytics","Business intelligence","ETL/ELT","SQL","Python","Data integration","Power BI","Boomi"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,6 +246,8 @@ ul.points li::marker { color: var(--accent); }
 .edu .facts { margin-top: 10px; display: grid; gap: 4px; font-size: 0.95rem; }
 .edu .label { font-weight: 600; display: block; margin-top: 10px; }
 .sub-h { font-size: var(--step-2); margin-top: 48px; }
+.aff { display: flex; align-items: center; gap: 12px; }
+.aff-logo { width: 40px; height: 40px; object-fit: contain; flex: none; }
 .cert-list { list-style: none; margin: 16px 0 0; padding: 0; border-top: 1px solid var(--line); }
 .cert-list li { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line); }
 .issuer { font-size: 0.85rem; color: var(--accent); font-weight: 600; display: block; }
@@ -289,12 +291,14 @@ ul.points li::marker { color: var(--accent); }
 .contact-rows { margin-top: 24px; display: grid; gap: 10px; }
 .contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .contact-row code { font-family: var(--font-mono); font-size: 0.95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 9px 10px; user-select: all; word-break: break-all; }
+.email-label { font-size: var(--step--1); color: var(--muted); min-width: 5.5rem; }
+.contact-row code { min-width: 17rem; }
 .copy-status { font-size: var(--step--1); color: var(--ok); min-height: 1.4em; }
 footer { padding-block: 24px 40px; color: var(--muted); font-size: var(--step--1); border-top: 1px solid var(--line); }
 footer .wrap { display: grid; gap: 4px; }
 
 @media print {
-  .topbar, .icon-btn, .actions, .skip, .lens, #sql, #analytics, #copy-email { display: none !important; }
+  .topbar, .icon-btn, .actions, .skip, .lens, #sql, #analytics, #leader, #feedback, .copy-btn { display: none !important; }
   body { background: #fff; color: #000; font-size: 11pt; }
   section.block { padding-block: 18px; }
   .project, .pipeline, .award { break-inside: avoid; }
@@ -346,6 +350,48 @@ details.more { margin-top: 12px; }
 details.more > summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 36px; padding-block: 6px; }
 details.more .pubs { margin-top: 12px; }
 
+/* AI answer */
+.ai-answer { border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; }
+.ai-label { font-size: var(--step--1); font-weight: 600; color: var(--accent); margin-bottom: 4px; }
+
+/* Leadership quiz */
+.quiz { display: grid; gap: 16px; }
+.q { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 16px 18px; margin: 0; min-width: 0; }
+.q legend { font-family: var(--font-display); font-weight: 700; font-size: var(--step-1); padding: 0 6px; }
+.q-no { display: block; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 400; color: var(--muted); }
+.opt { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; cursor: pointer; margin-top: 6px; border: 1px solid transparent; }
+.opt:hover { background: var(--accent-soft); }
+.opt input { margin-top: 5px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.quiz-result { margin-top: 20px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--signal); border-radius: var(--radius); padding: 22px 24px; }
+.quiz-result h3 { font-size: var(--step-3); font-weight: 800; }
+.quiz-result p { margin-top: 8px; max-width: 46em; }
+.quiz-story { color: var(--muted); }
+
+/* Feedback */
+.fb { display: grid; gap: 16px; max-width: 44rem; }
+.fb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 600px) { .fb-grid { grid-template-columns: minmax(0, 1fr); } }
+.field { display: grid; gap: 6px; }
+.field label, .stars legend { font-weight: 600; }
+.opt-tag { font-weight: 400; color: var(--muted); }
+.fb input[type="text"], .fb select, .fb textarea { font: inherit; min-height: 44px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.fb textarea { min-height: 130px; resize: vertical; }
+.stars { border: 0; margin: 0; padding: 0; }
+.star-row { display: flex; gap: 8px; margin-top: 8px; }
+.star-row label { position: relative; }
+.star-row input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.star-row span { display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 700; }
+.star-row input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.star-row input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.fb-status { min-height: 1.4em; }
+.fb-status.ok { color: var(--ok); }
+.fb-status.err { color: #b42318; }
+:root[data-theme="dark"] .fb-status.err { color: #ff9b8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .fb-status.err { color: #ff9b8f; } }
+
 /* Testimonial */
 .testimonial { margin: 28px 0 0; padding: 24px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--signal); border-radius: var(--radius); max-width: 48rem; }
 .testimonial blockquote { margin: 0; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.5; font-weight: 500; }
@@ -375,8 +421,10 @@ details.more .pubs { margin-top: 12px; }
     <nav class="nav" aria-label="Sections">
       <a href="#journey">My journey</a>
       <a href="#sql">Ask my résumé</a>
+      <a href="#leader">Free guide</a>
       <a href="#skills">Skills</a>
       <a href="#analytics">Site analytics</a>
+      <a href="#feedback">Feedback</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
@@ -628,6 +676,7 @@ details.more .pubs { margin-top: 12px; }
               </article>
             </div>
             <p class="aside">On the side I'm completing Databricks courses on Spark declarative pipelines, Lakeflow Connect, Lakeflow Jobs and DevOps for data engineering.</p>
+            <p class="aside">Outside work and class, I'm a Rotarian: a member of Rotary International since June 2022. Community service gives me real-world experience beyond the office and connections with people outside tech.</p>
           </div>
         </li>
 
@@ -653,7 +702,7 @@ details.more .pubs { margin-top: 12px; }
     <div class="wrap">
       <div class="section-head">
         <h2 id="sql-h">Ask my résumé a question</h2>
-        <p>Type a question in plain English, or pick one below. Your question is matched to a query on a small database of my résumé that runs in your browser. Nothing you type is sent anywhere.</p>
+        <p id="ask-desc">Type a question in plain English, or pick one below. Typed questions are answered by Google's Gemini AI using only the facts on my résumé, with the matching data shown underneath. Please don't include personal information.</p>
       </div>
       <div class="section-body">
         <div class="sql">
@@ -692,6 +741,62 @@ details.more .pubs { margin-top: 12px; }
     </div>
   </section>
 
+  <!-- Giveaway: Becoming a young leader -->
+  <section class="block" id="leader" aria-labelledby="leader-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="leader-h">Becoming a young leader</h2>
+        <p>A free gift for visitors. Answer four quick questions to find your leadership style, then download my short guide, <em>Becoming a Young Leader</em>: ten lessons from my first years leading, each with one thing you can try this week.</p>
+      </div>
+      <div class="section-body">
+        <form class="quiz" id="quiz" novalidate>
+            <fieldset class="q">
+              <legend><span class="q-no">1 of 4</span> A deadline is a week away and the team is behind. What do you do first?</legend>
+              <label class="opt"><input type="radio" name="q1" value="B" required> <span>Fix the process: agree on one way to build and review the work</span></label>
+              <label class="opt"><input type="radio" name="q1" value="O" required> <span>Take the hardest piece myself and see it through</span></label>
+              <label class="opt"><input type="radio" name="q1" value="T" required> <span>Sit down with the client to confirm what really has to ship</span></label>
+              <label class="opt"><input type="radio" name="q1" value="E" required> <span>Get everyone together and reset the team's energy</span></label>
+            </fieldset>
+            <fieldset class="q">
+              <legend><span class="q-no">2 of 4</span> A teammate keeps getting stuck on the same kind of problem.</legend>
+              <label class="opt"><input type="radio" name="q2" value="B" required> <span>Write a checklist or template so it doesn't happen again</span></label>
+              <label class="opt"><input type="radio" name="q2" value="O" required> <span>Pair with them on the next one until it's solved</span></label>
+              <label class="opt"><input type="radio" name="q2" value="T" required> <span>Check what they think the requirement is; it may be unclear</span></label>
+              <label class="opt"><input type="radio" name="q2" value="E" required> <span>Encourage them and celebrate their next small win</span></label>
+            </fieldset>
+            <fieldset class="q">
+              <legend><span class="q-no">3 of 4</span> Something breaks the night before a go-live.</legend>
+              <label class="opt"><input type="radio" name="q3" value="B" required> <span>Trace it to the root cause and add a check so it can't happen again</span></label>
+              <label class="opt"><input type="radio" name="q3" value="O" required> <span>Stay on it until it's fixed, however long it takes</span></label>
+              <label class="opt"><input type="radio" name="q3" value="T" required> <span>Keep stakeholders updated on impact and timing while it's fixed</span></label>
+              <label class="opt"><input type="radio" name="q3" value="E" required> <span>Rally the team and split the work so nobody is alone</span></label>
+            </fieldset>
+            <fieldset class="q">
+              <legend><span class="q-no">4 of 4</span> What do you most want people to say about your team?</legend>
+              <label class="opt"><input type="radio" name="q4" value="B" required> <span>“Their work is consistent and reliable.”</span></label>
+              <label class="opt"><input type="radio" name="q4" value="O" required> <span>“When it matters, they deliver.”</span></label>
+              <label class="opt"><input type="radio" name="q4" value="T" required> <span>“They actually understand what we need.”</span></label>
+              <label class="opt"><input type="radio" name="q4" value="E" required> <span>“They're the team everyone wants to join.”</span></label>
+            </fieldset>
+            <div class="row-actions">
+              <button class="btn primary" type="submit">See my leadership style</button>
+              <p class="sql-meta" id="quiz-msg" aria-live="polite"></p>
+            </div>
+        </form>
+        <div class="quiz-result" id="quiz-result" tabindex="-1" hidden>
+          <p class="ai-label">Your leadership style</p>
+          <h3 id="quiz-style"></h3>
+          <p id="quiz-desc"></p>
+          <p class="quiz-story" id="quiz-story"></p>
+          <div class="actions">
+            <a class="btn primary" href="docs/Becoming_a_Young_Leader_Sashaank_Suresh.pdf" download data-track="guide-download">Download the free guide <span class="sr-only">(PDF, 2 pages)</span></a>
+            <button class="btn" type="button" id="quiz-again">Take it again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Skills -->
   <section class="block" id="skills" aria-labelledby="skills-h">
     <div class="wrap">
@@ -725,6 +830,12 @@ details.more .pubs { margin-top: 12px; }
           </ul>
           <p class="cert-note">Databricks courses completed during the Databricks Learning Festival.</p>
         </details>
+        <details class="fold" open>
+          <summary>Affiliations</summary>
+          <ul class="cert-list aff-list">
+            <li><div class="aff"><img class="aff-logo" src="img/rotary-logo.png" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"><div><span class="issuer">Rotary International</span>Member</div></div><span class="when">Since June 2022</span></li>
+          </ul>
+        </details>
       </div>
     </div>
   </section>
@@ -755,13 +866,45 @@ details.more .pubs { margin-top: 12px; }
             <p class="hint">Live from this tab only.</p>
             <div class="visit-stats">
               <div><b id="v-time">0:00</b><span>time on page</span></div>
-              <div><b id="v-sections">0/10</b><span>parts seen</span></div>
+              <div><b id="v-sections">0/12</b><span>parts seen</span></div>
               <div><b id="v-actions">0</b><span>interactions</span></div>
             </div>
             <ul class="seen" id="v-seen" aria-label="Parts of the page you have seen"></ul>
             <ol class="log" id="v-log" aria-label="Recent events in your visit"></ol>
           </div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section class="block" id="feedback" aria-labelledby="feedback-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="feedback-h">Leave feedback</h2>
+        <p>What worked, what didn't, or what you'd want to see? Your note goes privately to me. Name and role are optional.</p>
+      </div>
+      <div class="section-body">
+        <form class="fb" id="fb-form" novalidate>
+          <div class="fb-grid">
+            <div class="field"><label for="fb-name">Name <span class="opt-tag">(optional)</span></label><input id="fb-name" name="name" type="text" maxlength="80" autocomplete="name"></div>
+            <div class="field"><label for="fb-role">You are <span class="opt-tag">(optional)</span></label>
+              <select id="fb-role" name="role"><option value="">Prefer not to say</option><option>Recruiter</option><option>Hiring manager</option><option>Engineer or analyst</option><option>Student</option><option>Other</option></select></div>
+          </div>
+          <fieldset class="stars">
+            <legend>How would you rate this portfolio? <span class="opt-tag">(optional)</span></legend>
+            <div class="star-row">
+              <label><input type="radio" name="rating" value="1"> <span>1</span></label>
+              <label><input type="radio" name="rating" value="2"> <span>2</span></label>
+              <label><input type="radio" name="rating" value="3"> <span>3</span></label>
+              <label><input type="radio" name="rating" value="4"> <span>4</span></label>
+              <label><input type="radio" name="rating" value="5"> <span>5</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="fb-msg">Your feedback</label><textarea id="fb-msg" name="message" maxlength="1000" required aria-describedby="fb-count"></textarea><p class="sql-meta" id="fb-count">0 / 1000</p></div>
+          <div class="hp" aria-hidden="true"><label for="fb-website">Website</label><input id="fb-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="row-actions"><button class="btn primary" type="submit">Send feedback</button><p class="fb-status" id="fb-status" role="status" aria-live="polite"></p></div>
+        </form>
       </div>
     </div>
   </section>
@@ -773,9 +916,16 @@ details.more .pubs { margin-top: 12px; }
       <p class="sub">I'm looking for Summer 2027 internships in data engineering, data analytics, business intelligence, and business or systems analysis. I'm available full time from May to August 2027 and open to relocating. Email is the fastest way to reach me.</p>
       <div class="contact-rows">
         <div class="contact-row">
+          <span class="email-label">University</span>
           <code id="email-text">sureshs8@mail.uc.edu</code>
-          <button class="btn" id="copy-email" type="button">Copy email</button>
-          <a class="btn" href="mailto:sureshs8@mail.uc.edu" data-track="email-open">Open in mail app</a>
+          <button class="btn copy-btn" type="button" data-copy="email-text" aria-label="Copy university email">Copy</button>
+          <a class="btn" href="mailto:sureshs8@mail.uc.edu" data-track="email-open" aria-label="Email sureshs8@mail.uc.edu in your mail app">Open in mail app</a>
+        </div>
+        <div class="contact-row">
+          <span class="email-label">Personal</span>
+          <code id="email-text-2">sashaanksuresh@gmail.com</code>
+          <button class="btn copy-btn" type="button" data-copy="email-text-2" aria-label="Copy personal email">Copy</button>
+          <a class="btn" href="mailto:sashaanksuresh@gmail.com" data-track="email-open" aria-label="Email sashaanksuresh@gmail.com in your mail app">Open in mail app</a>
         </div>
         <div class="contact-row">
           <a class="btn" href="https://www.linkedin.com/in/sashaanksuresh/" target="_blank" rel="noopener" data-track="linkedin-open">linkedin.com/in/sashaanksuresh <span class="sr-only">(opens in a new tab)</span></a>
@@ -789,7 +939,7 @@ details.more .pubs { margin-top: 12px; }
 <footer>
   <div class="wrap">
     <p>© 2026 Sashaank Suresh · Cincinnati, OH · Updated December 2026</p>
-    <p>Built by hand in HTML, CSS and JavaScript. Visits counted with GoatCounter (no cookies). Résumé questions run on sql.js.</p>
+    <p>Built by hand in HTML, CSS and JavaScript. Visits counted with GoatCounter (no cookies). Résumé database runs on sql.js; typed questions are answered by Google Gemini through a Cloudflare Worker.</p>
   </div>
 </footer>
 
@@ -831,7 +981,7 @@ details.more .pubs { margin-top: 12px; }
   }
 
   /* ---------- Your visit ---------- */
-  var SECTIONS = [["ch1", "Ch 1 · Engineering"], ["ch2", "Ch 2 · Learning data"], ["ch3", "Ch 3 · Moving data"], ["ch4", "Ch 4 · Leading"], ["ch5", "Ch 5 · Cincinnati"], ["ch6", "Ch 6 · Next"], ["sql", "Ask my résumé"], ["skills", "Skills"], ["analytics", "Analytics"], ["contact", "Contact"]];
+  var SECTIONS = [["ch1", "Ch 1 · Engineering"], ["ch2", "Ch 2 · Learning data"], ["ch3", "Ch 3 · Moving data"], ["ch4", "Ch 4 · Leading"], ["ch5", "Ch 5 · Cincinnati"], ["ch6", "Ch 6 · Next"], ["sql", "Ask my résumé"], ["leader", "Free guide"], ["skills", "Skills"], ["analytics", "Analytics"], ["feedback", "Feedback"], ["contact", "Contact"]];
   var seen = {}, actions = 0, start = Date.now(), hiddenFor = 0, hiddenAt = null;
   var seenList = document.getElementById("v-seen");
   SECTIONS.forEach(function (s) { var li = document.createElement("li"); li.id = "seen-" + s[0]; li.textContent = s[1]; seenList.appendChild(li); });
@@ -968,13 +1118,14 @@ details.more .pubs { margin-top: 12px; }
   ];
   var LEARNING = ["Databricks","PySpark","Lakeflow","CI/CD for data pipelines"];
   var ABOUT = [
-    ["availability", "I'm available full time from May to August 2027 for a Summer 2027 internship, I'm open to relocating, and I graduate in December 2027."],
-    ["roles", "I'm looking for internships in data engineering, data analytics, business intelligence, and business or systems analysis."],
-    ["contact", "Email sureshs8@mail.uc.edu or connect on LinkedIn at linkedin.com/in/sashaanksuresh."],
-    ["location", "I'm based in Cincinnati, Ohio, and open to relocating for the right role."],
-    ["leadership", "As a Senior Software Engineer at Psiog Digital I led a pod of integration developers, standardized development and code review practices, and cut delivery timelines by 55%."],
-    ["authorization", "I'm happy to talk through work authorization directly. Please email me at sureshs8@mail.uc.edu."],
-    ["hello", "Hi! Ask me about my skills, experience, results, awards, education, projects or availability."]
+    ["availability", "Sashaank is available full time from May to August 2027 for a Summer 2027 internship, is open to relocating, and graduates in December 2027."],
+    ["roles", "Sashaank is looking for internships in data engineering, data analytics, business intelligence, and business or systems analysis."],
+    ["contact", "Email Sashaank at sureshs8@mail.uc.edu or sashaanksuresh@gmail.com, or connect on LinkedIn at linkedin.com/in/sashaanksuresh."],
+    ["location", "Sashaank is based in Cincinnati, Ohio, and is open to relocating for the right role."],
+    ["leadership", "As a Senior Software Engineer at Psiog Digital, Sashaank led a pod of integration developers, standardized development and code review practices, and cut delivery timelines by 55%."],
+    ["authorization", "Sashaank is happy to discuss that directly. Please email him at sureshs8@mail.uc.edu."],
+    ["community", "Sashaank is a Rotarian, a member of Rotary International since June 2022. He values community service for the real-world experience and connections it brings."],
+    ["hello", "Hi! Ask about Sashaank's skills, experience, results, awards, education, projects or availability."]
   ];
   var SEED = [
     "CREATE TABLE experience (org TEXT, role TEXT, start_date TEXT, end_date TEXT, location TEXT);",
@@ -995,6 +1146,11 @@ details.more .pubs { margin-top: 12px; }
     "CREATE TABLE publications (title TEXT, venue TEXT, published TEXT, accuracy_pct REAL);",
     "INSERT INTO publications VALUES ('Skin Lesion Classification for Melanoma using ABCD Method','Springer CCIS','2023-04',85.33),('Temporal and Spectral Feature Based Gender Recognition from Audio Signals','IEEE Xplore','2022-01',87);"
   ].join("\n");
+
+  /* ---------- Portfolio API (Cloudflare Worker). Paste your Worker URL here, e.g. "https://portfolio-api.yourname.workers.dev" ---------- */
+  var API_BASE = "https://portfolio-api.sashaanksuresh.workers.dev";
+
+  if (!API_BASE) document.getElementById("ask-desc").textContent = "Type a question in plain English, or pick one below. Your question is matched to a query on a small database of my résumé that runs in your browser. Nothing you type is sent anywhere.";
 
   /* ---------- Plain-English question matcher (runs locally; typed text never leaves the page) ---------- */
   var SKILL_INFO = {};
@@ -1041,20 +1197,21 @@ details.more .pubs { margin-top: 12px; }
     NOT_YET.forEach(function (n) { if (has(q, n[0])) missing.push(n); });
     if (found.length || missing.length) {
       var parts = [];
-      found.forEach(function (sk) { var i = SKILL_INFO[sk]; parts.push(i.status === "core" ? "Yes, " + sk + " is part of my " + i.cat + " toolkit." : sk + " is something I'm learning right now through Databricks courses."); });
-      missing.forEach(function (n) { parts.push(n[1] + " isn't on my résumé yet. " + (/ and |, /.test(n[2]) ? "The closest tools I use are " : "The closest tool I use is ") + n[2] + "."); });
+      found.forEach(function (sk) { var i = SKILL_INFO[sk]; parts.push(i.status === "core" ? "Yes, " + sk + " is part of Sashaank's " + i.cat + " toolkit." : "Sashaank is learning " + sk + " right now through Databricks courses."); });
+      missing.forEach(function (n) { parts.push(n[1] + " isn't on Sashaank's résumé yet. " + (/ and |, /.test(n[2]) ? "The closest tools he uses are " : "The closest tool he uses is ") + n[2] + "."); });
       var list = found.slice();
       missing.forEach(function (n) { n[2].replace(" (currently learning)", "").split(/, | and /).forEach(function (x) { x = x.trim(); if (SKILL_INFO[x] && list.indexOf(x) === -1) list.push(x); }); });
       if (!list.length) return { intro: parts.join(" "), sql: null };
       return { intro: parts.join(" "), sql: "SELECT skill AS \"Skill\", category AS \"Area\",\n       CASE status WHEN 'core' THEN 'Uses it' ELSE 'Learning now' END AS \"Status\"\nFROM skills\nWHERE skill IN (" + sqlList(list) + ");" };
     }
     if (any(q, [" hi ", " hello ", " hey "]) && q.trim().split(" ").length <= 3) return { intro: "", sql: aboutQ("hello") };
-    if (any(q, ["how many year", "how long", "years of", "experience do", "much experience"])) return { intro: "Nearly 3 years of industry experience at Psiog Digital (August 2023 to June 2026), and I've been a Graduate Teaching Assistant at UC since August 2026.", sql: QUERIES[1] };
-    if (any(q, ["gpa", "grade", "cgpa"])) return { intro: "4.00 / 4.00 in my M.S. at UC, and 3.68 / 4.00 in my B.E.", sql: "SELECT degree AS \"Degree\", gpa AS \"GPA\"\nFROM education;" };
+    if (any(q, ["how many year", "how long", "years of", "experience do", "much experience"])) return { intro: "Sashaank has nearly 3 years of industry experience at Psiog Digital (August 2023 to June 2026), and has been a Graduate Teaching Assistant at UC since August 2026.", sql: QUERIES[1] };
+    if (any(q, ["gpa", "grade", "cgpa"])) return { intro: "Sashaank has a 4.00 / 4.00 GPA in his M.S. at UC, and graduated his B.E. with a 3.68 / 4.00.", sql: "SELECT degree AS \"Degree\", gpa AS \"GPA\"\nFROM education;" };
     if (any(q, ["degree", "educat", "school", "universit", "college", "study", "studies", "studying", "master", "graduat", "bachelor"])) return { intro: "", sql: "SELECT degree AS \"Degree\", school AS \"School\", gpa AS \"GPA\", graduation AS \"Graduation\"\nFROM education;" };
     if (any(q, ["available", "availab", "start date", "when can", "relocat", "full time", "full-time", "summer", "intern"])) return { intro: "", sql: aboutQ("availability") };
     if (any(q, ["looking for", "what role", "which role", "target", "interested in", "kind of job", "type of job", "want to"])) return { intro: "", sql: aboutQ("roles") };
     if (any(q, ["contact", "email", "e-mail", "reach", "linkedin", "phone", "get in touch", "hire"])) return { intro: "", sql: aboutQ("contact") };
+    if (any(q, ["rotary", "rotarian", "volunteer", "community", "affiliat", "club", "extracurricular", "outside work", "nonprofit", "non-profit", "social service"])) return { intro: "", sql: aboutQ("community") };
     if (any(q, ["award", " won", " win", "prize", "honor", "honour", "recogni", "erpsim", "competition", "cup"])) return { intro: "", sql: QUERIES[4] };
     if (any(q, ["learning", "learn", "currently", "course", "certif"])) return { intro: "", sql: QUERIES[3] };
     if (any(q, ["publish", "paper", "research", "ieee", "springer", "journal"])) return { intro: "", sql: QUERIES[5] };
@@ -1086,8 +1243,8 @@ details.more .pubs { margin-top: 12px; }
     return dbPromise;
   }
   var currentIntro = "";
-  function renderResult(res, ms) {
-    out.innerHTML = "";
+  function renderResult(res, ms, append) {
+    if (!append) out.innerHTML = "";
     if (currentIntro) { var ip = document.createElement("p"); ip.className = "answer-text"; ip.textContent = currentIntro; out.appendChild(ip); }
     if (!res.length) { if (!currentIntro) { var p = document.createElement("p"); p.textContent = "The query ran but returned no rows."; out.appendChild(p); } return 0; }
     var r = res[res.length - 1];
@@ -1101,7 +1258,7 @@ details.more .pubs { margin-top: 12px; }
     table.appendChild(tb); out.appendChild(table);
     return r.values.length;
   }
-  function run(auto) {
+  function run(auto, note, append) {
     var q = input.value.trim();
     if (!/^\s*(select|with)\b/i.test(q) || /\b(insert|update|delete|drop|alter|create|attach|pragma|replace)\b/i.test(q)) {
       out.innerHTML = ""; var e = document.createElement("p"); e.className = "sql-error"; e.textContent = "This playground is read-only. Start your query with SELECT (or WITH)."; out.appendChild(e);
@@ -1114,7 +1271,8 @@ details.more .pubs { margin-top: 12px; }
         meta.textContent = "Query failed."; logEvent("SQL error"); return;
       }
       var ms = Math.max(1, Math.round(performance.now() - t0));
-      var n = renderResult(res, ms);
+      var n = renderResult(res, ms, append);
+      if (note) addNote(note);
       meta.textContent = "Returned " + n + " row" + (n === 1 ? "" : "s") + " in " + ms + " ms.";
       if (!auto) { logEvent("Asked: " + (currentQ || "custom SQL query")); track("sql-query", "SQL query run"); }
     }, function (err) { meta.textContent = err.message + " Please refresh and try again."; });
@@ -1133,7 +1291,7 @@ details.more .pubs { margin-top: 12px; }
   function showFallback(text) {
     out.innerHTML = "";
     var p = document.createElement("p"); p.className = "answer-text";
-    p.textContent = "I couldn't match that question to my résumé. Try asking about skills, experience, results, awards, education, projects or availability, or email me at sureshs8@mail.uc.edu.";
+    p.textContent = "That question couldn't be matched to Sashaank's résumé. Try asking about skills, experience, results, awards, education, projects or availability, or email him at sureshs8@mail.uc.edu.";
     out.appendChild(p);
     var wrap = document.createElement("div"); wrap.className = "suggest"; wrap.setAttribute("role", "group"); wrap.setAttribute("aria-label", "Suggested questions");
     SUGGEST.forEach(function (sq) { var b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = sq; b.addEventListener("click", function () { askInput.value = sq; askTyped(); }); wrap.appendChild(b); });
@@ -1145,11 +1303,32 @@ details.more .pubs { margin-top: 12px; }
     qBtns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
     var m = interpret(text);
     track("resume-question-typed", "Typed résumé question");
-    if (!m) { showFallback(text); logEvent("Asked an unmatched question"); return; }
-    currentQ = "You asked: " + text.slice(0, 120); currentIntro = m.intro;
-    if (!m.sql) { out.innerHTML = ""; var p = document.createElement("p"); p.className = "answer-text"; p.textContent = m.intro; out.appendChild(p); logEvent("Asked a question"); return; }
-    input.value = m.sql; run();
+    function local(note) {
+      if (!m) { showFallback(text); if (note) addNote(note); logEvent("Asked an unmatched question"); return; }
+      currentQ = "You asked: " + text.slice(0, 120); currentIntro = m.intro;
+      if (!m.sql) { out.innerHTML = ""; var p = document.createElement("p"); p.className = "answer-text"; p.textContent = m.intro; out.appendChild(p); if (note) addNote(note); logEvent("Asked a question"); return; }
+      input.value = m.sql; run(false, note);
+    }
+    if (!API_BASE) { local(); return; }
+    out.innerHTML = ""; var wait = document.createElement("p"); wait.className = "sql-meta"; wait.textContent = "Thinking…"; out.appendChild(wait); out.setAttribute("aria-busy", "true");
+    var ctrl = window.AbortController ? new AbortController() : null; var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 12000);
+    fetch(API_BASE + "/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: text.slice(0, 300) }), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); })
+      .then(function (res) {
+        clearTimeout(timer); out.removeAttribute("aria-busy");
+        if (!res.ok || !res.j.answer) { local(res.status === 429 ? "You've asked a lot of questions, so this answer comes from the simple matcher instead of the AI." : "The AI is unavailable right now, so this answer comes from the simple matcher."); return; }
+        currentQ = "Supporting data from the résumé database"; currentIntro = "";
+        out.innerHTML = "";
+        var box = document.createElement("div"); box.className = "ai-answer";
+        var lab = document.createElement("p"); lab.className = "ai-label"; lab.textContent = "AI answer · based only on Sashaank's résumé";
+        var ans = document.createElement("p"); ans.className = "answer-text"; ans.textContent = res.j.answer;
+        box.appendChild(lab); box.appendChild(ans); out.appendChild(box);
+        logEvent("Asked the AI a question");
+        if (m && m.sql) { input.value = m.sql; run(true, null, true); }
+      })
+      .catch(function () { clearTimeout(timer); out.removeAttribute("aria-busy"); local("The AI is unavailable right now, so this answer comes from the simple matcher."); });
   }
+  function addNote(t) { var n = document.createElement("p"); n.className = "sql-meta"; n.textContent = t; out.appendChild(n); }
   document.getElementById("ask-form").addEventListener("submit", function (e) { e.preventDefault(); askTyped(); });
 
   input.value = QUERIES[0];
@@ -1194,19 +1373,70 @@ details.more .pubs { margin-top: 12px; }
     });
   });
 
+  /* ---------- Leadership quiz ---------- */
+  var STYLES = {
+    B: { name: "The Builder", desc: "You lead by setting standards. You fix the process so the whole team gets faster and more reliable, not just this week but every week.", story: "Sashaank's Builder moment: standardizing development and code review practices in his pod cut delivery timelines by 55%. See Lesson 2 in the guide." },
+    O: { name: "The Owner", desc: "You lead by taking responsibility when it counts. People trust you because when you say you've got it, it gets done.", story: "Sashaank's Owner moment: rebuilding a critical Payment Import over 20+ hours straight kept a customer go-live on schedule. See Lesson 3 in the guide." },
+    T: { name: "The Translator", desc: "You lead by making sure everyone understands each other. You turn fuzzy needs into clear plans before anyone builds the wrong thing.", story: "Sashaank's Translator moment: turning stakeholder requirements into integration rules and validation checks improved data accuracy by 15%. See Lesson 4 in the guide." },
+    E: { name: "The Energizer", desc: "You lead by lifting the people around you. You notice wins, keep morale up in hard stretches, and make the team one people want to join.", story: "Sashaank's Energizer moment: he received Psiog Digital's Workplace Energizer Award for 2024–25, and now teaches 50+ students as a TA. See Lessons 6 and 7 in the guide." }
+  };
+  var quiz = document.getElementById("quiz"), qr = document.getElementById("quiz-result"), qmsg = document.getElementById("quiz-msg");
+  quiz.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var tally = { B: 0, O: 0, T: 0, E: 0 }, missing = 0, firstMissing = null;
+    for (var i = 1; i <= 4; i++) {
+      var c = quiz.querySelector('input[name="q' + i + '"]:checked');
+      if (c) tally[c.value]++; else { missing++; if (!firstMissing) firstMissing = quiz.querySelector('input[name="q' + i + '"]'); }
+    }
+    if (missing) { qmsg.textContent = "Please answer all four questions (" + missing + " left)."; firstMissing.focus(); return; }
+    qmsg.textContent = "";
+    var order = ["B", "O", "T", "E"].sort(function (a, b) { return tally[b] - tally[a]; });
+    var top = STYLES[order[0]];
+    document.getElementById("quiz-style").textContent = top.name + (tally[order[1]] === tally[order[0]] ? ", with a strong streak of " + STYLES[order[1]].name.replace("The ", "") : "");
+    document.getElementById("quiz-desc").textContent = top.desc;
+    document.getElementById("quiz-story").textContent = top.story;
+    qr.hidden = false; qr.focus();
+    logEvent("Leadership quiz: " + top.name);
+    track("quiz-complete", "Leadership quiz completed");
+  });
+  document.getElementById("quiz-again").addEventListener("click", function () { quiz.reset(); qr.hidden = true; quiz.querySelector("input").focus(); });
+
+  /* ---------- Feedback ---------- */
+  var fbForm = document.getElementById("fb-form"), fbStatus = document.getElementById("fb-status"), fbMsg = document.getElementById("fb-msg");
+  fbMsg.addEventListener("input", function () { document.getElementById("fb-count").textContent = fbMsg.value.length + " / 1000"; });
+  fbForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var msg = fbMsg.value.trim();
+    if (msg.length < 3) { fbStatus.className = "fb-status err"; fbStatus.textContent = "Please write a few words of feedback first."; fbMsg.focus(); return; }
+    if (!API_BASE) { fbStatus.className = "fb-status err"; fbStatus.textContent = "Feedback isn't switched on yet. Please email sureshs8@mail.uc.edu instead."; return; }
+    var r = fbForm.querySelector('input[name="rating"]:checked');
+    var btn = fbForm.querySelector('button[type="submit"]'); btn.disabled = true;
+    fbStatus.className = "fb-status"; fbStatus.textContent = "Sending…";
+    fetch(API_BASE + "/feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      name: document.getElementById("fb-name").value, role: document.getElementById("fb-role").value,
+      rating: r ? r.value : 0, message: msg, website: document.getElementById("fb-website").value }) })
+      .then(function (res) {
+        btn.disabled = false;
+        if (res.ok) { fbForm.reset(); document.getElementById("fb-count").textContent = "0 / 1000"; fbStatus.className = "fb-status ok"; fbStatus.textContent = "Thank you! Your feedback was sent."; logEvent("Sent feedback"); track("feedback-sent", "Feedback sent"); }
+        else if (res.status === 429) { fbStatus.className = "fb-status err"; fbStatus.textContent = "You've sent a few notes already. Please try again later, or email sureshs8@mail.uc.edu."; }
+        else { fbStatus.className = "fb-status err"; fbStatus.textContent = "Something went wrong. Please try again, or email sureshs8@mail.uc.edu."; }
+      }).catch(function () { btn.disabled = false; fbStatus.className = "fb-status err"; fbStatus.textContent = "Couldn't reach the server. Please try again, or email sureshs8@mail.uc.edu."; });
+  });
+
   /* ---------- Copy email ---------- */
   var status = document.getElementById("copy-status");
-  document.getElementById("copy-email").addEventListener("click", function () {
-    var text = document.getElementById("email-text").textContent;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) { btn.addEventListener("click", function () {
+    var src = document.getElementById(btn.getAttribute("data-copy"));
+    var text = src.textContent;
     function selectFallback() {
-      var range = document.createRange(); range.selectNodeContents(document.getElementById("email-text"));
+      var range = document.createRange(); range.selectNodeContents(src);
       var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
       status.textContent = "Email selected. Press Ctrl+C or Cmd+C to copy.";
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function () { status.textContent = "Email copied."; logEvent("Copied email"); track("email-copy", "Copied email"); }, selectFallback);
+      navigator.clipboard.writeText(text).then(function () { status.textContent = "Copied " + text + "."; logEvent("Copied email"); track("email-copy", "Copied email"); }, selectFallback);
     } else { selectFallback(); }
-  });
+  }); });
 })();
 </script>
 </body>

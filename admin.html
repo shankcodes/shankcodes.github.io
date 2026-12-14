@@ -176,6 +176,27 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
       <div class="card"><h2>Screen sizes</h2><ul class="bars" id="b-sizes" aria-label="Screen sizes"></ul></div>
     </div>
   </section>
+
+  <section id="fb-view" aria-labelledby="fb-h" style="margin-top:32px">
+    <div class="card">
+      <div class="toolbar" style="margin-bottom:8px">
+        <div><h2 id="fb-h" style="font-size:1.6rem">Visitor feedback</h2><p class="help">Notes sent from the feedback form on your portfolio, newest first.</p></div>
+        <div class="row" id="fb-tools" hidden>
+          <button class="btn" type="button" id="fb-refresh">Refresh</button>
+          <button class="btn" type="button" id="fb-export">Export CSV</button>
+          <button class="btn" type="button" id="fb-forget">Forget token</button>
+        </div>
+      </div>
+      <form id="fb-connect" class="connect" novalidate>
+        <div class="field"><label for="fb-api">Worker URL</label><input id="fb-api" type="text" placeholder="https://portfolio-api.yourname.workers.dev" autocomplete="off" spellcheck="false"></div>
+        <div class="field"><label for="fb-token">Admin token</label><input id="fb-token" type="password" autocomplete="off" spellcheck="false"></div>
+        <div class="row"><input id="fb-remember" type="checkbox"><label for="fb-remember" style="font-weight:500">Remember on this device</label></div>
+        <div class="row"><button class="btn primary" type="submit">Load feedback</button></div>
+      </form>
+      <p class="msg" id="fb-msg" role="status" aria-live="polite"></p>
+      <div id="fb-list" style="overflow-x:auto"></div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -345,6 +366,63 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   window.addEventListener("resize", function () { if (state.daily.length && !$("dash-view").hidden) drawChart(state.daily); });
 
   if (load()) { $("gc-code").value = state.code; showDash(); }
+
+  /* ---------- Visitor feedback (Cloudflare Worker) ---------- */
+  var FKEY = "ss-fb-admin", fb = { api: "", token: "", items: [] };
+  function fbLoad() { try { var o = JSON.parse(localStorage.getItem(FKEY) || sessionStorage.getItem(FKEY) || "null"); if (o) { fb.api = o.api; fb.token = o.token; } } catch (e) {} return !!(fb.api && fb.token); }
+  function fbSave(rem) { var v = JSON.stringify({ api: fb.api, token: fb.token }); try { sessionStorage.setItem(FKEY, v); if (rem) localStorage.setItem(FKEY, v); else localStorage.removeItem(FKEY); } catch (e) {} }
+  function fbForget() { try { localStorage.removeItem(FKEY); sessionStorage.removeItem(FKEY); } catch (e) {} fb.token = ""; }
+  function fbMsg(t, cls) { $("fb-msg").className = "msg" + (cls ? " " + cls : ""); $("fb-msg").textContent = t; }
+  function fbCall(method, path) {
+    return fetch(fb.api.replace(/\/+$/, "") + path, { method: method, headers: { "Authorization": "Bearer " + fb.token } }).then(function (r) {
+      if (r.status === 401) throw new Error("The admin token was rejected.");
+      if (!r.ok) throw new Error("The Worker returned HTTP " + r.status + ".");
+      return r.json();
+    }, function () { throw new Error("Could not reach the Worker. Check the URL."); });
+  }
+  function fbRender() {
+    var box = $("fb-list"); box.innerHTML = "";
+    if (!fb.items.length) { var e = document.createElement("p"); e.className = "empty"; e.textContent = "No feedback yet."; box.appendChild(e); return; }
+    var t = document.createElement("table");
+    t.innerHTML = "<caption class='sr-only'>Visitor feedback</caption><thead><tr><th scope='col'>Date</th><th scope='col'>From</th><th scope='col' class='n'>Rating</th><th scope='col'>Feedback</th><th scope='col'><span class='sr-only'>Actions</span></th></tr></thead><tbody></tbody>";
+    var tb = t.querySelector("tbody");
+    fb.items.forEach(function (it) {
+      var tr = document.createElement("tr");
+      var who = [it.name || "Anonymous", it.role, it.country].filter(Boolean).join(" · ");
+      [new Date(it.ts).toLocaleString(), who, it.rating ? it.rating + " / 5" : "–", it.message].forEach(function (v, i) { var td = document.createElement("td"); if (i === 2) td.className = "n"; td.textContent = v; td.style.whiteSpace = i === 3 ? "pre-wrap" : ""; tr.appendChild(td); });
+      var td = document.createElement("td"); var del = document.createElement("button"); del.className = "btn"; del.type = "button"; del.textContent = "Delete";
+      del.setAttribute("aria-label", "Delete feedback from " + (it.name || "Anonymous") + " on " + new Date(it.ts).toLocaleDateString());
+      del.addEventListener("click", function () {
+        if (!window.confirm("Delete this feedback permanently?")) return;
+        fbCall("DELETE", "/admin/feedback/" + encodeURIComponent(it.id)).then(function () { fb.items = fb.items.filter(function (x) { return x.id !== it.id; }); fbRender(); fbMsg("Deleted.", "ok"); }).catch(function (err) { fbMsg(err.message, "err"); });
+      });
+      td.appendChild(del); tr.appendChild(td); tb.appendChild(tr);
+    });
+    box.appendChild(t);
+  }
+  function fbRefresh() {
+    fbMsg("Loading feedback…");
+    fbCall("GET", "/admin/feedback").then(function (j) {
+      fb.items = j.items || []; $("fb-connect").hidden = true; $("fb-tools").hidden = false;
+      var avg = fb.items.filter(function (x) { return x.rating; }); var a = avg.length ? (avg.reduce(function (s, x) { return s + x.rating; }, 0) / avg.length).toFixed(1) : "–";
+      fbMsg(fb.items.length + " note" + (fb.items.length === 1 ? "" : "s") + " · average rating " + a, "ok"); fbRender();
+    }).catch(function (err) { fbMsg(err.message, "err"); $("fb-connect").hidden = false; $("fb-tools").hidden = true; });
+  }
+  $("fb-connect").addEventListener("submit", function (e) {
+    e.preventDefault();
+    fb.api = $("fb-api").value.trim(); fb.token = $("fb-token").value.trim();
+    if (!/^https:\/\//.test(fb.api) || !fb.token) { fbMsg("Enter the Worker URL (starting with https://) and your admin token.", "err"); return; }
+    fbSave($("fb-remember").checked); $("fb-token").value = ""; fbRefresh();
+  });
+  $("fb-refresh").addEventListener("click", fbRefresh);
+  $("fb-forget").addEventListener("click", function () { fbForget(); fb.items = []; $("fb-list").innerHTML = ""; $("fb-connect").hidden = false; $("fb-tools").hidden = true; fbMsg("Token removed from this browser."); });
+  $("fb-export").addEventListener("click", function () {
+    function q(v) { v = String(v == null ? "" : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+    var lines = ["date,name,role,country,rating,message"].concat(fb.items.map(function (it) { return [it.ts, it.name, it.role, it.country, it.rating, it.message].map(q).join(","); }));
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" })); a.download = "portfolio-feedback-" + new Date().toISOString().slice(0, 10) + ".csv";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  if (fbLoad()) { $("fb-api").value = fb.api; fbRefresh(); }
 })();
 </script>
 </body>
