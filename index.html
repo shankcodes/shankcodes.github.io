@@ -331,7 +331,7 @@ footer .wrap { display: grid; gap: 4px; }
       <p class="kicker">M.S. Information Systems · University of Cincinnati</p>
       <h1>Sashaank Suresh</h1>
       <dl class="intro">
-        <div><dt>Now</dt><dd>Graduate student at UC's Lindner College of Business (GPA 4.00, graduating December 2027) and a Graduate Teaching Assistant. Part of the UC team that won <span class="num">1st place</span> at the ERPsim Year-End Cup WEST 2026.</dd></div>
+        <div><dt>Now</dt><dd>Graduate student at UC's Lindner College of Business (GPA 4.00, graduating December 2027) and a Graduate Teaching Assistant. Part of the UC team that placed <span class="num">1st of 12</span> university teams at the ERPsim Year-End Cup WEST 2026.</dd></div>
         <div><dt>Before</dt><dd>Nearly 3 years at Psiog Digital on the integration team for a US FinTech client, growing from Graduate Trainee to Senior Software Engineer.</dd></div>
         <div><dt>Results</dt><dd><span class="num">7</span> enterprise data migrations, <span class="num">75%</span> faster data ingestion, <span class="num">15%</span> better data accuracy and <span class="num">55%</span> shorter delivery timelines.</dd></div>
         <div><dt>Next</dt><dd>Summer 2027 internships in data engineering, data analytics, business intelligence, and business or systems analysis.</dd></div>
@@ -404,9 +404,9 @@ footer .wrap { display: grid; gap: 4px; }
           <div class="role">
             <div class="role-head"><h4 class="role-title" style="margin:0">Graduate Teaching Assistant</h4><span class="when">Aug 2026 – Present</span></div>
             <ul class="points">
-              <li data-roles="da bi">Teach and support the <em>Digital Technologies in Business</em> course, covering Microsoft Excel, Access, Word, and cloud-based collaboration tools.<span class="match-tag">match</span></li>
-              <li data-roles="da bi ba">Guide <strong>50+</strong> students in data organization, reporting, database fundamentals, and business productivity solutions.<span class="match-tag">match</span></li>
-              <li data-roles="ba">Collaborate with faculty to deliver technology-enabled instruction across business technology coursework.<span class="match-tag">match</span></li>
+              <li data-roles="da bi">Teach Microsoft Excel, Access, and Python to <strong>50+</strong> business students in the <em>Digital Technologies in Business</em> course, covering data organization, reporting, and database basics.<span class="match-tag">match</span></li>
+              <li data-roles="da bi ba">Help students work through problems in spreadsheets, database queries, Python code, and cloud collaboration tools.<span class="match-tag">match</span></li>
+              <li data-roles="ba">Work with faculty to plan and run hands-on technology lessons across the business technology coursework at Lindner.<span class="match-tag">match</span></li>
             </ul>
           </div>
         </div>
@@ -591,7 +591,7 @@ footer .wrap { display: grid; gap: 4px; }
           <div class="skill-row" data-roles="de da bi"><dt>Databases<span class="match-tag">match</span></dt><dd>SQL Server, MySQL, Oracle Autonomous Database</dd></div>
           <div class="skill-row" data-roles="da bi"><dt>Analytics &amp; BI<span class="match-tag">match</span></dt><dd>Power BI, SSRS, Microsoft Excel, Microsoft Access, Pandas, NumPy, Matplotlib, data visualization, exploratory data analysis, statistical analysis</dd></div>
           <div class="skill-row" data-roles="de"><dt>Cloud &amp; integration<span class="match-tag">match</span></dt><dd>Microsoft Azure, Oracle Cloud Infrastructure (OCI), Boomi, REST APIs, API integration, XML, Postman</dd></div>
-          <div class="skill-row" data-roles="ba"><dt>Analysis &amp; modeling<span class="match-tag">match</span></dt><dd>Requirements gathering, source-to-target mapping, UML (use case, class, sequence), BPMN, C4 model, experience modeling, n8n workflow automation</dd></div>
+          <div class="skill-row" data-roles="ba"><dt>Analysis &amp; modeling<span class="match-tag">match</span></dt><dd>Requirements gathering, source-to-target mapping, UML (use case, class, sequence), BPMN, C4 model, experience modeling, n8n workflow automation, SAP business processes (ERPsim)</dd></div>
           <div class="skill-row" data-roles="da"><dt>Machine learning<span class="match-tag">match</span></dt><dd>TensorFlow, Keras, Scikit-learn, CNNs, feature engineering, model training and evaluation, Jupyter Notebook</dd></div>
           <div class="skill-row"><dt>Programming</dt><dd>C#, .NET Core, ReactJS, HTML</dd></div>
           <div class="skill-row" data-roles="de"><dt>Currently learning<span class="match-tag">match</span></dt><dd>Databricks, PySpark, Lakeflow, DevOps and CI/CD for data pipelines</dd></div>
@@ -642,8 +642,8 @@ footer .wrap { display: grid; gap: 4px; }
             </picture>
             <figcaption>
               <span class="issuer">ERPsim Lab, HEC Montréal · December 2026</span>
-              <h4>1st place, ERPsim Year-End Cup WEST 2026</h4>
-              <p>Member of the team representing the University of Cincinnati in this SAP-based business simulation competition. I'm second from the left.</p>
+              <h4>1st of 12 teams, ERPsim Year-End Cup WEST 2026</h4>
+              <p>Our University of Cincinnati team of five finished 1st of 12 university teams from four continents in a 3-hour international SAP simulation. We ran a simulated German dairy business, handling forecasting, production planning and stock transfers. I owned product pricing and held our margin through a rising carbon tax and market disruptions. I'm second from the left.</p>
               <a href="docs/ERPsim_Year_End_Cup_2026_Certificate.pdf" target="_blank" rel="noopener" data-track="erpsim-certificate">View certificate <span class="sr-only">(PDF, opens in a new tab)</span></a>
             </figcaption>
           </figure>
@@ -904,20 +904,20 @@ footer .wrap { display: grid; gap: 4px; }
     "CREATE TABLE experience (org TEXT, role TEXT, start_date TEXT, end_date TEXT, location TEXT);",
     "INSERT INTO experience VALUES ('University of Cincinnati','Graduate Teaching Assistant','2026-08','present','Cincinnati, OH'),('Psiog Digital','Senior Software Engineer','2025-06','2026-06','Chennai, India'),('Psiog Digital','Software Engineer','2024-06','2025-05','Chennai, India'),('Psiog Digital','Graduate Trainee','2023-08','2024-06','Chennai, India'),('Edgate Technologies','Student Intern','2021-04','2021-05','India');",
     "CREATE TABLE achievements (role TEXT, metric TEXT, value INTEGER, unit TEXT);",
-    "INSERT INTO achievements VALUES ('Senior Software Engineer','Faster data ingestion',75,'%'),('Senior Software Engineer','Shorter delivery timelines',55,'%'),('Senior Software Engineer','Lower implementation complexity',40,'%'),('Senior Software Engineer','Less manual rework',20,'%'),('Senior Software Engineer','Higher data accuracy',15,'%'),('Software Engineer','Application reliability (from 30%)',55,'%'),('Software Engineer','Enterprise data migrations',7,' migrations'),('Graduate Teaching Assistant','Students guided',50,'+ students');",
+    "INSERT INTO achievements VALUES ('Senior Software Engineer','Faster data ingestion',75,'%'),('Senior Software Engineer','Shorter delivery timelines',55,'%'),('Senior Software Engineer','Lower implementation complexity',40,'%'),('Senior Software Engineer','Less manual rework',20,'%'),('Senior Software Engineer','Higher data accuracy',15,'%'),('Software Engineer','Application reliability (from 30%)',55,'%'),('Software Engineer','Enterprise data migrations',7,' migrations'),('Graduate Teaching Assistant','Students taught',50,'+ students'),('ERPsim team (UC)','Place out of 12 university teams',1,'st');",
     "CREATE TABLE skills (category TEXT, skill TEXT, status TEXT);",
     "INSERT INTO skills VALUES " + [
       ["Data engineering", ["Python","SQL","T-SQL","ETL/ELT","Data modeling","Data validation","Data migration","Azure Data Factory","SSIS","Source-to-target mapping"]],
       ["Databases", ["SQL Server","MySQL","Oracle Autonomous Database"]],
       ["Analytics & BI", ["Power BI","SSRS","Microsoft Excel","Microsoft Access","Pandas","NumPy","Matplotlib"]],
       ["Cloud & integration", ["Microsoft Azure","OCI","Boomi","REST APIs","XML","Postman"]],
-      ["Analysis & modeling", ["Requirements gathering","UML","BPMN","C4 model","n8n"]],
+      ["Analysis & modeling", ["Requirements gathering","UML","BPMN","C4 model","n8n","SAP (ERPsim)","Product pricing","Forecasting"]],
       ["Machine learning", ["TensorFlow","Keras","Scikit-learn","CNNs","Feature engineering"]],
       ["Programming", ["C#",".NET Core","ReactJS","HTML"]]
     ].map(function (g) { return g[1].map(function (s) { return "('" + g[0].replace(/'/g, "''") + "','" + s + "','core')"; }).join(","); }).join(",") +
       ",('Data engineering','Databricks','learning'),('Data engineering','PySpark','learning'),('Data engineering','Lakeflow','learning'),('Data engineering','CI/CD for data pipelines','learning');",
     "CREATE TABLE awards (award TEXT, organization TEXT, year INTEGER);",
-    "INSERT INTO awards VALUES ('1st place, ERPsim Year-End Cup WEST 2026 (UC team)','ERPsim Lab, HEC Montréal',2026),('Workplace Energizer Award','Psiog Digital',2025),('Best Student Award','Institution of Engineers India (IEI)',2023);",
+    "INSERT INTO awards VALUES ('1st of 12 teams, ERPsim Year-End Cup WEST 2026 (UC team)','ERPsim Lab, HEC Montréal',2026),('Workplace Energizer Award','Psiog Digital',2025),('Best Student Award','Institution of Engineers India (IEI)',2023);",
     "CREATE TABLE projects (name TEXT, year TEXT, context TEXT, stack TEXT);",
     "INSERT INTO projects VALUES ('Automated Parking Location Finder','2026','Graduate course, team of 4','UML, BPMN, n8n, OpenStreetMap, Gmail'),('E-Ritchie','2023-24','Graduate Trainee, Psiog Digital','ReactJS, REST API, Firebase'),('Sweet Sixteen Alliance','2023-24','Graduate Trainee, Psiog Digital','ReactJS, C# .NET, SQL Server');",
     "CREATE TABLE publications (title TEXT, venue TEXT, published TEXT, accuracy_pct REAL);",
