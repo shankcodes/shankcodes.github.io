@@ -308,7 +308,7 @@ footer .wrap { display: grid; gap: 4px; }
 
 <header class="topbar">
   <div class="wrap">
-    <a class="mark" href="#main">Sashaank Suresh</a>
+    <a class="mark" href="./" id="home-link">Sashaank Suresh</a>
     <nav class="nav" aria-label="Sections">
       <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
@@ -758,6 +758,14 @@ footer .wrap { display: grid; gap: 4px; }
   "use strict";
   var root = document.documentElement;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Home link: scroll to top without leaving a #fragment in the address ---------- */
+  document.getElementById("home-link").addEventListener("click", function (e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    document.getElementById("main").focus({ preventScroll: true });
+  });
 
   /* ---------- Theme ---------- */
   var KEY = "ss-theme";
