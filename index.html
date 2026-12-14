@@ -338,6 +338,14 @@ footer .wrap { display: grid; gap: 4px; }
 .award-inline { margin-top: 20px; max-width: 34rem; }
 @media (max-width: 600px) { .chapter { grid-template-columns: 1.5rem minmax(0, 1fr); gap: 12px; } .node { width: 14px; height: 14px; } }
 
+.paper-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; max-width: 48em; }
+.paper-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 12px; padding: 4px 0; }
+.paper-list strong { color: var(--signal); }
+@media (max-width: 520px) { .paper-list li { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+details.more { margin-top: 12px; }
+details.more > summary { cursor: pointer; color: var(--accent); font-weight: 600; min-height: 36px; padding-block: 6px; }
+details.more .pubs { margin-top: 12px; }
+
 /* Testimonial */
 .testimonial { margin: 28px 0 0; padding: 24px 26px; background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--signal); border-radius: var(--radius); max-width: 48rem; }
 .testimonial blockquote { margin: 0; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.5; font-weight: 500; }
@@ -415,7 +423,7 @@ footer .wrap { display: grid; gap: 4px; }
     <div class="wrap">
       <div class="journey-head">
         <h2 id="journey-h">My journey</h2>
-        <p>From electronics engineering in Chennai to data work for a US FinTech client, and now graduate school in Cincinnati. Six chapters, in order.</p>
+        <p>From electronics engineering in Chennai to data work for a US FinTech client, and now graduate school in Cincinnati. Six chapters, in order. Short on time? <a href="#ch4">Jump to Chapter 4, Leading the pod</a>.</p>
         <ol class="chapter-index" aria-label="Chapters">
           <li><a href="#ch1">2019 · Engineering</a></li>
           <li><a href="#ch2">2023 · Learning data</a></li>
@@ -441,9 +449,15 @@ footer .wrap { display: grid; gap: 4px; }
           <div class="chapter-body">
             <p class="chapter-meta"><span class="chapter-no">Chapter 1</span> · 2019 – 2023 · Chennai, India</p>
             <h3 id="ch1-h">An engineer working with data</h3>
-            <p class="lead">I studied Electronics and Communication Engineering at Sri Sai Ram Engineering College (GPA 3.68) and graduated in May 2023 as the Institution of Engineers India's Best Student Awardee. Two of my projects, one on medical images and one on audio signals, became peer-reviewed papers.</p>
+            <p class="lead">I studied Electronics and Communication Engineering at Sri Sai Ram Engineering College (GPA 3.68) and graduated in May 2023 as the Institution of Engineers India's Best Student Awardee. Two of my projects became peer-reviewed papers:</p>
 
-            <div class="pubs">
+            <ul class="paper-list">
+              <li data-roles="da"><span class="when">Apr 2023</span><span><b>Skin Lesion Classification for Melanoma using ABCD Method</b> · Springer CCIS · CNN model, <strong>85.33%</strong> accuracy<span class="match-tag">match</span></span></li>
+              <li data-roles="da"><span class="when">Jan 2022</span><span><b>Temporal and Spectral Feature Based Gender Recognition from Audio Signals</b> · IEEE Xplore · <strong>87%</strong> accuracy<span class="match-tag">match</span></span></li>
+            </ul>
+            <details class="more">
+              <summary>Read more about the research</summary>
+              <div class="pubs">
               <article class="pub" data-roles="da">
                 <span class="when">Apr 2023</span>
                 <div>
@@ -478,6 +492,7 @@ footer .wrap { display: grid; gap: 4px; }
                 </div>
               </article>
             </div>
+            </details>
             <p class="aside">Outside class I was on Team Evega Racing (SAE eBAJA), working on the electric powertrain and leading the cost and finance division; we placed Runner-Up in All Terrain Performance. I also interned briefly at Edgate Technologies in 2021 and joined Rotary International in 2022.</p>
           </div>
         </li>
@@ -490,23 +505,9 @@ footer .wrap { display: grid; gap: 4px; }
             <h3 id="ch2-h">Learning the data trade</h3>
             <p class="lead">I joined Psiog Digital as a Graduate Trainee on the integration team for a leading US-based FinTech client. The first year was about foundations: how data is stored, moved and reported.</p>
             <ul class="points">
-              <li data-roles="de bi">Completed intensive training in DBMS, data warehousing, business intelligence, and ETL.<span class="match-tag">match</span></li>
-              <li data-roles="bi da de">Built SQL reporting and data integration solutions using data warehousing concepts to generate business insights.<span class="match-tag">match</span></li>
+              <li data-roles="de bi da">Trained in DBMS, data warehousing, BI and ETL, then built SQL reporting and data integration solutions on data warehousing concepts.<span class="match-tag">match</span></li>
+              <li>Built two full applications: <b>E-Ritchie</b>, a multi-store e-commerce platform with <strong>10+</strong> features (ReactJS, REST API, Firebase), and <b>Sweet Sixteen Alliance</b>, an airline booking system (ReactJS, C# .NET, SQL Server).</li>
             </ul>
-            <div class="project-pair">
-              <article class="project">
-                <div class="project-top"><h4>E-Ritchie</h4><span class="when">2023–24</span></div>
-                <p class="context">Multi-store gadget e-commerce platform</p>
-                <p class="project-text">Brought listings from multiple gadget stores into one shopping platform with <strong>10+</strong> core features, including authentication, product catalog and order processing.</p>
-                <ul class="tags" aria-label="Tools"><li class="tag">ReactJS</li><li class="tag">REST API</li><li class="tag">Firebase</li></ul>
-              </article>
-              <article class="project">
-                <div class="project-top"><h4>Sweet Sixteen Alliance</h4><span class="when">2023–24</span></div>
-                <p class="context">Airline booking system</p>
-                <p class="project-text">Built flight search and ticket management for booking and managing reservations, on a SQL Server database.</p>
-                <ul class="tags" aria-label="Tools"><li class="tag">ReactJS</li><li class="tag">C# .NET</li><li class="tag">SQL Server</li></ul>
-              </article>
-            </div>
           </div>
         </li>
 
