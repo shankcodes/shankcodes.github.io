@@ -88,7 +88,24 @@ strong { font-weight: 600; }
 .nav a:hover, .nav a[aria-current="true"] { color: var(--ink); background: var(--accent-soft); }
 .icon-btn { flex: none; display: inline-grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .icon-btn svg { width: 18px; height: 18px; }
-@media (max-width: 760px) { .nav { display: none; } .icon-btn { margin-left: auto; } }
+@media (max-width: 760px) { .nav { display: none; } .icon-btn { margin-left: auto; } .tools { margin-left: auto; } }
+.tools { position: relative; display: flex; gap: 8px; flex: none; }
+.tools .icon-btn { margin-left: 0; }
+.color-pop { position: absolute; right: 0; top: calc(100% + 10px); z-index: 50; width: 17rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(10, 18, 32, .18); padding: 14px 16px; }
+.color-pop[hidden] { display: none; }
+.color-pop-h { margin: 0 0 8px; font-weight: 700; }
+.swatches { border: 0; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+.sw { display: flex; align-items: center; gap: 8px; min-height: 32px; cursor: pointer; font-size: .92rem; }
+.sw input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.sw span { width: 22px; height: 22px; border-radius: 50%; background: var(--c); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--line); flex: none; }
+.sw input:checked + span { box-shadow: 0 0 0 2px var(--ink); }
+.sw input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pick-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .92rem; }
+.pick-row input[type=color] { width: 44px; height: 32px; padding: 0 2px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); cursor: pointer; }
+.color-note { margin: 10px 0 0; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+.credits { margin: 8px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.credits a { color: inherit; }
+
 
 /* Hero */
 .hero { padding-block: clamp(40px, 7vw, 84px) 32px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; align-items: start; }
@@ -411,6 +428,39 @@ details.more .pubs { margin-top: 12px; }
 </style>
 <!-- Visit counting: GoatCounter, no cookies. Create the site code "shankcodes" at goatcounter.com. -->
 <script data-goatcounter="https://shankcodes.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* Visitor-chosen accent colour: kept readable (WCAG AA 4.5:1) in light and dark themes. */
+(function () {
+  function h2r(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16) / 255; }); }
+  function r2h(c) { return "#" + c.map(function (v) { var x = Math.round(Math.max(0, Math.min(1, v)) * 255).toString(16); return x.length < 2 ? "0" + x : x; }).join(""); }
+  function r2hsl(c) { var r = c[0], g = c[1], b = c[2], mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, h = 0, s = 0, d = mx - mn;
+    if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; } return [h, s, l]; }
+  function hsl2r(h, s, l) { var c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs((h / 60) % 2 - 1)), m = l - c / 2, r = 0, g = 0, b = 0;
+    if (h < 60) { r = c; g = x; } else if (h < 120) { r = x; g = c; } else if (h < 180) { g = c; b = x; } else if (h < 240) { g = x; b = c; } else if (h < 300) { r = x; b = c; } else { r = c; b = x; } return [r + m, g + m, b + m]; }
+  function lum(c) { var a = c.map(function (v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2]; }
+  function cr(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function ok(c, bgs) { return bgs.every(function (b) { return cr(c, b) >= 4.6; }); }
+  function palette(hex) {
+    var hsl = r2hsl(h2r(hex)), H = hsl[0], S = hsl[1];
+    var softL = hsl2r(H, Math.min(S, 0.6), 0.93), softD = hsl2r(H, Math.min(S, 0.5), 0.17);
+    var lightBgs = [h2r("#ffffff"), h2r("#f5f7fb"), softL], darkBgs = [h2r("#111c2e"), h2r("#0a1220"), softD];
+    var L = Math.min(hsl[2], 0.6), a = hsl2r(H, S, L); while (!ok(a, lightBgs) && L > 0.02) { L -= 0.01; a = hsl2r(H, S, L); }
+    var SD = Math.min(S, 0.7), D = Math.max(hsl[2], 0.55), d = hsl2r(H, SD, D); while (!ok(d, darkBgs) && D < 0.98) { D += 0.01; d = hsl2r(H, SD, D); }
+    return { light: { accent: r2h(a), soft: r2h(softL), ink: "#ffffff" }, dark: { accent: r2h(d), soft: r2h(softD), ink: "#0a1220" } };
+  }
+  function apply(hex) {
+    var el = document.getElementById("user-accent");
+    if (!hex) { if (el) el.remove(); return; }
+    var p = palette(hex);
+    function v(m) { return "--accent:" + m.accent + ";--accent-soft:" + m.soft + ";--accent-ink:" + m.ink + ";"; }
+    var css = ":root{" + v(p.light) + "}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){" + v(p.dark) + "}}:root[data-theme=\"dark\"]{" + v(p.dark) + "}";
+    if (!el) { el = document.createElement("style"); el.id = "user-accent"; document.head.appendChild(el); }
+    el.textContent = css;
+  }
+  window.ssAccent = { apply: apply, palette: palette, contrast: function (a, b) { return cr(h2r(a), h2r(b)); } };
+  try { var saved = localStorage.getItem("ss-accent"); if (/^#[0-9a-f]{6}$/i.test(saved || "")) apply(saved); } catch (e) {}
+})();
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -427,9 +477,28 @@ details.more .pubs { margin-top: 12px; }
       <a href="#feedback">Feedback</a>
       <a href="#contact">Contact</a>
     </nav>
+    <div class="tools">
+    <button class="icon-btn" id="color-btn" type="button" aria-expanded="false" aria-controls="color-pop" aria-label="Choose the site colour">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg>
+    </button>
+    <div class="color-pop" id="color-pop" role="dialog" aria-labelledby="color-pop-h" hidden>
+      <p class="color-pop-h" id="color-pop-h">Site colour</p>
+      <fieldset class="swatches">
+        <legend class="sr-only">Preset colours</legend>
+        <label class="sw"><input type="radio" name="accent" value=""><span style="--c:#1c4f9c"></span>Cobalt (default)</label>
+        <label class="sw"><input type="radio" name="accent" value="#0f766e"><span style="--c:#0f766e"></span>Teal</label>
+        <label class="sw"><input type="radio" name="accent" value="#7e3a8a"><span style="--c:#7e3a8a"></span>Plum</label>
+        <label class="sw"><input type="radio" name="accent" value="#2f6b3a"><span style="--c:#2f6b3a"></span>Forest</label>
+        <label class="sw"><input type="radio" name="accent" value="#a3253a"><span style="--c:#a3253a"></span>Crimson</label>
+        <label class="sw"><input type="radio" name="accent" value="#475569"><span style="--c:#475569"></span>Slate</label>
+      </fieldset>
+      <div class="pick-row"><label for="accent-custom">Pick your own</label><input id="accent-custom" type="color" value="#1c4f9c"></div>
+      <p class="color-note">Colours are adjusted automatically so text stays readable in light and dark mode. Saved only in this browser.</p>
+    </div>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
     </button>
+    </div>
   </div>
   <div class="journey-progress" aria-hidden="true"><span id="journey-bar"></span></div>
 </header>
@@ -940,7 +1009,17 @@ details.more .pubs { margin-top: 12px; }
 <footer>
   <div class="wrap">
     <p>© 2026 Sashaank Suresh · Cincinnati, OH · Updated December 2026</p>
-    <p>Built by hand in HTML, CSS and JavaScript. Visits counted with GoatCounter (no cookies). Résumé database runs on sql.js; typed questions are answered by Google Gemini through a Cloudflare Worker.</p>
+    <p>Credits: this site is plain HTML, CSS and JavaScript, built with these services and open-source tools.</p>
+    <ul class="credits">
+      <li>Hosting: <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages</a></li>
+      <li>Visit counts: <a href="https://www.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a> (no cookies)</li>
+      <li>Feedback and AI answers: <a href="https://workers.cloudflare.com/" target="_blank" rel="noopener">Cloudflare Workers</a> with <a href="https://ai.google.dev/" target="_blank" rel="noopener">Google Gemini</a></li>
+      <li>Résumé database: <a href="https://sql.js.org/" target="_blank" rel="noopener">sql.js</a> (SQLite in the browser, MIT licence)</li>
+      <li>Fonts: Bricolage Grotesque, Public Sans and JetBrains Mono via <a href="https://fonts.google.com/" target="_blank" rel="noopener">Google Fonts</a></li>
+      <li>Accessibility testing: <a href="https://github.com/dequelabs/axe-core" target="_blank" rel="noopener">axe-core</a></li>
+      <li>Designed and built with help from <a href="https://claude.ai/" target="_blank" rel="noopener">Claude</a> by Anthropic</li>
+    </ul>
+    <p>The Rotary logo is a trademark of Rotary International. ERPsim is developed by the ERPsim Lab at HEC Montréal.</p>
   </div>
 </footer>
 
@@ -973,6 +1052,27 @@ details.more .pubs { margin-top: 12px; }
     labelTheme();
     logEvent("Switched to " + next + " theme");
   });
+
+  /* ---------- Site colour ---------- */
+  (function () {
+    var btn = document.getElementById("color-btn"), pop = document.getElementById("color-pop"), custom = document.getElementById("accent-custom");
+    var radios = pop.querySelectorAll('input[name="accent"]');
+    var cur = ""; try { cur = localStorage.getItem("ss-accent") || ""; } catch (e) {}
+    function sync() { var matched = false; radios.forEach(function (r) { r.checked = r.value === cur; if (r.checked) matched = true; }); if (!matched) radios.forEach(function (r) { r.checked = false; }); if (cur) custom.value = cur; }
+    function set(hex, how) {
+      cur = hex || ""; window.ssAccent.apply(cur);
+      try { if (cur) localStorage.setItem("ss-accent", cur); else localStorage.removeItem("ss-accent"); } catch (e) {}
+      sync(); track("site-colour", "Changed site colour"); logEvent(how);
+    }
+    function open() { pop.hidden = false; btn.setAttribute("aria-expanded", "true"); sync(); (pop.querySelector('input[name="accent"]:checked') || radios[0]).focus(); }
+    function close(focusBtn) { pop.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus(); }
+    btn.addEventListener("click", function () { pop.hidden ? open() : close(false); });
+    radios.forEach(function (r) { r.addEventListener("change", function () { set(r.value, "Changed the site colour to " + r.parentNode.textContent.trim()); }); });
+    custom.addEventListener("change", function () { set(custom.value, "Picked a custom site colour"); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !pop.hidden) close(true); });
+    document.addEventListener("click", function (e) { if (!pop.hidden && !pop.contains(e.target) && !btn.contains(e.target)) close(false); });
+    sync();
+  })();
 
   /* ---------- Event counting (GoatCounter) ---------- */
   function track(name, title) {
