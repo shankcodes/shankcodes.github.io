@@ -16,7 +16,7 @@
 
 const PROFILE = `
 Name: Sashaank Suresh. Based in Cincinnati, Ohio. Open to relocating.
-Looking for: Summer 2027 internships in data engineering, data analytics, business intelligence, and business or systems analysis. Available full time May to August 2027. Graduates December 2027.
+Looking for: Summer 2027 internships in data engineering, data analytics, business intelligence, and technical business or systems analysis. Available full time May to August 2027. Graduates December 2027.
 Contact: sureshs8@mail.uc.edu, sashaanksuresh@gmail.com, linkedin.com/in/sashaanksuresh. Portfolio: shankcodes.github.io.
 
 EDUCATION
