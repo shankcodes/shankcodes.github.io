@@ -442,17 +442,25 @@ details.more .pubs { margin-top: 12px; }
   function ok(c, bgs) { return bgs.every(function (b) { return cr(c, b) >= 4.6; }); }
   function palette(hex) {
     var hsl = r2hsl(h2r(hex)), H = hsl[0], S = hsl[1];
-    var softL = hsl2r(H, Math.min(S, 0.6), 0.93), softD = hsl2r(H, Math.min(S, 0.5), 0.17);
-    var lightBgs = [h2r("#ffffff"), h2r("#f5f7fb"), softL], darkBgs = [h2r("#111c2e"), h2r("#0a1220"), softD];
-    var L = Math.min(hsl[2], 0.6), a = hsl2r(H, S, L); while (!ok(a, lightBgs) && L > 0.02) { L -= 0.01; a = hsl2r(H, S, L); }
-    var SD = Math.min(S, 0.7), D = Math.max(hsl[2], 0.55), d = hsl2r(H, SD, D); while (!ok(d, darkBgs) && D < 0.98) { D += 0.01; d = hsl2r(H, SD, D); }
-    return { light: { accent: r2h(a), soft: r2h(softL), ink: "#ffffff" }, dark: { accent: r2h(d), soft: r2h(softD), ink: "#0a1220" } };
+    function c(s, l) { return hsl2r(H, s, l); }
+    function fit(col, bgs, s, l, step) { var x = c(s, l); while (!ok(x, bgs) && l > 0.02 && l < 0.98) { l += step; x = c(s, l); } return x; }
+    // Neutrals take a whisper of the chosen hue so the whole page matches it.
+    var lp = { paper: c(Math.min(S, 0.35), 0.965), surface: c(Math.min(S, 0.25), 0.995), line: c(Math.min(S, 0.25), 0.86) };
+    var dp = { paper: c(Math.min(S, 0.4), 0.065), surface: c(Math.min(S, 0.32), 0.105), line: c(Math.min(S, 0.25), 0.22) };
+    lp.soft = c(Math.min(S, 0.6), 0.92); dp.soft = c(Math.min(S, 0.45), 0.17);
+    var lb = [lp.paper, lp.surface, lp.soft], db = [dp.paper, dp.surface, dp.soft];
+    lp.ink = fit(null, lb, Math.min(S, 0.4), 0.12, -0.01); dp.ink = fit(null, db, Math.min(S, 0.2), 0.92, 0.01);
+    lp.muted = fit(null, [lp.paper, lp.surface], Math.min(S, 0.22), 0.4, -0.01); dp.muted = fit(null, [dp.paper, dp.surface], Math.min(S, 0.18), 0.7, 0.01);
+    lp.accent = fit(null, lb, S, Math.min(hsl[2], 0.5), -0.01);
+    dp.accent = fit(null, db, Math.min(Math.max(S, 0.45), 0.75), Math.max(hsl[2], 0.6), 0.01);
+    function out(m, inkOnAccent) { return { paper: r2h(m.paper), surface: r2h(m.surface), line: r2h(m.line), soft: r2h(m.soft), ink: r2h(m.ink), muted: r2h(m.muted), accent: r2h(m.accent), accentInk: inkOnAccent }; }
+    return { light: out(lp, "#ffffff"), dark: out(dp, r2h(dp.paper)) };
   }
   function apply(hex) {
     var el = document.getElementById("user-accent");
     if (!hex) { if (el) el.remove(); return; }
     var p = palette(hex);
-    function v(m) { return "--accent:" + m.accent + ";--accent-soft:" + m.soft + ";--accent-ink:" + m.ink + ";"; }
+    function v(m) { return "--paper:" + m.paper + ";--surface:" + m.surface + ";--line:" + m.line + ";--ink:" + m.ink + ";--muted:" + m.muted + ";--accent:" + m.accent + ";--accent-soft:" + m.soft + ";--accent-ink:" + m.accentInk + ";"; }
     var css = ":root{" + v(p.light) + "}@media (prefers-color-scheme: dark){:root:not([data-theme=\"light\"]){" + v(p.dark) + "}}:root[data-theme=\"dark\"]{" + v(p.dark) + "}";
     if (!el) { el = document.createElement("style"); el.id = "user-accent"; document.head.appendChild(el); }
     el.textContent = css;
@@ -493,7 +501,7 @@ details.more .pubs { margin-top: 12px; }
         <label class="sw"><input type="radio" name="accent" value="#475569"><span style="--c:#475569"></span>Slate</label>
       </fieldset>
       <div class="pick-row"><label for="accent-custom">Pick your own</label><input id="accent-custom" type="color" value="#1c4f9c"></div>
-      <p class="color-note">Colours are adjusted automatically so text stays readable in light and dark mode. Saved only in this browser.</p>
+      <p class="color-note">The whole page takes on your colour, adjusted so text stays readable in light and dark mode. Saved only in this browser.</p>
     </div>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch to dark theme">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
