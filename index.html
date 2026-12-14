@@ -242,6 +242,8 @@ ul.points li::marker { color: var(--accent); }
 @media (max-width: 760px) { .award-grid { grid-template-columns: minmax(0, 1fr); } }
 .award-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; display: flex; flex-direction: column; }
 .award-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.award-card .badge-pic { display: block; background: #ffffff; padding: 24px 28px; border-bottom: 1px solid var(--line); }
+.award-card .badge-pic img { aspect-ratio: auto; object-fit: contain; height: auto; }
 .award-card figcaption { padding: 16px 18px 18px; display: grid; gap: 4px; }
 .award-card h4 { font-family: var(--font-display); font-size: var(--step-1); margin: 0; }
 .award-card p { color: var(--muted); }
@@ -729,14 +731,14 @@ details.more .pubs { margin-top: 12px; }
 
             <div class="ch5-grid">
               <figure class="award-card">
-                <picture>
-                  <source srcset="img/erpsim-team.webp" type="image/webp">
-                  <img src="img/erpsim-team.jpg" width="1400" height="1050" loading="lazy" alt="The winning University of Cincinnati ERPsim team standing in front of a red Lindner College of Business backdrop. Sashaank is second from the left, in a striped polo shirt.">
+                <picture class="badge-pic">
+                  <source srcset="img/erpsim-badge.webp" type="image/webp">
+                  <img src="img/erpsim-badge.png" width="800" height="496" loading="lazy" alt="ERPsim Challenge 2026 Year-End Cup WEST badge with a gold first-place medal">
                 </picture>
                 <figcaption>
                   <span class="issuer">ERPsim Lab, HEC Montréal · December 2026</span>
                   <h4>1st of 12 teams, ERPsim Year-End Cup WEST 2026</h4>
-                  <p>Our UC team of five beat 11 university teams from four continents in a 3-hour international SAP simulation, running a simulated German dairy business. I owned product pricing and held our margin through a rising carbon tax and market disruptions. I'm second from the left.</p>
+                  <p>Our UC team of five beat 11 university teams from four continents in a 3-hour international SAP simulation, running a simulated German dairy business. I owned product pricing and held our margin through a rising carbon tax and market disruptions.</p>
                   <a href="docs/ERPsim_Year_End_Cup_2026_Certificate.pdf" target="_blank" rel="noopener" data-track="erpsim-certificate">View certificate <span class="sr-only">(PDF, opens in a new tab)</span></a>
                 </figcaption>
               </figure>
