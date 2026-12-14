@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sashaank Suresh</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Sashaank Suresh: M.S. Information Systems student at the University of Cincinnati with nearly 3 years of industry experience building data pipelines, integrations, and data quality systems.">
+<meta property="og:title" content="Sashaank Suresh | Data Engineering Portfolio">
+<meta property="og:description" content="M.S. Information Systems student with nearly 3 years of industry experience building end-to-end data pipelines.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shankcodes.github.io/">
+<link rel="canonical" href="https://shankcodes.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d6b66'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23ffffff'%3ESS%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sashaank Suresh","jobTitle":"M.S. Information Systems student","email":"mailto:sureshs8@mail.uc.edu","address":{"@type":"PostalAddress","addressLocality":"Cincinnati","addressRegion":"OH","addressCountry":"US"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"University of Cincinnati"},{"@type":"CollegeOrUniversity","name":"Sri Sai Ram Engineering College"}],"url":"https://shankcodes.github.io/","sameAs":["https://www.linkedin.com/in/sashaanksuresh/"],"knowsAbout":["Data engineering","ETL/ELT","SQL","Python","Data integration","Power BI","Boomi"]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one left-aligned reading column; a four-stage "pipeline" strip carries the headline numbers. */
+:root {
+  --paper: #f2f5f4;
+  --surface: #ffffff;
+  --ink: #13211f;
+  --muted: #566764;
+  --line: #d3dcd9;
+  --accent: #0d6b66;
+  --accent-soft: #dcecea;
+  --signal: #b8701a;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.1875rem;
+  --step-2: 1.5rem;
+  --step-3: clamp(1.75rem, 1.3rem + 2vw, 2.4rem);
+  --step-4: clamp(2.6rem, 1.6rem + 4.6vw, 4.6rem);
+  --radius: 10px;
+  --col: 68rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0d1514;
+    --surface: #142120;
+    --ink: #e3ecea;
+    --muted: #93a6a2;
+    --line: #263936;
+    --accent: #4fbfb3;
+    --accent-soft: #173431;
+    --signal: #e9ac5a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0d1514;
+  --surface: #142120;
+  --ink: #e3ecea;
+  --muted: #93a6a2;
+  --line: #263936;
+  --accent: #4fbfb3;
+  --accent-soft: #173431;
+  --signal: #e9ac5a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.6;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--paper);
+}
+img { max-width: 100%; }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.12; text-wrap: balance; margin: 0; }
+p { margin: 0; }
+strong { font-weight: 600; color: var(--ink); }
+
+.wrap {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (min-width: 720px) {
+  .wrap { padding-left: max(32px, env(safe-area-inset-left, 0px)); padding-right: max(32px, env(safe-area-inset-right, 0px)); }
+}
+
+/* ---------- Top bar ---------- */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar .wrap { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+.mark { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; color: var(--ink); text-decoration: none; letter-spacing: -0.01em; white-space: nowrap; }
+.nav { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { font-size: var(--step--1); font-weight: 500; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 6px; white-space: nowrap; }
+.nav a:hover { color: var(--ink); background: var(--accent-soft); }
+.theme-btn {
+  flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); cursor: pointer;
+}
+.theme-btn svg { width: 16px; height: 16px; }
+@media (max-width: 640px) { .nav { display: none; } .theme-btn { margin-left: auto; } }
+
+/* ---------- Hero ---------- */
+.hero { padding-block: clamp(48px, 8vw, 96px) 40px; }
+.eyebrow { font-family: var(--font-mono); font-size: var(--step--1); color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; }
+.hero h1 { font-size: var(--step-4); font-weight: 800; letter-spacing: -0.03em; margin-top: 14px; }
+.hero .lede { font-size: var(--step-1); color: var(--muted); max-width: 40em; margin-top: 18px; line-height: 1.55; }
+.hero .lede strong { color: var(--ink); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.95rem;
+  padding: 10px 16px; border-radius: 8px; text-decoration: none; border: 1px solid var(--line);
+  color: var(--ink); background: var(--surface); cursor: pointer; font-family: inherit;
+}
+.btn:hover { border-color: var(--accent); text-decoration: none; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.meta-line { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; font-size: var(--step--1); color: var(--muted); }
+.meta-line span { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+
+/* ---------- Pipeline strip ---------- */
+.pipeline { margin-top: 48px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.stage { position: relative; padding: 20px 22px 22px; border-right: 1px solid var(--line); min-width: 0; }
+.stage:last-child { border-right: 0; }
+.stage::after {
+  content: ""; position: absolute; right: -7px; top: 26px; width: 12px; height: 12px; z-index: 1;
+  background: var(--surface); border-top: 1px solid var(--line); border-right: 1px solid var(--line); transform: rotate(45deg);
+}
+.stage:last-child::after { display: none; }
+.stage-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.stage-label b { color: var(--accent); font-weight: 500; }
+.stage-num { font-family: var(--font-display); font-size: var(--step-3); font-weight: 800; letter-spacing: -0.02em; margin-top: 10px; font-variant-numeric: tabular-nums; }
+.stage-text { font-size: 0.9rem; color: var(--muted); margin-top: 4px; line-height: 1.45; }
+.pipeline-note { font-size: var(--step--1); color: var(--muted); margin-top: 10px; }
+@media (max-width: 820px) {
+  .pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stage:nth-child(2) { border-right: 0; }
+  .stage:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .stage:nth-child(2)::after { display: none; }
+}
+@media (max-width: 460px) {
+  .pipeline { grid-template-columns: minmax(0, 1fr); }
+  .stage { border-right: 0; border-bottom: 1px solid var(--line); }
+  .stage:last-child { border-bottom: 0; }
+  .stage::after { display: none; }
+}
+
+/* ---------- Sections ---------- */
+section.block { padding-block: 56px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+.section-head { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 24px; align-items: baseline; }
+.section-head h2 { font-size: var(--step-3); font-weight: 700; letter-spacing: -0.02em; }
+.section-head p { color: var(--muted); max-width: 44em; }
+.section-body { margin-top: 32px; margin-left: calc(13rem + 24px); min-width: 0; }
+@media (max-width: 900px) {
+  .section-head { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .section-body { margin-left: 0; }
+}
+
+/* Experience */
+.org { display: grid; gap: 4px; }
+.org + .org { margin-top: 40px; }
+.org-name { font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; }
+.org-place { color: var(--muted); font-size: 0.95rem; }
+.role { margin-top: 18px; padding-left: 18px; border-left: 2px solid var(--line); }
+.role:first-of-type { margin-top: 14px; }
+.role-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; align-items: baseline; }
+.role-title { font-weight: 600; font-size: var(--step-1); }
+.when { font-family: var(--font-mono); font-size: var(--step--1); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+ul.points { margin: 10px 0 0; padding-left: 1.1em; display: grid; gap: 8px; max-width: 46em; }
+ul.points li::marker { color: var(--accent); }
+.points strong { color: var(--signal); font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Projects */
+.projects { display: grid; gap: 20px; }
+.project { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; min-width: 0; }
+.project.feature { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.project-top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; align-items: baseline; }
+.project h3 { font-size: var(--step-2); font-weight: 700; letter-spacing: -0.01em; }
+.project .context { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 16px; font-family: var(--font-mono); font-size: 0.78rem; }
+.flow span { padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--ink); }
+.flow i { font-style: normal; color: var(--muted); }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
+.tag { font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; }
+.project-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 720px) { .project-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* Publications */
+.pubs { display: grid; gap: 28px; }
+.pub { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px; }
+.pub .when { padding-top: 4px; }
+.pub h3 { font-size: var(--step-1); font-weight: 700; letter-spacing: -0.005em; }
+.venue { color: var(--muted); font-size: 0.95rem; margin-top: 2px; }
+.pub .figures { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 12px; }
+.figure { display: grid; }
+.figure b { font-family: var(--font-display); font-size: var(--step-2); font-weight: 800; color: var(--signal); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.figure span { font-size: var(--step--1); color: var(--muted); }
+.doi { display: inline-block; margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem; word-break: break-all; }
+@media (max-width: 520px) { .pub { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* Skills */
+.skills { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.skill-row { display: grid; grid-template-columns: 12rem minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.skill-row dt { font-weight: 600; }
+.skill-row dd { margin: 0; color: var(--muted); }
+@media (max-width: 600px) { .skill-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+/* Education & certifications */
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+@media (max-width: 760px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
+.edu h3 { font-size: var(--step-1); font-weight: 700; }
+.edu .school { color: var(--muted); margin-top: 2px; }
+.edu .facts { margin-top: 10px; display: grid; gap: 4px; font-size: 0.95rem; }
+.edu .label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); display: block; margin-top: 10px; }
+.cert-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.cert-list li { display: flex; justify-content: space-between; gap: 16px; padding-block: 12px; border-bottom: 1px solid var(--line); }
+.cert-list .issuer { font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.06em; display: block; }
+.cert-note { font-size: var(--step--1); color: var(--muted); margin-top: 12px; }
+
+/* Contact */
+.contact { padding-block: 64px 48px; border-top: 1px solid var(--line); }
+.contact h2 { font-size: var(--step-3); font-weight: 800; letter-spacing: -0.02em; }
+.contact p.sub { color: var(--muted); margin-top: 10px; max-width: 40em; }
+.contact-rows { margin-top: 24px; display: grid; gap: 10px; }
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.contact-row code { font-family: var(--font-mono); font-size: 0.95rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px; user-select: all; word-break: break-all; }
+.copy-status { font-size: var(--step--1); color: var(--accent); min-height: 1.2em; }
+footer { padding-block: 24px 40px; color: var(--muted); font-size: var(--step--1); }
+.skip { position: absolute; left: 12px; top: -48px; z-index: 40; background: var(--surface); color: var(--ink); padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; }
+.skip:focus { top: 12px; }
+@media print {
+  .topbar, .theme-btn, .actions, .skip, #copy-email, .contact-row a.btn[href^="mailto"] { display: none !important; }
+  body { background: #fff; color: #000; font-size: 11pt; }
+  section.block { padding-block: 18px; break-inside: avoid-page; }
+  .project, .pipeline { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#top">Skip to content</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="mark" href="#top">Sashaank Suresh</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#research">Research</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Switch color theme">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <p class="eyebrow">Data Engineering · Cincinnati, OH</p>
+    <h1>Sashaank Suresh</h1>
+    <p class="lede">M.S. Information Systems student at the University of Cincinnati with <strong>nearly 3 years of industry experience</strong> building end-to-end data pipelines, from source integration to validated, analytics-ready data. I combine SQL and Python engineering with team leadership and stakeholder management.</p>
+    <div class="actions">
+      <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        View resume
+      </a>
+      <a class="btn" href="https://www.linkedin.com/in/sashaanksuresh/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
+        LinkedIn
+      </a>
+      <a class="btn" href="#contact">Get in touch</a>
+    </div>
+    <div class="meta-line">
+      <span><i class="dot" aria-hidden="true"></i>Seeking Summer 2027 data roles</span>
+      <span>M.S. expected Dec 2027</span>
+      <span>Graduate Teaching Assistant, UC</span>
+    </div>
+
+    <div class="pipeline" role="list" aria-label="Career highlights arranged as pipeline stages">
+      <div class="stage" role="listitem">
+        <div class="stage-label"><b>01</b> Source</div>
+        <div class="stage-num">7</div>
+        <p class="stage-text">enterprise data migrations delivered for SaaS implementations</p>
+      </div>
+      <div class="stage" role="listitem">
+        <div class="stage-label"><b>02</b> Transform</div>
+        <div class="stage-num">75%</div>
+        <p class="stage-text">faster ingestion from ETL/ELT pipelines for financial data</p>
+      </div>
+      <div class="stage" role="listitem">
+        <div class="stage-label"><b>03</b> Validate</div>
+        <div class="stage-num">15%</div>
+        <p class="stage-text">higher data accuracy, with 20% less manual rework</p>
+      </div>
+      <div class="stage" role="listitem">
+        <div class="stage-label"><b>04</b> Deliver</div>
+        <div class="stage-num">55%</div>
+        <p class="stage-text">shorter delivery timelines leading an integration pod</p>
+      </div>
+    </div>
+    <p class="pipeline-note">Results from Psiog Digital, 2024–2026, laid out the way a pipeline runs.</p>
+  </div>
+
+  <!-- Experience -->
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>Nearly three years taking enterprise data from source systems to reliable, reportable form, now teaching data fundamentals while I finish my master's.</p>
+      </div>
+      <div class="section-body">
+
+        <div class="org">
+          <div class="org-name">University of Cincinnati</div>
+          <div class="org-place">Cincinnati, OH</div>
+          <div class="role">
+            <div class="role-head"><span class="role-title">Graduate Teaching Assistant</span><span class="when">Aug 2026 – Present</span></div>
+            <ul class="points">
+              <li>Teach and support the <em>Digital Technologies in Business</em> course, covering Microsoft Excel, Access, Word, and cloud-based collaboration tools.</li>
+              <li>Guide <strong>50+</strong> students in data organization, reporting, database fundamentals, and business productivity solutions.</li>
+              <li>Collaborate with faculty to deliver technology-enabled instruction across business technology coursework.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="org">
+          <div class="org-name">Psiog Digital Pvt. Ltd.</div>
+          <div class="org-place">Chennai, India · Integration team for a leading US-based FinTech client · 2 years 11 months</div>
+
+          <div class="role">
+            <div class="role-head"><span class="role-title">Senior Software Engineer</span><span class="when">Jun 2025 – Jun 2026</span></div>
+            <ul class="points">
+              <li>Reduced delivery timelines by <strong>55%</strong> by leading a pod of integration developers across multiple customer implementations, standardizing development and review practices to improve code quality.</li>
+              <li>Collaborated with cross-functional stakeholders to translate integration requirements into scalable solutions, improving data accuracy by <strong>15%</strong> and reducing manual rework by <strong>20%</strong>.</li>
+              <li>Designed and implemented ETL/ELT data pipelines to ingest and process financial data, increasing ingestion rates by <strong>75%</strong> and reducing implementation complexity by <strong>40%</strong>.</li>
+              <li>Created source-to-target mapping documentation and validation methods, improving data quality, traceability, and governance.</li>
+              <li>Developed and optimized Boomi integration pipelines for secure data exchange between legacy systems and modern SaaS platforms, improving customer onboarding for financial systems.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="role-head"><span class="role-title">Software Engineer</span><span class="when">Jun 2024 – May 2025</span></div>
+            <ul class="points">
+              <li>Enabled <strong>7</strong> enterprise data migrations using ETL workflows for SaaS platform implementations, ensuring reliable data onboarding, data quality, and business continuity.</li>
+              <li>Increased application reliability from <strong>30% to 55%</strong> by delivering integration solutions for a US-based FinTech client, translating complex business requirements into platform configurations.</li>
+              <li>Owned data quality by building reusable Boomi integrations, SQL transformations, and validation workflows for enterprise ETL.</li>
+              <li>Acted as the liaison between business teams and technical stakeholders to keep project delivery on track.</li>
+            </ul>
+          </div>
+
+          <div class="role">
+            <div class="role-head"><span class="role-title">Graduate Trainee</span><span class="when">Aug 2023 – Jun 2024</span></div>
+            <ul class="points">
+              <li>Completed intensive training in DBMS, data warehousing, business intelligence, and ETL.</li>
+              <li>Built SQL reporting and data integration solutions using data warehousing concepts to generate business insights.</li>
+              <li>Built E-Ritchie, an e-commerce platform bringing multiple gadget stores together (ReactJS, REST API, Firebase), with <strong>10+</strong> core shopping and user management features, including authentication and order processing.</li>
+              <li>Developed Sweet Sixteen Alliance, an airline booking system (ReactJS, C# .NET, SQL Server), for flight search and ticketing.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="block" id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Projects</h2>
+        <p>From process models to working software: a graduate systems analysis project, plus two applications built during my trainee year.</p>
+      </div>
+      <div class="section-body projects">
+
+        <article class="project feature">
+          <div class="project-top">
+            <h3>Automated Parking Location Finder</h3>
+            <span class="when">Fall 2026</span>
+          </div>
+          <p class="context">Systems Analysis &amp; Design graduate course · University of Cincinnati · team of 4</p>
+          <ul class="points">
+            <li>Modeled a parking reservation system using UML use case and class diagrams (<strong>5</strong> actors, <strong>10</strong> classes) and a <strong>5</strong>-lane BPMN process from destination to payment.</li>
+            <li>Automated the workflow end to end in n8n, integrating OpenStreetMap (Nominatim, Overpass API) and Gmail to rank and email the top <strong>3</strong> nearby parking options.</li>
+            <li>Traced each use case to a BPMN task and an n8n node, translating gateways and end events into IF and No-Op nodes and adding API retries and private-lot filtering.</li>
+          </ul>
+          <div class="flow" aria-label="n8n workflow steps">
+            <span>Web form request</span><i aria-hidden="true">→</i>
+            <span>Geocode (Nominatim)</span><i aria-hidden="true">→</i>
+            <span>Find lots (Overpass API)</span><i aria-hidden="true">→</i>
+            <span>Rank top 3</span><i aria-hidden="true">→</i>
+            <span>Email (Gmail)</span>
+          </div>
+          <div class="tags"><span class="tag">UML</span><span class="tag">BPMN</span><span class="tag">n8n</span><span class="tag">OpenStreetMap</span><span class="tag">Workflow automation</span></div>
+        </article>
+
+        <div class="project-pair">
+          <article class="project">
+            <div class="project-top"><h3>E-Ritchie</h3><span class="when">2023–24</span></div>
+            <p class="context">Multi-store gadget e-commerce platform · Graduate Trainee, Psiog Digital</p>
+            <ul class="points">
+              <li>Brought listings from multiple gadget stores into one shopping platform, implementing <strong>10+</strong> core shopping and user management features with ReactJS and REST APIs.</li>
+              <li>Built user authentication and account management features.</li>
+              <li>Developed product catalog management and order processing workflows for customers.</li>
+            </ul>
+            <div class="tags"><span class="tag">ReactJS</span><span class="tag">REST API</span><span class="tag">Firebase</span></div>
+          </article>
+          <article class="project">
+            <div class="project-top"><h3>Sweet Sixteen Alliance</h3><span class="when">2023–24</span></div>
+            <p class="context">Airline booking system · Graduate Trainee, Psiog Digital</p>
+            <ul class="points">
+              <li>Developed flight search functionality for travelers.</li>
+              <li>Built ticket management for booking and managing reservations.</li>
+              <li>Built the application with a ReactJS front end, C# .NET, and a SQL Server database.</li>
+            </ul>
+            <div class="tags"><span class="tag">ReactJS</span><span class="tag">C# .NET</span><span class="tag">SQL Server</span></div>
+          </article>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section class="block" id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Research</h2>
+        <p>Two peer-reviewed papers from my undergraduate work in machine learning and signal processing.</p>
+      </div>
+      <div class="section-body pubs">
+
+        <article class="pub">
+          <span class="when">Apr 2023</span>
+          <div>
+            <h3>Skin Lesion Classification for Melanoma using ABCD Method</h3>
+            <p class="venue">Springer, Communications in Computer and Information Science (CCIS)</p>
+            <ul class="points">
+              <li>Led research and dataset collection, building a CNN-based deep learning model to classify skin lesions for melanoma detection.</li>
+              <li>Implemented a novel diagnostic algorithm using ABCD parameters (asymmetry, border, color, diameter) to improve detection.</li>
+              <li>Optimized the CNN model through feature engineering and model tuning.</li>
+            </ul>
+            <div class="figures">
+              <div class="figure"><b>85.33%</b><span>classification accuracy</span></div>
+              <div class="figure"><b>+10%</b><span>detection accuracy</span></div>
+              <div class="figure"><b>−8%</b><span>false negatives</span></div>
+            </div>
+            <a class="doi" href="https://doi.org/10.1007/978-3-031-75957-4_27" target="_blank" rel="noopener">doi:10.1007/978-3-031-75957-4_27</a>
+          </div>
+        </article>
+
+        <article class="pub">
+          <span class="when">Jan 2022</span>
+          <div>
+            <h3>Temporal and Spectral Feature Based Gender Recognition from Audio Signals</h3>
+            <p class="venue">IEEE Xplore</p>
+            <ul class="points">
+              <li>Developed an audio classification model for gender recognition.</li>
+              <li>Extracted temporal and spectral features from raw audio signals as model inputs.</li>
+              <li>Validated the features with t-tests, improving model reliability.</li>
+            </ul>
+            <div class="figures">
+              <div class="figure"><b>87%</b><span>recognition accuracy</span></div>
+              <div class="figure"><b>−30%</b><span>classification error</span></div>
+            </div>
+            <a class="doi" href="https://doi.org/10.1109/IC3IOT53935.2022.9767929" target="_blank" rel="noopener">doi:10.1109/IC3IOT53935.2022.9767929</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Skills</h2>
+        <p>Tools I have used in production work, coursework, and research.</p>
+      </div>
+      <div class="section-body">
+        <dl class="skills">
+          <div class="skill-row"><dt>Data engineering</dt><dd>Python, SQL (advanced), T-SQL, ETL/ELT, data pipelines, source-to-target mapping, data modeling, data validation, data quality, data migration, Azure Data Factory, SSIS</dd></div>
+          <div class="skill-row"><dt>Databases</dt><dd>SQL Server, MySQL, Oracle Autonomous Database</dd></div>
+          <div class="skill-row"><dt>Analytics &amp; BI</dt><dd>Power BI, SSRS, Microsoft Excel, Microsoft Access, Pandas, NumPy, Matplotlib, data visualization, exploratory data analysis, statistical analysis</dd></div>
+          <div class="skill-row"><dt>Cloud &amp; integration</dt><dd>Microsoft Azure, Oracle Cloud Infrastructure (OCI), Boomi, REST APIs, API integration, XML, Postman</dd></div>
+          <div class="skill-row"><dt>Analysis &amp; modeling</dt><dd>Requirements gathering, source-to-target mapping, UML (use case, class, sequence), BPMN, C4 model, experience modeling, n8n workflow automation</dd></div>
+          <div class="skill-row"><dt>Machine learning</dt><dd>TensorFlow, Keras, Scikit-learn, CNNs, feature engineering, model training and evaluation, Jupyter Notebook</dd></div>
+          <div class="skill-row"><dt>Programming</dt><dd>C#, .NET Core, ReactJS, HTML</dd></div>
+          <div class="skill-row"><dt>Currently learning</dt><dd>Databricks, PySpark, Lakeflow, DevOps and CI/CD for data pipelines</dd></div>
+          <div class="skill-row"><dt>Languages</dt><dd>English (full professional), Tamil (native), Hindi (limited working)</dd></div>
+          <div class="skill-row"><dt>Delivery tools</dt><dd>Git, GitHub, Bitbucket, Azure DevOps, Jira, Confluence, code reviews</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education & certifications -->
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Education</h2>
+        <p>Graduate study in information systems, after an engineering degree.</p>
+      </div>
+      <div class="section-body">
+        <div class="two-col">
+          <div class="edu">
+            <span class="when">Expected Dec 2027</span>
+            <h3>M.S. in Information Systems</h3>
+            <p class="school">University of Cincinnati, Carl H. Lindner College of Business</p>
+            <div class="facts">
+              <span>GPA 4.00 / 4.00 · Graduate Certificate: Artificial Intelligence in Business</span>
+              <span class="label">Coursework</span>
+              <span>Data Warehousing &amp; Business Intelligence, Database Systems, Big Data Integration, Integration with Cloud Systems, Systems Analysis &amp; Design</span>
+            </div>
+          </div>
+          <div class="edu">
+            <span class="when">May 2023</span>
+            <h3>B.E. in Electronics and Communication Engineering</h3>
+            <p class="school">Sri Sai Ram Engineering College, Chennai, India</p>
+            <div class="facts">
+              <span>GPA 3.68 / 4.00 · Best Student Awardee, Institution of Engineers India (IEI), 2023</span>
+              <span class="label">Coursework</span>
+              <span>Cloud Computing, Data Structures, Soft Computing, Digital Image Processing</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="font-size: var(--step-2); margin-top: 48px;">Certifications &amp; training</h3>
+        <ul class="cert-list" style="margin-top: 16px;">
+          <li><div><span class="issuer">Databricks</span>Build Data Pipelines with Apache Spark Declarative Pipelines</div><span class="when">2026</span></li>
+          <li><div><span class="issuer">Databricks</span>Data Ingestion with Lakeflow Connect</div><span class="when">2026</span></li>
+          <li><div><span class="issuer">Databricks</span>Deploy Workloads with Lakeflow Jobs</div><span class="when">2026</span></li>
+          <li><div><span class="issuer">Databricks</span>DevOps Essentials for Data Engineering</div><span class="when">2026</span></li>
+          <li><div><span class="issuer">Boomi</span>Professional Integration Developer</div><span class="when">2024</span></li>
+          <li><div><span class="issuer">DeepLearning.AI</span>AI for Everyone</div><span class="when">2020</span></li>
+          <li><div><span class="issuer">MathWorks</span>MATLAB Onramp</div><span class="when"></span></li>
+        </ul>
+        <p class="cert-note">Databricks courses completed during the Databricks Learning Festival.</p>
+
+        <h3 style="font-size: var(--step-2); margin-top: 48px;">Awards</h3>
+        <ul class="cert-list" style="margin-top: 16px;">
+          <li><div><span class="issuer">Psiog Digital</span>Workplace Energizer Award</div><span class="when">2024–25</span></li>
+          <li><div><span class="issuer">Institution of Engineers India (IEI)</span>Best Student Award</div><span class="when">2023</span></li>
+        </ul>
+
+        <h3 style="font-size: var(--step-2); margin-top: 48px;">Beyond work</h3>
+        <ul class="cert-list" style="margin-top: 16px;">
+          <li><div><span class="issuer">Team Evega Racing, SAE eBAJA</span>Crew member, Electric Powertrain Subsystem. Led the cost and finance division, managing budgets and resource planning for a national electric vehicle competition team that placed Runner-Up in All Terrain Performance.</div><span class="when">2021–22</span></li>
+          <li><div><span class="issuer">Rotary International</span>Member Rotarian</div><span class="when">2022–Present</span></li>
+          <li><div><span class="issuer">Edgate Technologies Pvt. Ltd.</span>Student Intern</div><span class="when">Apr–May 2021</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Let's talk data.</h2>
+      <p class="sub">I'm looking for Summer 2027 internships in data engineering, data analytics, and systems analysis, available full time from May to August 2027 and open to relocating. Email is the fastest way to reach me.</p>
+      <div class="contact-rows">
+        <div class="contact-row">
+          <code id="email-text">sureshs8@mail.uc.edu</code>
+          <button class="btn" id="copy-email" type="button">Copy email</button>
+          <a class="btn" href="mailto:sureshs8@mail.uc.edu">Open in mail app</a>
+        </div>
+        <div class="contact-row">
+          <a class="btn" href="https://www.linkedin.com/in/sashaanksuresh/" target="_blank" rel="noopener">linkedin.com/in/sashaanksuresh</a>
+        </div>
+        <p class="copy-status" id="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Sashaank Suresh · Cincinnati, OH · Updated December 2026</div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  var KEY = "ss-theme";
+  function systemDark() { return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches; }
+  try { var saved = localStorage.getItem(KEY); if (saved === "dark" || saved === "light") root.setAttribute("data-theme", saved); } catch (e) {}
+  document.getElementById("theme-toggle").addEventListener("click", function () {
+    var current = root.getAttribute("data-theme") || (systemDark() ? "dark" : "light");
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+  });
+
+  var status = document.getElementById("copy-status");
+  document.getElementById("copy-email").addEventListener("click", function () {
+    var text = document.getElementById("email-text").textContent;
+    function selectFallback() {
+      var range = document.createRange();
+      range.selectNodeContents(document.getElementById("email-text"));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      status.textContent = "Email selected. Press Ctrl+C or Cmd+C to copy.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { status.textContent = "Email copied."; }, selectFallback);
+    } else { selectFallback(); }
+  });
+})();
+</script>
+</body>
+</html>
