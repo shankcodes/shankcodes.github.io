@@ -20,7 +20,7 @@ Looking for: Summer 2027 internships in data engineering, data analytics, busine
 Contact: sureshs8@mail.uc.edu, sashaanksuresh@gmail.com, linkedin.com/in/sashaanksuresh. Portfolio: shankcodes.github.io.
 
 EDUCATION
-- M.S. Information Systems, University of Cincinnati, Carl H. Lindner College of Business. GPA 4.00/4.00. Expected December 2027. Graduate Certificate in Artificial Intelligence in Business. Coursework: Data Warehousing & Business Intelligence, Database Systems, Big Data Integration, Integration with Cloud Systems, Systems Analysis & Design.
+- M.S. Information Systems, University of Cincinnati, Carl H. Lindner College of Business. GPA 4.00/4.00. Expected December 2027. Graduate Certificate in Artificial Intelligence in Business. Coursework: Integration with Cloud Systems, Systems Analysis & Design, IS Project Management, ERP I, Data Analysis (first semester, Fall 2026), plus Data Warehousing & Business Intelligence, Database Systems, Big Data Integration.
 - B.E. Electronics and Communication Engineering, Sri Sai Ram Engineering College, Chennai, India. GPA 3.68/4.00. May 2023. Best Student Awardee, Institution of Engineers India (IEI), 2023.
 
 EXPERIENCE
@@ -36,6 +36,7 @@ EXPERIENCE
 TESTIMONIAL (June 2025, a PMP-certified project manager on the FinTech client engagement): thanked Sashaank for rebuilding a customer's Payment Import, working 20+ hours straight on a critical issue, which kept the go-live on schedule with full functionality; described his ownership and perseverance as exceptional.
 
 PROJECTS AND RESEARCH
+- BookNest (Fall 2026, Integration with Cloud Systems graduate course, team of 3; Sashaank was Scrum Master and led API integration): live reading-tracker web app in C# and ASP.NET Core. He ran 3 one-week sprints on Jira, built the Google Books search service, filled missing covers from Open Library by ISBN-13, connected a partner team's web service, published a read-only JSON books API with an OpenAPI 3.0 description, and set up GitHub Actions deployment to Azure App Service. Data is stored in Azure SQL. Live: booknests-f8fwfkgud7fgeccj.mexicocentral-01.azurewebsites.net, code: github.com/shankcodes/IS7024_GroupProject.
 - Automated Parking Location Finder (Fall 2026, graduate course, team of 4): UML use case and class diagrams (5 actors, 10 classes), 5-lane BPMN process, n8n automation with OpenStreetMap (Nominatim, Overpass API) and Gmail ranking and emailing the top 3 parking options, API retries and private-lot filtering.
 - ERPsim Year-End Cup WEST 2026 (ERPsim Lab, HEC Montreal, December 2026): University of Cincinnati team of five placed 1st of 12 university teams from four continents in a 3-hour international SAP simulation running a simulated German dairy business, handling forecasting, production planning and stock transfers. Sashaank owned product pricing and held the team's margin through a rising carbon tax and market disruptions.
 - Paper: Skin Lesion Classification for Melanoma using ABCD Method, Springer CCIS, April 2023. CNN model, 85.33% classification accuracy, detection accuracy up 10%, false negatives down 8%.
