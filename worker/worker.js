@@ -6,10 +6,11 @@
  *   POST   /feedback         { name, role, rating, message, website } -> { ok }
  *   GET    /admin/feedback   (Authorization: Bearer ADMIN_TOKEN) -> { items: [...] }
  *   DELETE /admin/feedback/:id (Authorization: Bearer ADMIN_TOKEN) -> { ok }
+ *   GET    /admin/gc/stats/*  (Authorization: Bearer ADMIN_TOKEN) -> GoatCounter API v0 stats, read with GOATCOUNTER_KEY
  *
  * Settings (Cloudflare dashboard → your Worker → Settings)
- *   Secrets:   GEMINI_API_KEY, ADMIN_TOKEN
- *   Variables: ALLOWED_ORIGIN (default https://shankcodes.github.io), GEMINI_MODEL (default gemini-3.1-flash-lite)
+ *   Secrets:   GEMINI_API_KEY, ADMIN_TOKEN, GOATCOUNTER_KEY (optional, for the admin traffic dashboard)
+ *   Variables: ALLOWED_ORIGIN (default https://shankcodes.github.io), GEMINI_MODEL (default gemini-3.1-flash-lite), GOATCOUNTER_SITE (default shankcodes)
  *   KV binding: FEEDBACK  (a KV namespace)
  */
 
@@ -168,6 +169,17 @@ async function listFeedback(env, headers) {
   return json({ items: items.filter(Boolean).sort((a, b) => (a.ts < b.ts ? 1 : -1)) }, 200, headers);
 }
 
+async function goatcounter(sub, search, env, headers) {
+  if (!env.GOATCOUNTER_KEY) return json({ error: "no_goatcounter_key" }, 503, headers);
+  const site = String(env.GOATCOUNTER_SITE || "shankcodes").replace(/[^a-z0-9-]/gi, "");
+  const r = await fetch("https://" + site + ".goatcounter.com/api/v0/" + sub + (search || ""), {
+    headers: { "Authorization": "Bearer " + env.GOATCOUNTER_KEY, "Content-Type": "application/json" },
+  });
+  if (r.status === 401 || r.status === 403) return json({ error: "goatcounter_key_rejected" }, 502, headers);
+  if (!r.ok) return json({ error: "goatcounter_http_" + r.status }, 502, headers);
+  return new Response(await r.text(), { status: 200, headers: { ...headers, "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" } });
+}
+
 export default {
   async fetch(req, env) {
     const headers = cors(env, req);
@@ -182,6 +194,8 @@ export default {
         if (req.method === "GET" && path === "/admin/feedback") return await listFeedback(env, headers);
         const m = path.match(/^\/admin\/feedback\/(fb:[^/]+)$/);
         if (req.method === "DELETE" && m) { await env.FEEDBACK.delete(m[1]); return json({ ok: true }, 200, headers); }
+        const g = path.match(/^\/admin\/gc\/(stats\/(?:total|hits|toprefs|locations|browsers|systems|sizes))$/);
+        if (req.method === "GET" && g) return await goatcounter(g[1], url.search, env, headers);
       }
       if (path === "/" || path === "/health") return json({ ok: true, service: "portfolio-api" }, 200, headers);
       return json({ error: "not_found" }, 404, headers);

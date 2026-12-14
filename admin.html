@@ -81,6 +81,8 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 .tag-ev { font-family: var(--font-mono); font-size: 0.72rem; border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; color: var(--muted); }
 [hidden] { display: none !important; }
 @media (max-width: 820px) { .kpis, .pipe { grid-template-columns: repeat(2, minmax(0, 1fr)); } .grid { grid-template-columns: minmax(0, 1fr); } .pipe div:nth-child(2) { border-right: 0; } }
+.via-worker { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.via-worker h3 { margin: 0 0 4px; font-size: 1.05rem; }
 </style>
 </head>
 <body>
@@ -116,6 +118,11 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
         </div>
       </form>
       <p class="msg" id="connect-msg" role="status" aria-live="polite"></p>
+      <div class="via-worker">
+        <h3>Or connect through your Worker</h3>
+        <p class="help">Recommended. Your GoatCounter key stays in Cloudflare as the <code>GOATCOUNTER_KEY</code> secret, and ad blockers can't block the request. Uses the Worker URL and admin token from <a href="#fb-view">Visitor feedback</a> below.</p>
+        <div class="row" style="margin-top:10px"><button class="btn primary" type="button" id="via-worker">Connect through my Worker</button></div>
+      </div>
     </div>
   </section>
 
@@ -203,7 +210,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
 (function () {
   "use strict";
   var KEY = "ss-gc-admin";
-  var state = { code: "", token: "", daily: [], pages: [] };
+  var state = { code: "", token: "", via: "direct", daily: [], pages: [] };
   var $ = function (id) { return document.getElementById(id); };
   var nf = new Intl.NumberFormat("en-US");
 
@@ -211,25 +218,38 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     var raw = null;
     try { raw = localStorage.getItem(KEY) || sessionStorage.getItem(KEY); } catch (e) {}
     if (!raw) return false;
-    try { var o = JSON.parse(raw); state.code = o.code; state.token = o.token; return !!(o.code && o.token); } catch (e) { return false; }
+    try { var o = JSON.parse(raw); state.code = o.code || "shankcodes"; state.token = o.token || ""; state.via = o.via === "worker" ? "worker" : "direct"; return state.via === "worker" ? fbLoad() : !!(o.code && o.token); } catch (e) { return false; }
   }
   function save(remember) {
-    var v = JSON.stringify({ code: state.code, token: state.token });
+    var v = JSON.stringify(state.via === "worker" ? { via: "worker", code: state.code } : { code: state.code, token: state.token });
     try { sessionStorage.setItem(KEY, v); if (remember) localStorage.setItem(KEY, v); else localStorage.removeItem(KEY); } catch (e) {}
   }
-  function forget() { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} state.token = ""; }
+  function forget() { try { localStorage.removeItem(KEY); sessionStorage.removeItem(KEY); } catch (e) {} state.token = ""; state.via = "direct"; }
 
   var calls = 0, rows = 0;
   function api(path, params) {
-    var url = "https://" + encodeURIComponent(state.code) + ".goatcounter.com/api/v0/" + path;
     var qs = Object.keys(params || {}).map(function (k) { return encodeURIComponent(k) + "=" + encodeURIComponent(params[k]); }).join("&");
-    if (qs) url += "?" + qs;
     calls++;
+    if (state.via === "worker") {
+      if (!fbLoad()) return Promise.reject(new Error("Enter your Worker URL and admin token under Visitor feedback first."));
+      var wurl = fb.api.replace(/\/+$/, "") + "/admin/gc/" + path + (qs ? "?" + qs : "");
+      return fetch(wurl, { headers: { "Authorization": "Bearer " + fb.token } }).then(function (r) {
+        if (r.status === 401) throw new Error("The Worker rejected your admin token.");
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (r.ok) return j;
+          if (j.error === "no_goatcounter_key") throw new Error("Add your GoatCounter API key as the GOATCOUNTER_KEY secret on the Worker in Cloudflare, then redeploy.");
+          if (j.error === "goatcounter_key_rejected") throw new Error("GoatCounter rejected the GOATCOUNTER_KEY secret. Check it has the Read statistics permission.");
+          if (r.status === 404) throw new Error("Your Worker is running older code. Paste the latest worker/worker.js into Cloudflare and deploy.");
+          throw new Error("The Worker returned HTTP " + r.status + (j.error ? " (" + j.error + ")" : "") + ".");
+        });
+      }, function () { throw new Error("Could not reach your Worker. Check the Worker URL."); });
+    }
+    var url = "https://" + encodeURIComponent(state.code) + ".goatcounter.com/api/v0/" + path + (qs ? "?" + qs : "");
     return fetch(url, { headers: { "Authorization": "Bearer " + state.token, "Content-Type": "application/json" } }).then(function (r) {
       if (r.status === 401 || r.status === 403) throw new Error("GoatCounter rejected the API key. Check that it is correct and has the Read statistics permission.");
       if (!r.ok) throw new Error("GoatCounter returned HTTP " + r.status + " for " + path + ".");
       return r.json();
-    }, function () { throw new Error("Could not reach " + state.code + ".goatcounter.com. Check the site code and your connection."); });
+    }, function () { throw new Error("Could not reach " + state.code + ".goatcounter.com. Ad blockers often block it: use \u201cConnect through my Worker\u201d instead."); });
   }
 
   function range() {
@@ -284,7 +304,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     var r = range(); calls = 0; rows = 0;
     var t0 = performance.now();
     $("dash-msg").className = "msg"; $("dash-msg").textContent = "Fetching data…";
-    $("dash-sub").textContent = state.code + ".goatcounter.com · " + $("range").options[$("range").selectedIndex].text;
+    $("dash-sub").textContent = state.code + ".goatcounter.com" + (state.via === "worker" ? " via your Worker" : "") + " · " + $("range").options[$("range").selectedIndex].text;
     var base = { start: r.start, end: r.end };
     var pages = ["toprefs", "locations", "browsers", "systems", "sizes"];
     Promise.all([
@@ -353,7 +373,7 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     e.preventDefault();
     var code = $("gc-code").value.trim().toLowerCase(), token = $("gc-token").value.trim();
     if (!code || !token) { showConnect("Enter both the site code and the API key.", true); (code ? $("gc-token") : $("gc-code")).focus(); return; }
-    state.code = code; state.token = token;
+    state.code = code; state.token = token; state.via = "direct";
     $("connect-msg").className = "msg"; $("connect-msg").textContent = "Checking the key…";
     api("stats/total", { start: range().start, end: range().end }).then(function () {
       save($("gc-remember").checked); $("gc-token").value = ""; showDash();
@@ -365,7 +385,6 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
   $("signout").addEventListener("click", function () { forget(); showConnect("Key removed from this browser."); $("gc-token").focus(); });
   window.addEventListener("resize", function () { if (state.daily.length && !$("dash-view").hidden) drawChart(state.daily); });
 
-  if (load()) { $("gc-code").value = state.code; showDash(); }
 
   /* ---------- Visitor feedback (Cloudflare Worker) ---------- */
   var FKEY = "ss-fb-admin", fb = { api: "", token: "", items: [] };
@@ -423,6 +442,16 @@ td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
     document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   });
   if (fbLoad()) { $("fb-api").value = fb.api; fbRefresh(); }
+  $("via-worker").addEventListener("click", function () {
+    if (!fbLoad()) { showConnect("First enter your Worker URL and admin token under Visitor feedback below, tick Remember if you like, and click Load feedback.", true); $("fb-api").focus(); return; }
+    state.via = "worker"; state.code = "shankcodes"; state.token = "";
+    $("connect-msg").className = "msg"; $("connect-msg").textContent = "Checking through your Worker…";
+    var r = range();
+    api("stats/total", { start: r.start, end: r.end }).then(function () { save(true); showDash(); })
+      .catch(function (err) { state.via = "direct"; showConnect(err.message, true); });
+  });
+
+  if (load()) { $("gc-code").value = state.code; showDash(); }
 })();
 </script>
 </body>

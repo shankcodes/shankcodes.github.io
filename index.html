@@ -834,6 +834,7 @@ details.more .pubs { margin-top: 12px; }
           <summary>Affiliations</summary>
           <ul class="cert-list aff-list">
             <li><div class="aff"><img class="aff-logo" src="img/rotary-logo.jpg" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"><div><span class="issuer">Rotary International</span>Member</div></div><span class="when">Since June 2022</span></li>
+            <li><div class="aff"><div><span class="issuer">Team Evega Racing (SAE eBAJA)</span>Crew Member, Electric Powertrain · led the cost and finance division · team Runner-Up in All Terrain Performance</div></div><span class="when">2021 – 2022</span></li>
           </ul>
         </details>
       </div>
@@ -1125,6 +1126,7 @@ details.more .pubs { margin-top: 12px; }
     ["leadership", "As a Senior Software Engineer at Psiog Digital, Sashaank led a pod of integration developers, standardized development and code review practices, and cut delivery timelines by 55%."],
     ["authorization", "Sashaank is happy to discuss that directly. Please email him at sureshs8@mail.uc.edu."],
     ["community", "Sashaank is a Rotarian, a member of Rotary International since June 2022. He values community service for the real-world experience and connections it brings."],
+    ["evega", "As an undergraduate, Sashaank was a crew member on Team Evega Racing, an SAE eBAJA electric vehicle team (July 2021 to May 2022). He worked on the electric powertrain and led the cost and finance division, and the team placed Runner-Up in All Terrain Performance."],
     ["hello", "Hi! Ask about Sashaank's skills, experience, results, awards, education, projects or availability."]
   ];
   var SEED = [
@@ -1140,7 +1142,7 @@ details.more .pubs { margin-top: 12px; }
     "CREATE TABLE about (topic TEXT, answer TEXT);",
     "INSERT INTO about VALUES " + ABOUT.map(function (a) { return "('" + a[0] + "','" + a[1].replace(/'/g, "''") + "')"; }).join(",") + ";",
     "CREATE TABLE awards (award TEXT, organization TEXT, year INTEGER);",
-    "INSERT INTO awards VALUES ('1st of 12 teams, ERPsim Year-End Cup WEST 2026 (UC team)','ERPsim Lab, HEC Montréal',2026),('Workplace Energizer Award','Psiog Digital',2025),('Best Student Award','Institution of Engineers India (IEI)',2023);",
+    "INSERT INTO awards VALUES ('1st of 12 teams, ERPsim Year-End Cup WEST 2026 (UC team)','ERPsim Lab, HEC Montréal',2026),('Workplace Energizer Award','Psiog Digital',2025),('Best Student Award','Institution of Engineers India (IEI)',2023),('Runner-Up, All Terrain Performance (Team Evega Racing)','SAE eBAJA',2022);",
     "CREATE TABLE projects (name TEXT, year TEXT, context TEXT, stack TEXT);",
     "INSERT INTO projects VALUES ('Automated Parking Location Finder','2026','Graduate course, team of 4','UML, BPMN, n8n, OpenStreetMap, Gmail'),('E-Ritchie','2023-24','Graduate Trainee, Psiog Digital','ReactJS, REST API, Firebase'),('Sweet Sixteen Alliance','2023-24','Graduate Trainee, Psiog Digital','ReactJS, C# .NET, SQL Server');",
     "CREATE TABLE publications (title TEXT, venue TEXT, published TEXT, accuracy_pct REAL);",
@@ -1211,6 +1213,7 @@ details.more .pubs { margin-top: 12px; }
     if (any(q, ["available", "availab", "start date", "when can", "relocat", "full time", "full-time", "summer", "intern"])) return { intro: "", sql: aboutQ("availability") };
     if (any(q, ["looking for", "what role", "which role", "target", "interested in", "kind of job", "type of job", "want to"])) return { intro: "", sql: aboutQ("roles") };
     if (any(q, ["contact", "email", "e-mail", "reach", "linkedin", "phone", "get in touch", "hire"])) return { intro: "", sql: aboutQ("contact") };
+    if (any(q, ["evega", "baja", "sae", "racing", "race car", "vehicle", "motorsport", "powertrain", "student team"])) return { intro: "", sql: aboutQ("evega") };
     if (any(q, ["rotary", "rotarian", "volunteer", "community", "affiliat", "club", "extracurricular", "outside work", "nonprofit", "non-profit", "social service"])) return { intro: "", sql: aboutQ("community") };
     if (any(q, ["award", " won", " win", "prize", "honor", "honour", "recogni", "erpsim", "competition", "cup"])) return { intro: "", sql: QUERIES[4] };
     if (any(q, ["learning", "learn", "currently", "course", "certif"])) return { intro: "", sql: QUERIES[3] };
