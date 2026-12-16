@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sashaank Suresh · Data Engineering, Analytics &amp; BI</title>
-<meta name="description" content="Sashaank Suresh is an M.S. Information Systems student at the University of Cincinnati with nearly 3 years of data integration experience, looking for Summer 2027 internships in data engineering, data analytics, BI and technical business or systems analysis.">
+<meta name="description" content="Sashaank Suresh is an M.S. Information Systems student at the University of Cincinnati with nearly 3 years of data integration experience, looking for Summer 2027 internships in data engineering, data analytics, BI, technical business or systems analysis, AI and forward deployed engineering.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
@@ -389,6 +389,8 @@ footer .wrap { display: grid; gap: 4px; }
 .btn:active, .chip:active { transform: translateY(0); box-shadow: none; }
 .stage:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 .stage-panel > * { animation: rise 0.35s ease both; }
+.next-note { margin-top: 14px; max-width: 46em; }
+p.next-note.match { padding-left: 8px; }
 @media print { .anim .reveal { opacity: 1 !important; transform: none !important; } }
 
 .linklike { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
@@ -565,7 +567,7 @@ details.more .pubs { margin-top: 12px; }
         <div><dt>Now</dt><dd>Graduate student at UC's Lindner College of Business (GPA 4.00, graduating December 2027) and a Graduate Teaching Assistant. Part of the UC team that placed <span class="num">1st of 12</span> university teams at the ERPsim Year-End Cup WEST 2026.</dd></div>
         <div><dt>Before</dt><dd>Nearly 3 years at Psiog Digital on the integration team for a US FinTech client, growing from Graduate Trainee to Senior Software Engineer.</dd></div>
         <div><dt>Results</dt><dd><span class="num">7</span> enterprise data migrations, <span class="num">75%</span> faster data ingestion, <span class="num">15%</span> better data accuracy and <span class="num">55%</span> shorter delivery timelines.</dd></div>
-        <div><dt>Next</dt><dd>Summer 2027 internships in data engineering, data analytics, business intelligence, and technical business or systems analysis.</dd></div>
+        <div><dt>Next</dt><dd>Summer 2027 internships in data engineering, data analytics, business intelligence, technical business or systems analysis, AI, and forward deployed engineering.</dd></div>
       </dl>
       <div class="actions">
         <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener" data-track="resume-open">
@@ -611,6 +613,8 @@ details.more .pubs { margin-top: 12px; }
           <button class="chip" type="button" aria-pressed="false" data-role="da">Data Analytics</button>
           <button class="chip" type="button" aria-pressed="false" data-role="bi">Business Intelligence</button>
           <button class="chip" type="button" aria-pressed="false" data-role="ba">Technical Business / Systems Analysis</button>
+          <button class="chip" type="button" aria-pressed="false" data-role="ai">AI &amp; Machine Learning</button>
+          <button class="chip" type="button" aria-pressed="false" data-role="fde">Forward Deployed Engineering</button>
           <p class="lens-status" id="lens-status" aria-live="polite">Pick a role to highlight the parts of my story that matter most for it.</p>
         </div>
       </div>
@@ -625,13 +629,13 @@ details.more .pubs { margin-top: 12px; }
             <p class="lead">I studied Electronics and Communication Engineering at Sri Sai Ram Engineering College (GPA 3.68) and graduated in May 2023 as the Institution of Engineers India's Best Student Awardee. Two of my projects became peer-reviewed papers:</p>
 
             <ul class="paper-list">
-              <li data-roles="da"><span class="when">Apr 2023</span><span><b>Skin Lesion Classification for Melanoma using ABCD Method</b> · Springer CCIS · CNN model, <strong>85.33%</strong> accuracy<span class="match-tag">match</span></span></li>
-              <li data-roles="da"><span class="when">Jan 2022</span><span><b>Temporal and Spectral Feature Based Gender Recognition from Audio Signals</b> · IEEE Xplore · <strong>87%</strong> accuracy<span class="match-tag">match</span></span></li>
+              <li data-roles="da ai"><span class="when">Apr 2023</span><span><b>Skin Lesion Classification for Melanoma using ABCD Method</b> · Springer CCIS · CNN model, <strong>85.33%</strong> accuracy<span class="match-tag">match</span></span></li>
+              <li data-roles="da ai"><span class="when">Jan 2022</span><span><b>Temporal and Spectral Feature Based Gender Recognition from Audio Signals</b> · IEEE Xplore · <strong>87%</strong> accuracy<span class="match-tag">match</span></span></li>
             </ul>
             <details class="more">
               <summary>Read more about the research</summary>
               <div class="pubs">
-              <article class="pub" data-roles="da">
+              <article class="pub" data-roles="da ai">
                 <span class="when">Apr 2023</span>
                 <div>
                   <h4>Skin Lesion Classification for Melanoma using ABCD Method<span class="match-tag">match</span></h4>
@@ -648,7 +652,7 @@ details.more .pubs { margin-top: 12px; }
                   <a class="doi" href="https://doi.org/10.1007/978-3-031-75957-4_27" target="_blank" rel="noopener">doi:10.1007/978-3-031-75957-4_27<span class="sr-only"> (opens in a new tab)</span></a>
                 </div>
               </article>
-              <article class="pub" data-roles="da">
+              <article class="pub" data-roles="da ai">
                 <span class="when">Jan 2022</span>
                 <div>
                   <h4>Temporal and Spectral Feature Based Gender Recognition from Audio Signals<span class="match-tag">match</span></h4>
@@ -679,10 +683,10 @@ details.more .pubs { margin-top: 12px; }
             <h3 id="ch3-h">Moving enterprise data without breaking the business</h3>
             <p class="lead">As a Software Engineer I moved from building apps to moving real customer data: migrations from legacy systems onto SaaS platforms, where a missed record means a broken onboarding. I also earned the Boomi Professional Integration Developer certification.</p>
             <ul class="points">
-              <li data-roles="de">Enabled <strong>7</strong> enterprise data migrations using ETL workflows for SaaS platform implementations, ensuring reliable data onboarding, data quality, and business continuity.<span class="match-tag">match</span></li>
-              <li data-roles="ba de">Increased application reliability from <strong>30% to 55%</strong> by delivering integration solutions for the FinTech client, translating complex business requirements into platform configurations.<span class="match-tag">match</span></li>
+              <li data-roles="de fde">Enabled <strong>7</strong> enterprise data migrations using ETL workflows for SaaS platform implementations, ensuring reliable data onboarding, data quality, and business continuity.<span class="match-tag">match</span></li>
+              <li data-roles="ba de fde">Increased application reliability from <strong>30% to 55%</strong> by delivering integration solutions for the FinTech client, translating complex business requirements into platform configurations.<span class="match-tag">match</span></li>
               <li data-roles="de da">Owned data quality by building reusable Boomi integrations, SQL transformations, and validation workflows for enterprise ETL.<span class="match-tag">match</span></li>
-              <li data-roles="ba">Acted as the liaison between business teams and technical stakeholders to keep project delivery on track.<span class="match-tag">match</span></li>
+              <li data-roles="ba fde">Acted as the liaison between business teams and technical stakeholders to keep project delivery on track.<span class="match-tag">match</span></li>
             </ul>
           </div>
         </li>
@@ -716,14 +720,14 @@ details.more .pubs { margin-top: 12px; }
             </div>
 
             <ul class="points" style="margin-top: 20px;">
-              <li data-roles="de ba">Reduced delivery timelines by <strong>55%</strong> by leading a pod of integration developers and standardizing development and code review practices.<span class="match-tag">match</span></li>
-              <li data-roles="ba da de">Translated cross-functional integration requirements into scalable solutions, improving data accuracy by <strong>15%</strong> and reducing manual rework by <strong>20%</strong>.<span class="match-tag">match</span></li>
+              <li data-roles="de ba fde">Reduced delivery timelines by <strong>55%</strong> by leading a pod of integration developers and standardizing development and code review practices.<span class="match-tag">match</span></li>
+              <li data-roles="ba da de fde">Translated cross-functional integration requirements into scalable solutions, improving data accuracy by <strong>15%</strong> and reducing manual rework by <strong>20%</strong>.<span class="match-tag">match</span></li>
               <li data-roles="de">Designed and implemented ETL/ELT pipelines to ingest and process financial data, increasing ingestion rates by <strong>75%</strong> and reducing implementation complexity by <strong>40%</strong>.<span class="match-tag">match</span></li>
               <li data-roles="de ba bi">Created source-to-target mapping documentation and validation methods, improving data quality, traceability, and governance.<span class="match-tag">match</span></li>
-              <li data-roles="de">Developed and optimized Boomi integration pipelines for secure data exchange between legacy systems and modern SaaS platforms, improving customer onboarding for financial systems.<span class="match-tag">match</span></li>
+              <li data-roles="de fde">Developed and optimized Boomi integration pipelines for secure data exchange between legacy systems and modern SaaS platforms, improving customer onboarding for financial systems.<span class="match-tag">match</span></li>
             </ul>
 
-            <figure class="testimonial" aria-labelledby="quote-cap">
+            <figure class="testimonial" data-roles="fde" aria-labelledby="quote-cap">
               <blockquote>
                 <p>“Working over 20+ hours straight to resolve such a critical issue is no small feat, and your commitment quite literally kept our go-live on track. … Your work reflects a level of ownership and perseverance that is truly exceptional.”</p>
               </blockquote>
@@ -784,7 +788,7 @@ details.more .pubs { margin-top: 12px; }
                   <li>Web form</li><li>Geocode</li><li>Find lots</li><li>Rank top 3</li><li>Email</li>
                 </ol>
               </article>
-              <article class="project" data-roles="de ba">
+              <article class="project" data-roles="de ba fde">
                 <div class="project-top"><h4>BookNest, a live reading-tracker web app<span class="match-tag">match</span></h4><span class="when">Fall 2026</span></div>
                 <p class="context">Integration with Cloud Systems graduate course · team of 3 · I was Scrum Master</p>
                 <ul class="points">
@@ -799,6 +803,7 @@ details.more .pubs { margin-top: 12px; }
                 <p class="project-links"><a href="https://booknests-f8fwfkgud7fgeccj.mexicocentral-01.azurewebsites.net/" target="_blank" rel="noopener" data-track="booknest-live">Open the live site<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/shankcodes/IS7024_GroupProject" target="_blank" rel="noopener" data-track="booknest-code">View the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
               </article>
             </div>
+            <p class="aside" data-roles="ai">AI is the area I'm most excited to grow in. I'm earning a Graduate Certificate in AI in Business, my undergraduate research built CNN and audio classification models, and I set up this site's "Ask my résumé" feature on Google Gemini through a Cloudflare Worker.<span class="match-tag">match</span></p>
             <p class="aside">On the side I'm completing Databricks courses on Spark declarative pipelines, Lakeflow Connect, Lakeflow Jobs and DevOps for data engineering.</p>
             <p class="aside">Outside work and class, I'm a Rotarian: a member of Rotary International since June 2022. Community service gives me real-world experience beyond the office and connections with people outside tech.</p>
           </div>
@@ -809,8 +814,9 @@ details.more .pubs { margin-top: 12px; }
           <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
           <div class="chapter-body">
             <p class="chapter-meta"><span class="chapter-no">Chapter 5</span> · Summer 2027 · Next</p>
-            <h3 id="ch6-h">The next chapter is a data internship</h3>
-            <p class="lead">I'm looking for a Summer 2027 internship in data engineering, data analytics, business intelligence, or technical business and systems analysis. I'm available full time from May to August 2027, open to relocating, and I graduate in December 2027.</p>
+            <h3 id="ch6-h">The next chapter: data, AI and working with customers</h3>
+            <p class="lead">I'm looking for a Summer 2027 internship in data engineering, data analytics, business intelligence, technical business and systems analysis, AI, or forward deployed engineering. I'm available full time from May to August 2027, open to relocating, and I graduate in December 2027.</p>
+            <p class="next-note" data-roles="ai fde">I'm especially excited about AI, and about forward deployed engineering: sitting with a customer, understanding the problem, and shipping the integration that solves it. That is what my nearly three years at Psiog looked like, embedded in customer implementations for a US FinTech client from requirements through go-live.<span class="match-tag">match</span></p>
             <div class="actions">
               <a class="btn primary" href="#contact">Get in touch</a>
               <a class="btn" href="#sql">Ask my résumé a question</a>
@@ -953,9 +959,9 @@ details.more .pubs { margin-top: 12px; }
         <dl class="skills">
           <div class="skill-row" data-roles="de"><dt>Data engineering<span class="match-tag">match</span></dt><dd>Python, SQL (advanced), T-SQL, ETL/ELT, data pipelines, source-to-target mapping, data modeling, data validation and quality, data migration, Azure Data Factory, SSIS</dd></div>
           <div class="skill-row" data-roles="de da bi"><dt>Databases &amp; cloud<span class="match-tag">match</span></dt><dd>SQL Server, MySQL, Oracle Autonomous Database, Microsoft Azure, Azure App Service, Oracle Cloud Infrastructure (OCI)</dd></div>
-          <div class="skill-row" data-roles="da bi"><dt>Analytics, BI &amp; ML<span class="match-tag">match</span></dt><dd>Power BI, SSRS, Excel, Pandas, NumPy, data visualization, exploratory data analysis, TensorFlow, Scikit-learn, feature engineering</dd></div>
-          <div class="skill-row" data-roles="ba"><dt>Integration, analysis &amp; delivery<span class="match-tag">match</span></dt><dd>Boomi, REST APIs, OpenAPI, C#, .NET Core, ReactJS, requirements gathering, UML, BPMN, n8n, Git, GitHub Actions, Azure DevOps, Jira, Confluence</dd></div>
-          <div class="skill-row" data-roles="de"><dt>Currently learning<span class="match-tag">match</span></dt><dd>Databricks, PySpark, Lakeflow, DevOps and CI/CD for data pipelines</dd></div>
+          <div class="skill-row" data-roles="da bi ai"><dt>Analytics, BI &amp; ML<span class="match-tag">match</span></dt><dd>Power BI, SSRS, Excel, Pandas, NumPy, data visualization, exploratory data analysis, TensorFlow, Scikit-learn, feature engineering</dd></div>
+          <div class="skill-row" data-roles="ba fde"><dt>Integration, analysis &amp; delivery<span class="match-tag">match</span></dt><dd>Boomi, REST APIs, OpenAPI, C#, .NET Core, ReactJS, requirements gathering, UML, BPMN, n8n, Git, GitHub Actions, Azure DevOps, Jira, Confluence</dd></div>
+          <div class="skill-row" data-roles="de ai"><dt>Currently learning<span class="match-tag">match</span></dt><dd>Databricks, PySpark, Lakeflow, DevOps and CI/CD for data pipelines</dd></div>
         </dl>
         <p class="cert-note">Languages: English (full professional), Tamil (native), Hindi (limited working).</p>
         <details class="fold">
@@ -986,7 +992,7 @@ details.more .pubs { margin-top: 12px; }
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="wrap">
       <h2 id="contact-h">Let's talk data.</h2>
-      <p class="sub">I'm looking for Summer 2027 internships in data engineering, data analytics, business intelligence, and technical business or systems analysis. I'm available full time from May to August 2027 and open to relocating. Email is the fastest way to reach me.</p>
+      <p class="sub">I'm looking for Summer 2027 internships in data engineering, data analytics, business intelligence, technical business or systems analysis, AI, and forward deployed engineering. I'm available full time from May to August 2027 and open to relocating. Email is the fastest way to reach me.</p>
       <div class="contact-rows">
         <div class="contact-row">
           <span class="email-label">University</span>
@@ -1226,7 +1232,7 @@ details.more .pubs { margin-top: 12px; }
   })();
 
   /* ---------- Role lens ---------- */
-  var ROLE_NAMES = { de: "Data Engineering", da: "Data Analytics", bi: "Business Intelligence", ba: "Technical Business / Systems Analysis" };
+  var ROLE_NAMES = { de: "Data Engineering", da: "Data Analytics", bi: "Business Intelligence", ba: "Technical Business / Systems Analysis", ai: "AI & Machine Learning", fde: "Forward Deployed Engineering" };
   var chips = Array.prototype.slice.call(document.querySelectorAll(".lens .chip"));
   var lensStatus = document.getElementById("lens-status");
   chips.forEach(function (c) {
@@ -1274,7 +1280,7 @@ details.more .pubs { margin-top: 12px; }
   var LEARNING = ["Databricks","PySpark","Lakeflow","CI/CD for data pipelines"];
   var ABOUT = [
     ["availability", "Sashaank is available full time from May to August 2027 for a Summer 2027 internship, is open to relocating, and graduates in December 2027."],
-    ["roles", "Sashaank is looking for internships in data engineering, data analytics, business intelligence, and technical business or systems analysis."],
+    ["roles", "Sashaank is looking for internships in data engineering, data analytics, business intelligence, technical business or systems analysis, AI, and forward deployed engineering."],
     ["contact", "Email Sashaank at sureshs8@mail.uc.edu or sashaanksuresh@gmail.com, connect on LinkedIn at linkedin.com/in/sashaanksuresh, or see his code on GitHub at github.com/shankcodes."],
     ["location", "Sashaank is based in Cincinnati, Ohio, and is open to relocating for the right role."],
     ["leadership", "As a Senior Software Engineer at Psiog Digital, Sashaank led a pod of integration developers, standardized development and code review practices, and cut delivery timelines by 55%."],
