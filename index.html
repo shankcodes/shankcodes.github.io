@@ -449,7 +449,7 @@ footer .wrap { display: grid; gap: 4px; }
 .mini-card { align-content: start; }
 .hl-grid.awards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); align-items: stretch; }
 .awards .mini-card.has-thumb { grid-template-columns: minmax(0, 1fr); }
-.awards .mini-card .thumb img { width: 100%; height: 88px; }
+.awards .mini-card .thumb img { width: 100%; height: auto; display: block; object-fit: contain; }
 
 .next-note { margin-top: 14px; max-width: 46em; }
 p.next-note.match { padding-left: 8px; }
@@ -711,7 +711,7 @@ details.more .pubs { margin-top: 12px; }
           <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
           <div class="chapter-body">
             <h3 id="job3-h">Software Engineer</h3>
-            <p class="job-org">Psiog Digital · same client integration team</p>
+            <p class="job-org">Psiog Digital</p>
             <p class="chapter-meta">Jun 2024 – May 2025 · Chennai, India</p>
             <ul class="points">
               <li data-roles="de ai">Delivered <strong>7</strong> enterprise data migrations from legacy systems to SaaS platforms with ETL workflows and data quality checks.<span class="match-tag">match</span></li>
