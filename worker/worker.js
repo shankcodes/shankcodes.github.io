@@ -16,7 +16,7 @@
 
 const PROFILE = `
 Name: Sashaank Suresh. Based in Cincinnati, Ohio. Open to relocating.
-Looking for: Summer 2027 internships in data engineering, data analytics, business intelligence, technical business or systems analysis, AI, and forward deployed engineering. Especially interested in AI and in customer-facing forward deployed work, which matches his nearly three years embedded in customer implementations at Psiog. Available full time May to August 2027. Graduates December 2027.
+Core focus: data engineering and integration ("I turn messy data into systems people trust"). Looking for: Summer 2027 internships in data engineering first, plus analytics/BI and business or systems analysis roles. Growing interest in AI and in customer-facing forward deployed engineering, which matches his nearly three years embedded in customer implementations at Psiog. Available full time May to August 2027. Graduates December 2027.
 Contact: sureshs8@mail.uc.edu, sashaanksuresh@gmail.com, linkedin.com/in/sashaanksuresh, GitHub: github.com/shankcodes. Portfolio: shankcodes.github.io.
 
 EDUCATION
