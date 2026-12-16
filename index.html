@@ -430,6 +430,22 @@ footer .wrap { display: grid; gap: 4px; }
 #highlights .project { padding: 18px 20px; }
 #highlights .project h4 { font-size: var(--step-1); margin: 0; }
 #highlights .project-top { align-items: baseline; }
+/* How I work */
+.how-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+.how-steps li { position: relative; padding: 18px 18px 16px; border-top: 3px solid var(--accent); background: var(--surface); border-radius: 0 0 10px 10px; }
+.how-steps .n { font-family: var(--font-mono, monospace); font-size: 0.85rem; color: var(--accent); font-weight: 600; }
+.how-steps h3 { font-size: var(--step-0, 1rem); font-weight: 600; margin: 4px 0 6px; }
+.how-steps p { margin: 0; font-size: 0.95rem; color: var(--muted); line-height: 1.5; }
+.how-steps strong { color: var(--signal); }
+@media (max-width: 860px) { .how-steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .how-steps { grid-template-columns: 1fr; } }
+/* Project case studies */
+.pas { margin: 10px 0 0; display: grid; gap: 8px; }
+.pas div { display: block; }
+.pas dt { font-size: 0.8rem; font-weight: 600; color: var(--accent); margin-bottom: 1px; }
+.pas dd { margin: 0; font-size: 0.95rem; line-height: 1.5; }
+.pas strong { color: var(--signal); }
+
 .mini-card { align-content: start; }
 .hl-grid.awards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); align-items: stretch; }
 .awards .mini-card.has-thumb { grid-template-columns: minmax(0, 1fr); }
@@ -731,6 +747,22 @@ details.more .pubs { margin-top: 12px; }
     </div>
   </section>
 
+  <!-- How I work -->
+  <section class="block how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="how-h">How I work</h2>
+        <p>The loop I used on nearly 3 years of FinTech integrations.</p>
+      </div>
+      <ol class="how-steps">
+        <li><span class="n" aria-hidden="true">1</span><h3>Understand the business</h3><p>Turned stakeholder requirements into clear specs, cutting manual rework by <strong>20%</strong>.</p></li>
+        <li><span class="n" aria-hidden="true">2</span><h3>Map the data</h3><p>Wrote source-to-target mappings and SQL checks that raised data accuracy by <strong>15%</strong>.</p></li>
+        <li><span class="n" aria-hidden="true">3</span><h3>Build and validate the pipeline</h3><p>Designed ETL/ELT pipelines that raised ingestion by <strong>75%</strong> across <strong>7</strong> migrations with quality checks.</p></li>
+        <li><span class="n" aria-hidden="true">4</span><h3>Measure and improve</h3><p>Raised reliability from <strong>30% to 55%</strong> and cut delivery timelines by <strong>55%</strong> with team standards.</p></li>
+      </ol>
+    </div>
+  </section>
+
   <section class="block" id="highlights" aria-labelledby="highlights-h">
     <div class="wrap">
       <div class="journey-head">
@@ -753,29 +785,32 @@ details.more .pubs { margin-top: 12px; }
       </ul>
       <h3 class="hl-h">Projects</h3>
       <div class="hl-grid">
-        <article class="project" data-roles="de ba ai">
-          <div class="project-top"><h4><a href="https://booknests-f8fwfkgud7fgeccj.mexicocentral-01.azurewebsites.net/" target="_blank" rel="noopener" data-track="booknest-live">BookNest</a><span class="match-tag">match</span></h4><span class="when">Fall 2026</span></div>
-          <p class="context">Live reading-tracker web app · team of 3 · Scrum Master</p>
-          <ul class="points">
-            <li>Built the Google Books search service and a JSON books API (C#, ASP.NET Core, OpenAPI 3.0).</li>
-            <li>Deployed to Azure App Service with GitHub Actions. <a href="https://github.com/shankcodes/IS7024_GroupProject" target="_blank" rel="noopener" data-track="booknest-github">Code</a></li>
-          </ul>
+        <article class="project case" data-roles="de ba ai">
+          <div class="project-top"><h4><a href="https://booknests-f8fwfkgud7fgeccj.mexicocentral-01.azurewebsites.net/" target="_blank" rel="noopener" data-track="booknest-live">BookNest<span class="sr-only"> (live app, opens in a new tab)</span></a><span class="match-tag">match</span></h4><span class="when">Fall 2026</span></div>
+          <p class="context">Reading-tracker web app · team of 3 · I was Scrum Master</p>
+          <dl class="pas">
+            <div><dt>Problem</dt><dd>Build a reading tracker on real book data from outside services, and connect it to a partner team’s web service.</dd></div>
+            <div><dt>Approach</dt><dd>Ran 3 one-week Jira sprints. Built the Google Books search, filled missing covers from Open Library by ISBN-13, and published a JSON books API with OpenAPI 3.0 (C#, ASP.NET Core).</dd></div>
+            <div><dt>Result</dt><dd>Live on Azure App Service, deployed by GitHub Actions with xUnit tests. <a href="https://github.com/shankcodes/IS7024_GroupProject" target="_blank" rel="noopener" data-track="booknest-github">Code<span class="sr-only"> (GitHub, opens in a new tab)</span></a></dd></div>
+          </dl>
         </article>
-        <article class="project" data-roles="ba de">
+        <article class="project case" data-roles="ba de">
           <div class="project-top"><h4>Automated Parking Finder<span class="match-tag">match</span></h4><span class="when">Oct 2026</span></div>
           <p class="context">Systems Analysis &amp; Design · team of 4</p>
-          <ul class="points">
-            <li>Automated parking search in n8n with OpenStreetMap and Gmail, emailing the top 3 lots.</li>
-            <li>Modeled it in UML (5 actors, 10 classes) and a 5-lane BPMN process.</li>
-          </ul>
+          <dl class="pas">
+            <div><dt>Problem</dt><dd>Finding parking near a destination meant searching maps by hand.</dd></div>
+            <div><dt>Approach</dt><dd>Modeled the system first in UML (5 actors, 10 classes) and a 5-lane BPMN process, then built it in n8n with OpenStreetMap and Gmail, with API retries and private-lot filtering.</dd></div>
+            <div><dt>Result</dt><dd>A working automation that emails the top <strong>3</strong> parking options, with every use case traced to a BPMN task and an n8n node.</dd></div>
+          </dl>
         </article>
-        <article class="project" data-roles="ai">
+        <article class="project case" data-roles="ai">
           <div class="project-top"><h4>Ask-my-résumé AI assistant<span class="match-tag">match</span></h4><span class="when">Dec 2026</span></div>
           <p class="context">Personal project · this website</p>
-          <ul class="points">
-            <li>Answers questions about my résumé with Google Gemini via a Cloudflare Worker, grounded only in résumé facts.</li>
-            <li>Falls back to an in-browser SQLite database (sql.js). <a href="#sql">Try it below</a></li>
-          </ul>
+          <dl class="pas">
+            <div><dt>Problem</dt><dd>A recruiter reading a résumé can’t ask it a follow-up question.</dd></div>
+            <div><dt>Approach</dt><dd>Sends questions to Google Gemini through a Cloudflare Worker, grounded only in my résumé facts, with the API key kept server-side.</dd></div>
+            <div><dt>Result</dt><dd>Plain-English answers with the matching data shown, and an in-browser SQLite (sql.js) fallback if the AI is unavailable. <a href="#sql">Try it</a></dd></div>
+          </dl>
         </article>
       </div>
     </div>
@@ -1065,7 +1100,7 @@ details.more .pubs { margin-top: 12px; }
   }
 
   /* ---------- Your visit ---------- */
-  var SECTIONS = [["job1", "UC graduate student"], ["job2", "Senior Software Engineer"], ["job3", "Software Engineer"], ["job4", "Graduate Trainee"], ["job5", "Undergrad"], ["highlights", "Highlights"], ["sql", "Ask my résumé"], ["leader", "Free guide"], ["skills", "Skills"], ["contact", "Contact"]];
+  var SECTIONS = [["job1", "UC graduate student"], ["job2", "Senior Software Engineer"], ["job3", "Software Engineer"], ["job4", "Graduate Trainee"], ["job5", "Undergrad"], ["how", "How I work"], ["highlights", "Highlights"], ["sql", "Ask my résumé"], ["leader", "Free guide"], ["skills", "Skills"], ["contact", "Contact"]];
   var seen = {}, actions = 0, start = Date.now(), hiddenFor = 0, hiddenAt = null;
   var seenList = document.getElementById("v-seen");
   if (seenList) SECTIONS.forEach(function (s) { var li = document.createElement("li"); li.id = "seen-" + s[0]; li.textContent = s[1]; seenList.appendChild(li); });
@@ -1161,7 +1196,7 @@ details.more .pubs { margin-top: 12px; }
   /* ---------- Motion: scroll reveals and count-up numbers ---------- */
   (function () {
     if (!document.documentElement.classList.contains("anim") || !("IntersectionObserver" in window)) return;
-    var targets = document.querySelectorAll(".journey-head, .chapter-body, .hl-grid > *, .pub-list, .hl-h, .section-head, .section-body, .contact .wrap > *");
+    var targets = document.querySelectorAll(".journey-head, .chapter-body, .hl-grid > *, .how-steps > li, .pub-list, .hl-h, .section-head, .section-body, .contact .wrap > *");
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
