@@ -17,7 +17,7 @@
 const PROFILE = `
 Name: Sashaank Suresh. Based in Cincinnati, Ohio. Open to relocating.
 Looking for: Summer 2027 internships in data engineering, data analytics, business intelligence, and technical business or systems analysis. Available full time May to August 2027. Graduates December 2027.
-Contact: sureshs8@mail.uc.edu, sashaanksuresh@gmail.com, linkedin.com/in/sashaanksuresh. Portfolio: shankcodes.github.io.
+Contact: sureshs8@mail.uc.edu, sashaanksuresh@gmail.com, linkedin.com/in/sashaanksuresh, GitHub: github.com/shankcodes. Portfolio: shankcodes.github.io.
 
 EDUCATION
 - M.S. Information Systems, University of Cincinnati, Carl H. Lindner College of Business. GPA 4.00/4.00. Expected December 2027. Graduate Certificate in Artificial Intelligence in Business. Coursework: Integration with Cloud Systems, Systems Analysis & Design, IS Project Management, ERP I, Data Analysis (first semester, Fall 2026), plus Data Warehousing & Business Intelligence, Database Systems, Big Data Integration.
