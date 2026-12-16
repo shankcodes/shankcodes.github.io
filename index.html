@@ -372,12 +372,16 @@ footer .wrap { display: grid; gap: 4px; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, #1f9d55 55%, transparent); } 60% { box-shadow: 0 0 0 7px transparent; } }
-.anim .hero .kicker, .anim .hero h1, .anim .hero .intro > div, .anim .hero .actions, .anim .hero .portrait { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
+.anim .hero .kicker, .anim .hero h1, .anim .hero .headline, .anim .hero .summary, .anim .hero .hero-stats, .anim .hero .looking, .anim .hero .actions, .anim .hero .portrait { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
 .anim .hero h1 { animation-delay: 0.08s; }
-.anim .hero .intro > div:nth-child(1) { animation-delay: 0.18s; }
-.anim .hero .intro > div:nth-child(2) { animation-delay: 0.26s; }
-.anim .hero .intro > div:nth-child(3) { animation-delay: 0.34s; }
-.anim .hero .intro > div:nth-child(4) { animation-delay: 0.42s; }
+.anim .hero .headline { animation-delay: 0.16s; }
+.anim .hero .summary { animation-delay: 0.24s; }
+.anim .hero .hero-stats { animation-delay: 0.32s; }
+.anim .hero .looking { animation-delay: 0.4s; }
+
+
+
+
 .anim .hero .actions { animation-delay: 0.5s; }
 .anim .hero .portrait { animation-delay: 0.2s; }
 .status .dot { animation: pulse 2.4s ease-out 1.2s 3; }
@@ -389,6 +393,46 @@ footer .wrap { display: grid; gap: 4px; }
 .btn:active, .chip:active { transform: translateY(0); box-shadow: none; }
 .stage:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 .stage-panel > * { animation: rise 0.35s ease both; }
+.headline { margin-top: 10px; font-size: var(--step-1); font-weight: 600; color: var(--ink); max-width: 40em; line-height: 1.4; }
+.summary { margin-top: 14px; font-size: var(--step-0); max-width: 44em; color: var(--ink); }
+.hero-stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 44em; }
+.hero-stats li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
+.hero-stats b { display: block; font-size: var(--step-2); font-weight: 700; color: var(--signal); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.hero-stats span { font-size: var(--step--1); color: var(--muted); }
+@media (max-width: 600px) { .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.looking { margin-top: 16px; color: var(--muted); max-width: 44em; font-size: 0.95rem; }
+.looking b { color: var(--ink); }
+.jobs .chapter-body { padding-bottom: 34px; }
+.jobs h3 { font-size: var(--step-2); margin-top: 0; }
+.job-org { font-weight: 600; margin-top: 2px; }
+.jobs .chapter-meta { margin-top: 2px; }
+.jobs .points { margin-top: 10px; }
+.quote-short { margin-top: 16px; padding: 14px 18px; }
+.quote-short blockquote { font-size: var(--step-0); }
+.hl-h { font-size: var(--step-1); font-weight: 600; margin: 30px 0 14px; }
+.hl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 16px; align-items: start; }
+.hl-grid .award-inline { margin-top: 0; max-width: none; }
+.mini-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; display: grid; gap: 4px; }
+.mini-card h4 { font-family: var(--font-display); font-size: var(--step-1); margin: 0; }
+.mini-card p { color: var(--muted); }
+#highlights .pubs { margin-top: 0; }
+.mini-card.has-thumb { grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: start; }
+.mini-card .thumb img { width: 96px; height: 72px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
+.mini-card .thumb img[src*="erpsim"] { object-fit: contain; padding: 4px; }
+.mini-card h4 { font-size: var(--step-0); font-weight: 600; margin-top: 2px; }
+.mini-card p { font-size: 0.92rem; margin-top: 2px; }
+.pub-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; max-width: 52rem; }
+.pub-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 12px; }
+.pub-figs { color: var(--muted); font-size: 0.92rem; }
+.pub-figs strong { color: var(--signal); }
+#highlights .project { padding: 18px 20px; }
+#highlights .project h4 { font-size: var(--step-1); margin: 0; }
+#highlights .project-top { align-items: baseline; }
+.mini-card { align-content: start; }
+.hl-grid.awards { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); align-items: stretch; }
+.awards .mini-card.has-thumb { grid-template-columns: minmax(0, 1fr); }
+.awards .mini-card .thumb img { width: 100%; height: 88px; }
+
 .next-note { margin-top: 14px; max-width: 46em; }
 p.next-note.match { padding-left: 8px; }
 @media print { .anim .reveal { opacity: 1 !important; transform: none !important; } }
@@ -525,7 +569,8 @@ details.more .pubs { margin-top: 12px; }
   <div class="wrap">
     <a class="mark" href="./" id="home-link">Sashaank Suresh</a>
     <nav class="nav" aria-label="Sections">
-      <a href="#journey">My journey</a>
+      <a href="#experience">Experience</a>
+      <a href="#highlights">Highlights</a>
       <a href="#sql">Ask my résumé</a>
       <a href="#leader">Free guide</a>
       <a href="#skills">Skills</a>
@@ -563,18 +608,21 @@ details.more .pubs { margin-top: 12px; }
     <div>
       <p class="kicker">M.S. Information Systems · University of Cincinnati</p>
       <h1>Sashaank Suresh</h1>
-      <dl class="intro">
-        <div><dt>Now</dt><dd>Graduate student at UC's Lindner College of Business (GPA 4.00, graduating December 2027) and a Graduate Teaching Assistant. Part of the UC team that placed <span class="num">1st of 12</span> university teams at the ERPsim Year-End Cup WEST 2026.</dd></div>
-        <div><dt>Before</dt><dd>Nearly 3 years at Psiog Digital on the integration team for a US FinTech client, growing from Graduate Trainee to Senior Software Engineer.</dd></div>
-        <div><dt>Results</dt><dd><span class="num">7</span> enterprise data migrations, <span class="num">75%</span> faster data ingestion, <span class="num">15%</span> better data accuracy and <span class="num">55%</span> shorter delivery timelines.</dd></div>
-        <div><dt>Next</dt><dd>Summer 2027 internships in data engineering, data analytics, business intelligence, technical business or systems analysis, AI, and forward deployed engineering.</dd></div>
-      </dl>
+      <p class="headline">Data engineering, analytics &amp; AI · Nearly 3 years building data pipelines, integrations and reporting for a US FinTech client</p>
+      <p class="summary">M.S. Information Systems student at the University of Cincinnati with nearly 3 years building data integrations for a US FinTech client. Strongest in ETL/ELT pipelines, SQL and data quality, and in turning business requirements into working solutions with customers. I bring hands-on delivery experience, a team-lead mindset, and a growing focus on AI.</p>
+      <ul class="hero-stats" aria-label="Results at Psiog Digital">
+        <li><b>7</b><span>enterprise data migrations</span></li>
+        <li><b>75%</b><span>faster data ingestion</span></li>
+        <li><b>15%</b><span>higher data accuracy</span></li>
+        <li><b>55%</b><span>shorter delivery timelines</span></li>
+      </ul>
+      <p class="looking"><b>Looking for:</b> Summer 2027 internships in data engineering, data analytics, BI, technical business or systems analysis, AI, and forward deployed engineering. Available May–August 2027, open to relocating.</p>
       <div class="actions">
         <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener" data-track="resume-open">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
           View résumé <span class="sr-only">(PDF, opens in a new tab)</span>
         </a>
-        <a class="btn" href="#journey">Follow my journey</a>
+        <a class="btn" href="#experience">See my experience</a>
         <a class="btn" href="https://www.linkedin.com/in/sashaanksuresh/" target="_blank" rel="noopener" data-track="linkedin-open">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>
           LinkedIn <span class="sr-only">(opens in a new tab)</span>
@@ -595,18 +643,11 @@ details.more .pubs { margin-top: 12px; }
   </div>
 
   <!-- Journey -->
-  <section class="block journey" id="journey" aria-labelledby="journey-h">
+  <section class="block" id="experience" aria-labelledby="experience-h">
     <div class="wrap">
       <div class="journey-head">
-        <h2 id="journey-h">My journey</h2>
-        <p>From electronics engineering in Chennai to data work for a US FinTech client, and now graduate school in Cincinnati. Five chapters, in order. Short on time? <a href="#ch4">Jump to Chapter 3, Leading the pod</a>.</p>
-        <ol class="chapter-index" aria-label="Chapters">
-          <li><a href="#ch1">2019 · Foundations</a></li>
-          <li><a href="#ch3">2024 · Moving data</a></li>
-          <li><a href="#ch4">2025 · Leading</a></li>
-          <li><a href="#ch5">2026 · Cincinnati</a></li>
-          <li><a href="#ch6">2027 · Next</a></li>
-        </ol>
+        <h2 id="experience-h">Experience</h2>
+        <p>Most recent first.</p>
         <div class="lens" role="group" aria-labelledby="lens-label">
           <span class="lens-label" id="lens-label">Hiring for:</span>
           <button class="chip" type="button" aria-pressed="false" data-role="de">Data Engineering</button>
@@ -615,215 +656,127 @@ details.more .pubs { margin-top: 12px; }
           <button class="chip" type="button" aria-pressed="false" data-role="ba">Technical Business / Systems Analysis</button>
           <button class="chip" type="button" aria-pressed="false" data-role="ai">AI &amp; Machine Learning</button>
           <button class="chip" type="button" aria-pressed="false" data-role="fde">Forward Deployed Engineering</button>
-          <p class="lens-status" id="lens-status" aria-live="polite">Pick a role to highlight the parts of my story that matter most for it.</p>
+          <p class="lens-status" id="lens-status" aria-live="polite">Pick a role to highlight what matters most for it.</p>
         </div>
       </div>
-
-      <ol class="chapters">
-        <!-- Chapter 1 -->
-        <li class="chapter" id="ch1" aria-labelledby="ch1-h">
+      <ol class="chapters jobs">
+        <li class="chapter job" id="job1" aria-labelledby="job1-h">
           <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
           <div class="chapter-body">
-            <p class="chapter-meta"><span class="chapter-no">Chapter 1</span> · 2019 – Jun 2024 · Chennai, India</p>
-            <h3 id="ch1-h">Foundations: engineering, research and a first data job</h3>
-            <p class="lead">I studied Electronics and Communication Engineering at Sri Sai Ram Engineering College (GPA 3.68) and graduated in May 2023 as the Institution of Engineers India's Best Student Awardee. Two of my projects became peer-reviewed papers:</p>
-
-            <ul class="paper-list">
-              <li data-roles="da ai"><span class="when">Apr 2023</span><span><b>Skin Lesion Classification for Melanoma using ABCD Method</b> · Springer CCIS · CNN model, <strong>85.33%</strong> accuracy<span class="match-tag">match</span></span></li>
-              <li data-roles="da ai"><span class="when">Jan 2022</span><span><b>Temporal and Spectral Feature Based Gender Recognition from Audio Signals</b> · IEEE Xplore · <strong>87%</strong> accuracy<span class="match-tag">match</span></span></li>
-            </ul>
-            <details class="more">
-              <summary>Read more about the research</summary>
-              <div class="pubs">
-              <article class="pub" data-roles="da ai">
-                <span class="when">Apr 2023</span>
-                <div>
-                  <h4>Skin Lesion Classification for Melanoma using ABCD Method<span class="match-tag">match</span></h4>
-                  <p class="venue">Springer, Communications in Computer and Information Science (CCIS)</p>
-                  <ul class="points">
-                    <li>Led research and dataset collection, building a CNN-based deep learning model to classify skin lesions for melanoma detection.</li>
-                    <li>Implemented a diagnostic algorithm using ABCD parameters (asymmetry, border, color, diameter), and optimized the model through feature engineering and tuning.</li>
-                  </ul>
-                  <div class="figures">
-                    <p class="figure"><b>85.33%</b><span>classification accuracy</span></p>
-                    <p class="figure"><b>+10%</b><span>detection accuracy</span></p>
-                    <p class="figure"><b>−8%</b><span>false negatives</span></p>
-                  </div>
-                  <a class="doi" href="https://doi.org/10.1007/978-3-031-75957-4_27" target="_blank" rel="noopener">doi:10.1007/978-3-031-75957-4_27<span class="sr-only"> (opens in a new tab)</span></a>
-                </div>
-              </article>
-              <article class="pub" data-roles="da ai">
-                <span class="when">Jan 2022</span>
-                <div>
-                  <h4>Temporal and Spectral Feature Based Gender Recognition from Audio Signals<span class="match-tag">match</span></h4>
-                  <p class="venue">IEEE Xplore</p>
-                  <ul class="points">
-                    <li>Built an audio classification model from temporal and spectral features extracted from raw audio signals.</li>
-                    <li>Validated each feature with t-tests, which cut classification error by 30%.</li>
-                  </ul>
-                  <div class="figures">
-                    <p class="figure"><b>87%</b><span>recognition accuracy</span></p>
-                    <p class="figure"><b>−30%</b><span>classification error</span></p>
-                  </div>
-                  <a class="doi" href="https://doi.org/10.1109/IC3IOT53935.2022.9767929" target="_blank" rel="noopener">doi:10.1109/IC3IOT53935.2022.9767929<span class="sr-only"> (opens in a new tab)</span></a>
-                </div>
-              </article>
-            </div>
-            </details>
-            <p class="lead" data-roles="de bi da">In August 2023 I joined Psiog Digital as a Graduate Trainee on the integration team for a US-based FinTech client, training in DBMS, data warehousing, BI and ETL and building my first SQL reporting and data integration work.<span class="match-tag">match</span></p>
-            <p class="aside">Outside class I was on Team Evega Racing (SAE eBAJA), working on the electric powertrain and leading the cost and finance division; we placed Runner-Up in All Terrain Performance. I also interned briefly at Edgate Technologies in 2021 and joined Rotary International in 2022.</p>
-          </div>
-        </li>
-
-        <!-- Chapter 2 -->
-        <li class="chapter" id="ch3" aria-labelledby="ch3-h">
-          <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
-          <div class="chapter-body">
-            <p class="chapter-meta"><span class="chapter-no">Chapter 2</span> · Jun 2024 – May 2025 · Software Engineer</p>
-            <h3 id="ch3-h">Moving enterprise data without breaking the business</h3>
-            <p class="lead">As a Software Engineer I moved from building apps to moving real customer data: migrations from legacy systems onto SaaS platforms, where a missed record means a broken onboarding. I also earned the Boomi Professional Integration Developer certification.</p>
+            <h3 id="job1-h">Graduate Student &amp; Graduate Teaching Assistant</h3>
+            <p class="job-org">University of Cincinnati, Carl H. Lindner College of Business</p>
+            <p class="chapter-meta">Aug 2026 – present · Cincinnati, OH · M.S. Information Systems, expected Dec 2027</p>
             <ul class="points">
-              <li data-roles="de fde">Enabled <strong>7</strong> enterprise data migrations using ETL workflows for SaaS platform implementations, ensuring reliable data onboarding, data quality, and business continuity.<span class="match-tag">match</span></li>
-              <li data-roles="ba de fde">Increased application reliability from <strong>30% to 55%</strong> by delivering integration solutions for the FinTech client, translating complex business requirements into platform configurations.<span class="match-tag">match</span></li>
-              <li data-roles="de da">Owned data quality by building reusable Boomi integrations, SQL transformations, and validation workflows for enterprise ETL.<span class="match-tag">match</span></li>
-              <li data-roles="ba fde">Acted as the liaison between business teams and technical stakeholders to keep project delivery on track.<span class="match-tag">match</span></li>
+              <li data-roles="ai">Earning a Graduate Certificate in AI in Business alongside coursework in cloud integration, systems analysis and ERP.<span class="match-tag">match</span></li>
+              <li data-roles="da bi">Teach Excel, Access, Word and Python labs to <strong>50+</strong> business students each semester.<span class="match-tag">match</span></li>
+              <li data-roles="ba">Help students fix spreadsheet, database query and Python problems, and plan lessons with faculty.<span class="match-tag">match</span></li>
             </ul>
           </div>
         </li>
-
-        <!-- Chapter 3 -->
-        <li class="chapter" id="ch4" aria-labelledby="ch4-h">
+        <li class="chapter job" id="job2" aria-labelledby="job2-h">
           <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
           <div class="chapter-body">
-            <p class="chapter-meta"><span class="chapter-no">Chapter 3</span> · Jun 2025 – Jun 2026 · Senior Software Engineer</p>
-            <h3 id="ch4-h">Leading the pod</h3>
-            <p class="lead">Promoted to Senior Software Engineer, I led a pod of integration developers across customer implementations. Here are my Psiog results, laid out the way a data pipeline runs. Select a stage to see the story behind each number.</p>
-
-            <div class="pipeline" role="tablist" aria-label="My Psiog Digital results by pipeline stage">
-              <button class="stage" role="tab" id="tab-source" aria-controls="stage-panel" aria-selected="true" tabindex="0">
-                <span class="stage-label">01 · Source</span><span class="stage-num">7</span><span class="stage-text">enterprise data migrations</span>
-              </button>
-              <button class="stage" role="tab" id="tab-transform" aria-controls="stage-panel" aria-selected="false" tabindex="-1">
-                <span class="stage-label">02 · Transform</span><span class="stage-num">75%</span><span class="stage-text">faster ingestion</span>
-              </button>
-              <button class="stage" role="tab" id="tab-validate" aria-controls="stage-panel" aria-selected="false" tabindex="-1">
-                <span class="stage-label">03 · Validate</span><span class="stage-num">15%</span><span class="stage-text">higher data accuracy</span>
-              </button>
-              <button class="stage" role="tab" id="tab-deliver" aria-controls="stage-panel" aria-selected="false" tabindex="-1">
-                <span class="stage-label">04 · Deliver</span><span class="stage-num">55%</span><span class="stage-text">shorter delivery timelines</span>
-              </button>
-            </div>
-            <div class="stage-panel" id="stage-panel" role="tabpanel" aria-labelledby="tab-source" tabindex="0">
-              <h4 id="stage-title">Moving data out of legacy systems</h4>
-              <p id="stage-body">As a Software Engineer I delivered 7 enterprise data migrations from legacy systems to SaaS platforms using ETL workflows, keeping data onboarding reliable and business running during each cutover.</p>
-              <ul class="tags" id="stage-tags"><li class="tag">ETL</li><li class="tag">Data migration</li><li class="tag">Boomi</li></ul>
-            </div>
-
-            <ul class="points" style="margin-top: 20px;">
-              <li data-roles="de ba fde">Reduced delivery timelines by <strong>55%</strong> by leading a pod of integration developers and standardizing development and code review practices.<span class="match-tag">match</span></li>
-              <li data-roles="ba da de fde">Translated cross-functional integration requirements into scalable solutions, improving data accuracy by <strong>15%</strong> and reducing manual rework by <strong>20%</strong>.<span class="match-tag">match</span></li>
-              <li data-roles="de">Designed and implemented ETL/ELT pipelines to ingest and process financial data, increasing ingestion rates by <strong>75%</strong> and reducing implementation complexity by <strong>40%</strong>.<span class="match-tag">match</span></li>
-              <li data-roles="de ba bi">Created source-to-target mapping documentation and validation methods, improving data quality, traceability, and governance.<span class="match-tag">match</span></li>
-              <li data-roles="de fde">Developed and optimized Boomi integration pipelines for secure data exchange between legacy systems and modern SaaS platforms, improving customer onboarding for financial systems.<span class="match-tag">match</span></li>
+            <h3 id="job2-h">Senior Software Engineer</h3>
+            <p class="job-org">Psiog Digital · integration team for a US-based FinTech client</p>
+            <p class="chapter-meta">Jun 2025 – Jun 2026 · Chennai, India</p>
+            <ul class="points">
+              <li data-roles="de ai">Increased data ingestion by <strong>75%</strong> and reduced implementation complexity by <strong>40%</strong> by designing ETL/ELT pipelines for financial data.<span class="match-tag">match</span></li>
+              <li data-roles="ba da de fde">Improved data accuracy by <strong>15%</strong> and cut rework by <strong>20%</strong> by turning stakeholder requirements into source-to-target mappings and SQL checks.<span class="match-tag">match</span></li>
+              <li data-roles="de ba fde">Cut delivery timelines by <strong>55%</strong> by leading a pod of integration developers and standardizing development and code review practices.<span class="match-tag">match</span></li>
             </ul>
-
-            <figure class="testimonial" data-roles="fde" aria-labelledby="quote-cap">
-              <blockquote>
-                <p>“Working over 20+ hours straight to resolve such a critical issue is no small feat, and your commitment quite literally kept our go-live on track. … Your work reflects a level of ownership and perseverance that is truly exceptional.”</p>
-              </blockquote>
-              <figcaption id="quote-cap"><b>Project Manager, PMP</b> · FinTech client engagement · June 2025<span class="quote-note">Excerpt from an email about rebuilding a customer’s Payment Import. Client and customer names removed for confidentiality.</span></figcaption>
-            </figure>
-
-            <figure class="award-card award-inline award-compact">
-              <picture>
-                <source srcset="img/award.webp" type="image/webp">
-                <img src="img/award.jpg" width="1200" height="800" loading="lazy" alt="Sashaank on stage at Psiog Digital's annual awards, holding a trophy beside the presenter, with a screen behind them reading Workplace Energizer Award and his name.">
-              </picture>
-              <figcaption>
-                <span class="issuer">Psiog Digital · FY 2024–25</span>
-                <h4>Workplace Energizer Award</h4>
-                <p>Presented at Psiog Digital's annual awards for the 2024–25 financial year.</p>
-              </figcaption>
+            <figure class="testimonial quote-short" data-roles="fde" aria-labelledby="quote-cap">
+              <blockquote><p>“Working over 20+ hours straight to resolve such a critical issue is no small feat, and your commitment quite literally kept our go-live on track.”</p></blockquote>
+              <figcaption id="quote-cap"><b>Project Manager, PMP</b> · FinTech client engagement · June 2025<span class="quote-note">Excerpt from an email. Client and customer names removed for confidentiality.</span></figcaption>
             </figure>
           </div>
         </li>
-
-        <!-- Chapter 4 -->
-        <li class="chapter" id="ch5" aria-labelledby="ch5-h">
+        <li class="chapter job" id="job3" aria-labelledby="job3-h">
           <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
           <div class="chapter-body">
-            <p class="chapter-meta"><span class="chapter-no">Chapter 4</span> · Aug 2026 – today · Cincinnati, OH</p>
-            <h3 id="ch5-h">Back to school in Cincinnati</h3>
-            <p class="lead">In August 2026 I started an M.S. in Information Systems at the University of Cincinnati (GPA 4.00, with a Graduate Certificate in AI in Business). My first semester covered Integration with Cloud Systems, Systems Analysis &amp; Design, IS Project Management, ERP I and Data Analysis, and my coursework also includes Data Warehousing &amp; BI, Database Systems and Big Data Integration.</p>
-
-            <h4 class="mini-h">Graduate Teaching Assistant</h4>
+            <h3 id="job3-h">Software Engineer</h3>
+            <p class="job-org">Psiog Digital · integration team for a US-based FinTech client</p>
+            <p class="chapter-meta">Jun 2024 – May 2025 · Chennai, India</p>
             <ul class="points">
-              <li data-roles="da bi">Teach Microsoft Excel, Access, and Python to <strong>50+</strong> business students in the <em>Digital Technologies in Business</em> course, covering data organization, reporting, and database basics.<span class="match-tag">match</span></li>
-              <li data-roles="da bi ba">Help students work through problems in spreadsheets, database queries, Python code, and cloud collaboration tools.<span class="match-tag">match</span></li>
-              <li data-roles="ba">Work with faculty to plan and run hands-on technology lessons across the business technology coursework at Lindner.<span class="match-tag">match</span></li>
+              <li data-roles="de fde">Delivered <strong>7</strong> enterprise data migrations from legacy systems to SaaS platforms with ETL workflows and data quality checks.<span class="match-tag">match</span></li>
+              <li data-roles="ba de fde">Raised application reliability from <strong>30% to 55%</strong> by turning business requirements into platform configurations, and earned the Boomi Professional Integration Developer certification.<span class="match-tag">match</span></li>
             </ul>
-
-            <div class="ch5-grid">
-              <figure class="award-card">
-                <picture class="badge-pic">
-                  <source srcset="img/erpsim-badge.webp" type="image/webp">
-                  <img src="img/erpsim-badge.png" width="800" height="496" loading="lazy" alt="ERPsim Challenge 2026 Year-End Cup WEST badge with a gold first-place medal">
-                </picture>
-                <figcaption>
-                  <span class="issuer">ERPsim Lab, HEC Montréal · December 2026</span>
-                  <h4>1st of 12 teams, ERPsim Year-End Cup WEST 2026</h4>
-                  <p>Our UC team of five beat 11 university teams from four continents in a 3-hour international SAP simulation, running a simulated German dairy business. I owned product pricing and held our margin through a rising carbon tax and market disruptions.</p>
-                  <a href="docs/ERPsim_Year_End_Cup_2026_Certificate.pdf" target="_blank" rel="noopener" data-track="erpsim-certificate">View certificate <span class="sr-only">(PDF, opens in a new tab)</span></a>
-                </figcaption>
-              </figure>
-              <article class="project" data-roles="ba de">
-                <div class="project-top"><h4>Automated Parking Location Finder<span class="match-tag">match</span></h4><span class="when">Fall 2026</span></div>
-                <p class="context">Systems Analysis &amp; Design graduate course · team of 4</p>
-                <ul class="points">
-                  <li>Modeled the system with UML use case and class diagrams (<strong>5</strong> actors, <strong>10</strong> classes) and a <strong>5</strong>-lane BPMN process.</li>
-                  <li>Automated it end to end in n8n with OpenStreetMap (Nominatim, Overpass API) and Gmail, ranking and emailing the top <strong>3</strong> parking options.</li>
-                  <li>Traced every use case to a BPMN task and an n8n node, with API retries and private-lot filtering.</li>
-                </ul>
-                <ol class="flow" aria-label="n8n workflow steps">
-                  <li>Web form</li><li>Geocode</li><li>Find lots</li><li>Rank top 3</li><li>Email</li>
-                </ol>
-              </article>
-              <article class="project" data-roles="de ba fde">
-                <div class="project-top"><h4>BookNest, a live reading-tracker web app<span class="match-tag">match</span></h4><span class="when">Fall 2026</span></div>
-                <p class="context">Integration with Cloud Systems graduate course · team of 3 · I was Scrum Master</p>
-                <ul class="points">
-                  <li>Ran <strong>3</strong> one-week sprints on Jira as Scrum Master, with weekly check-ins and peer-reviewed pull requests.</li>
-                  <li>Built the Google Books search service in C# and ASP.NET Core, and filled in missing book covers from Open Library by matching ISBN-13.</li>
-                  <li>Connected a partner team's web service, and published BookNest's own read-only JSON books API with an OpenAPI 3.0 description.</li>
-                  <li>Set up the GitHub Actions deployment to Azure App Service. Reading lists, ratings and reviews are stored in Azure SQL.</li>
-                </ul>
-                <ol class="flow" aria-label="How a book search works">
-                  <li>Search</li><li>Google Books</li><li>Open Library covers</li><li>Azure SQL</li><li>JSON API</li>
-                </ol>
-                <p class="project-links"><a href="https://booknests-f8fwfkgud7fgeccj.mexicocentral-01.azurewebsites.net/" target="_blank" rel="noopener" data-track="booknest-live">Open the live site<span class="sr-only"> (opens in a new tab)</span></a> · <a href="https://github.com/shankcodes/IS7024_GroupProject" target="_blank" rel="noopener" data-track="booknest-code">View the code on GitHub<span class="sr-only"> (opens in a new tab)</span></a></p>
-              </article>
-            </div>
-            <p class="aside" data-roles="ai">AI is the area I'm most excited to grow in. I'm earning a Graduate Certificate in AI in Business, my undergraduate research built CNN and audio classification models, and I set up this site's "Ask my résumé" feature on Google Gemini through a Cloudflare Worker.<span class="match-tag">match</span></p>
-            <p class="aside">On the side I'm completing Databricks courses on Spark declarative pipelines, Lakeflow Connect, Lakeflow Jobs and DevOps for data engineering.</p>
-            <p class="aside">Outside work and class, I'm a Rotarian: a member of Rotary International since June 2022. Community service gives me real-world experience beyond the office and connections with people outside tech.</p>
           </div>
         </li>
-
-        <!-- Chapter 5 -->
-        <li class="chapter chapter-next" id="ch6" aria-labelledby="ch6-h">
+        <li class="chapter job" id="job4" aria-labelledby="job4-h">
           <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
           <div class="chapter-body">
-            <p class="chapter-meta"><span class="chapter-no">Chapter 5</span> · Summer 2027 · Next</p>
-            <h3 id="ch6-h">The next chapter: data, AI and working with customers</h3>
-            <p class="lead">I'm looking for a Summer 2027 internship in data engineering, data analytics, business intelligence, technical business and systems analysis, AI, or forward deployed engineering. I'm available full time from May to August 2027, open to relocating, and I graduate in December 2027.</p>
-            <p class="next-note" data-roles="ai fde">I'm especially excited about AI, and about forward deployed engineering: sitting with a customer, understanding the problem, and shipping the integration that solves it. That is what my nearly three years at Psiog looked like, embedded in customer implementations for a US FinTech client from requirements through go-live.<span class="match-tag">match</span></p>
-            <div class="actions">
-              <a class="btn primary" href="#contact">Get in touch</a>
-              <a class="btn" href="#sql">Ask my résumé a question</a>
-            </div>
+            <h3 id="job4-h">Graduate Trainee</h3>
+            <p class="job-org">Psiog Digital</p>
+            <p class="chapter-meta">Aug 2023 – Jun 2024 · Chennai, India</p>
+            <ul class="points">
+              <li data-roles="de bi da">Trained in DBMS, data warehousing, BI and ETL, then built SQL reporting and data integration jobs.<span class="match-tag">match</span></li>
+              <li data-roles="">Shipped <b>E-Ritchie</b>, a multi-store e-commerce app (ReactJS, REST APIs, Firebase), and <b>Sweet Sixteen Alliance</b>, a flight booking system (ReactJS, C# .NET, SQL Server).<span class="match-tag">match</span></li>
+            </ul>
+          </div>
+        </li>
+        <li class="chapter job" id="job5" aria-labelledby="job5-h">
+          <div class="chapter-mark" aria-hidden="true"><span class="node"></span></div>
+          <div class="chapter-body">
+            <h3 id="job5-h">B.E., Electronics and Communication Engineering</h3>
+            <p class="job-org">Sri Sai Ram Engineering College, Chennai (Anna University)</p>
+            <p class="chapter-meta">2019 – May 2023 · Chennai, India</p>
+            <ul class="points">
+              <li data-roles="da ai">Published two peer-reviewed machine learning papers (see Highlights) and graduated as the Institution of Engineers India Best Student Awardee.<span class="match-tag">match</span></li>
+              <li data-roles="">Led the cost and finance division of Team Evega Racing (SAE eBAJA), Runner-Up in All Terrain Performance.<span class="match-tag">match</span></li>
+            </ul>
           </div>
         </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="block" id="highlights" aria-labelledby="highlights-h">
+    <div class="wrap">
+      <div class="journey-head">
+        <h2 id="highlights-h">Highlights</h2>
+        <p>Awards, publications and projects, apart from day-to-day work.</p>
+      </div>
+      <h3 class="hl-h">Awards &amp; competitions</h3>
+      <div class="hl-grid awards">
+        <article class="mini-card has-thumb"><picture class="thumb"><source srcset="img/erpsim-badge.webp" type="image/webp"><img src="img/erpsim-badge.png" width="800" height="496" loading="lazy" alt="ERPsim Challenge 2026 Year-End Cup WEST badge with a gold first-place medal"></picture>
+          <div><span class="issuer">ERPsim Lab, HEC Montréal · Dec 2026</span><h4>1st of 12 teams, ERPsim Year-End Cup WEST</h4><p>International SAP simulation, team of five; I owned product pricing. <a href="docs/ERPsim_Year_End_Cup_2026_Certificate.pdf" target="_blank" rel="noopener" data-track="erpsim-certificate">Certificate<span class="sr-only"> (PDF, opens in a new tab)</span></a></p></div></article>
+        <article class="mini-card has-thumb"><picture class="thumb"><source srcset="img/award.webp" type="image/webp"><img src="img/award.jpg" width="1200" height="800" loading="lazy" alt="Sashaank on stage at Psiog Digital's annual awards, holding a trophy beside the presenter."></picture>
+          <div><span class="issuer">Psiog Digital · FY 2024–25</span><h4>Workplace Energizer Award</h4><p>Presented at Psiog Digital's annual awards.</p></div></article>
+        <article class="mini-card"><span class="issuer">Institution of Engineers India · 2023</span><h4>Best Student Awardee</h4><p>On graduating in Electronics and Communication Engineering.</p></article>
+        <article class="mini-card"><span class="issuer">SAE eBAJA · 2022</span><h4>Runner-Up, All Terrain Performance</h4><p>Team Evega Racing; I led the cost and finance division.</p></article>
+      </div>
+      <h3 class="hl-h">Publications</h3>
+      <ul class="pub-list">
+        <li data-roles="da ai"><span class="when">Apr 2023</span><div><b>Skin Lesion Classification for Melanoma using ABCD Method</b> · Springer CCIS<br><span class="pub-figs"><strong>85.33%</strong> accuracy · <strong>+10%</strong> detection · <strong>−8%</strong> false negatives</span> · <a href="https://doi.org/10.1007/978-3-031-75957-4_27" target="_blank" rel="noopener">DOI<span class="sr-only"> (opens in a new tab)</span></a><span class="match-tag">match</span></div></li>
+        <li data-roles="da ai"><span class="when">Jan 2022</span><div><b>Temporal and Spectral Feature Based Gender Recognition from Audio Signals</b> · IEEE Xplore<br><span class="pub-figs"><strong>87%</strong> accuracy · <strong>−30%</strong> classification error</span> · <a href="https://doi.org/10.1109/IC3IOT53935.2022.9767929" target="_blank" rel="noopener">DOI<span class="sr-only"> (opens in a new tab)</span></a><span class="match-tag">match</span></div></li>
+      </ul>
+      <h3 class="hl-h">Projects</h3>
+      <div class="hl-grid">
+        <article class="project" data-roles="de ba fde">
+          <div class="project-top"><h4><a href="https://booknests-f8fwfkgud7fgeccj.mexicocentral-01.azurewebsites.net/" target="_blank" rel="noopener" data-track="booknest-live">BookNest</a><span class="match-tag">match</span></h4><span class="when">Fall 2026</span></div>
+          <p class="context">Live reading-tracker web app · team of 3 · Scrum Master</p>
+          <ul class="points">
+            <li>Built the Google Books search service and a JSON books API (C#, ASP.NET Core, OpenAPI 3.0).</li>
+            <li>Deployed to Azure App Service with GitHub Actions. <a href="https://github.com/shankcodes/IS7024_GroupProject" target="_blank" rel="noopener" data-track="booknest-github">Code</a></li>
+          </ul>
+        </article>
+        <article class="project" data-roles="ba de">
+          <div class="project-top"><h4>Automated Parking Finder<span class="match-tag">match</span></h4><span class="when">Oct 2026</span></div>
+          <p class="context">Systems Analysis &amp; Design · team of 4</p>
+          <ul class="points">
+            <li>Automated parking search in n8n with OpenStreetMap and Gmail, emailing the top 3 lots.</li>
+            <li>Modeled it in UML (5 actors, 10 classes) and a 5-lane BPMN process.</li>
+          </ul>
+        </article>
+        <article class="project" data-roles="ai fde">
+          <div class="project-top"><h4>Ask-my-résumé AI assistant<span class="match-tag">match</span></h4><span class="when">Dec 2026</span></div>
+          <p class="context">Personal project · this website</p>
+          <ul class="points">
+            <li>Answers questions about my résumé with Google Gemini via a Cloudflare Worker, grounded only in résumé facts.</li>
+            <li>Falls back to an in-browser SQLite database (sql.js). <a href="#sql">Try it below</a></li>
+          </ul>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -981,7 +934,6 @@ details.more .pubs { margin-top: 12px; }
           <summary>Affiliations</summary>
           <ul class="cert-list aff-list">
             <li><div class="aff"><img class="aff-logo" src="img/rotary-logo.jpg" alt="" width="40" height="40" loading="lazy" onerror="this.remove()"><div><span class="issuer">Rotary International</span>Member</div></div><span class="when">Since June 2022</span></li>
-            <li><div class="aff"><div><span class="issuer">Team Evega Racing (SAE eBAJA)</span>Crew Member, Electric Powertrain · led the cost and finance division · team Runner-Up in All Terrain Performance</div></div><span class="when">2021 – 2022</span></li>
           </ul>
         </details>
       </div>
@@ -1112,7 +1064,7 @@ details.more .pubs { margin-top: 12px; }
   }
 
   /* ---------- Your visit ---------- */
-  var SECTIONS = [["ch1", "Ch 1 · Foundations"], ["ch3", "Ch 2 · Moving data"], ["ch4", "Ch 3 · Leading"], ["ch5", "Ch 4 · Cincinnati"], ["ch6", "Ch 5 · Next"], ["sql", "Ask my résumé"], ["leader", "Free guide"], ["skills", "Skills"], ["contact", "Contact"]];
+  var SECTIONS = [["job1", "UC graduate student"], ["job2", "Senior Software Engineer"], ["job3", "Software Engineer"], ["job4", "Graduate Trainee"], ["job5", "Undergrad"], ["highlights", "Highlights"], ["sql", "Ask my résumé"], ["leader", "Free guide"], ["skills", "Skills"], ["contact", "Contact"]];
   var seen = {}, actions = 0, start = Date.now(), hiddenFor = 0, hiddenAt = null;
   var seenList = document.getElementById("v-seen");
   if (seenList) SECTIONS.forEach(function (s) { var li = document.createElement("li"); li.id = "seen-" + s[0]; li.textContent = s[1]; seenList.appendChild(li); });
@@ -1139,9 +1091,9 @@ details.more .pubs { margin-top: 12px; }
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         var id = en.target.id;
-        var navId = /^ch\d$/.test(id) ? "journey" : id;
+        var navId = /^job\d$/.test(id) ? "experience" : id;
         Object.keys(navLinks).forEach(function (k) { if (k === navId) navLinks[k].setAttribute("aria-current", "true"); else navLinks[k].removeAttribute("aria-current"); });
-        if (/^ch\d$/.test(id)) {
+        if (/^job\d$/.test(id)) {
           en.target.classList.add("reached");
           Array.prototype.forEach.call(document.querySelectorAll(".chapter-index a"), function (a) { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "step"); else a.removeAttribute("aria-current"); });
         }
@@ -1159,7 +1111,7 @@ details.more .pubs { margin-top: 12px; }
   }
 
   /* Journey progress bar */
-  var jEl = document.getElementById("journey"), jBar = document.getElementById("journey-bar"), ticking = false;
+  var jEl = document.getElementById("experience"), jBar = document.getElementById("journey-bar"), ticking = false;
   function progress() {
     ticking = false;
     var r = jEl.getBoundingClientRect(), h = r.height - window.innerHeight * 0.5;
@@ -1208,7 +1160,7 @@ details.more .pubs { margin-top: 12px; }
   /* ---------- Motion: scroll reveals and count-up numbers ---------- */
   (function () {
     if (!document.documentElement.classList.contains("anim") || !("IntersectionObserver" in window)) return;
-    var targets = document.querySelectorAll(".journey-head, .chapter-body > *, .section-head, .section-body, .contact .wrap > *");
+    var targets = document.querySelectorAll(".journey-head, .chapter-body, .hl-grid > *, .pub-list, .hl-h, .section-head, .section-body, .contact .wrap > *");
     var rio = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); rio.unobserve(en.target); } });
     }, { rootMargin: "0px 0px -8% 0px" });
@@ -1224,7 +1176,7 @@ details.more .pubs { margin-top: 12px; }
         el.textContent = Math.round(end * e) + suffix; if (k < 1) requestAnimationFrame(step); }
       el.textContent = "0" + suffix; requestAnimationFrame(step);
     }
-    var nums = document.querySelectorAll(".stage-num");
+    var nums = document.querySelectorAll(".hero-stats b");
     var nio = new IntersectionObserver(function (entries) {
       if (entries.some(function (en) { return en.isIntersecting; })) { Array.prototype.forEach.call(nums, countUp); nio.disconnect(); }
     }, { threshold: 0.6 });
