@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sashaank Suresh · Data Engineering, Analytics &amp; BI</title>
-<meta name="description" content="Sashaank Suresh is an M.S. Information Systems student at the University of Cincinnati with nearly 3 years of data integration experience, looking for Summer 2027 internships in data engineering, data analytics, BI, technical business or systems analysis, AI and forward deployed engineering.">
+<meta name="description" content="Sashaank Suresh is an M.S. Information Systems student at the University of Cincinnati with nearly 3 years of data integration experience, looking for Summer 2027 internships in data engineering, plus analytics/BI and systems analysis roles, with a growing interest in AI and forward deployed engineering.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f7fb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0a1220" media="(prefers-color-scheme: dark)">
@@ -372,7 +372,7 @@ footer .wrap { display: grid; gap: 4px; }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.35); } 100% { transform: scale(1); } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, #1f9d55 55%, transparent); } 60% { box-shadow: 0 0 0 7px transparent; } }
-.anim .hero .kicker, .anim .hero h1, .anim .hero .headline, .anim .hero .summary, .anim .hero .hero-stats, .anim .hero .looking, .anim .hero .actions, .anim .hero .portrait { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
+.anim .hero .kicker, .anim .hero h1, .anim .hero .tagline, .anim .hero .headline, .anim .hero .summary, .anim .hero .hero-stats, .anim .hero .looking, .anim .hero .actions, .anim .hero .portrait { animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
 .anim .hero h1 { animation-delay: 0.08s; }
 .anim .hero .headline { animation-delay: 0.16s; }
 .anim .hero .summary { animation-delay: 0.24s; }
@@ -393,7 +393,9 @@ footer .wrap { display: grid; gap: 4px; }
 .btn:active, .chip:active { transform: translateY(0); box-shadow: none; }
 .stage:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
 .stage-panel > * { animation: rise 0.35s ease both; }
-.headline { margin-top: 10px; font-size: var(--step-1); font-weight: 600; color: var(--ink); max-width: 40em; line-height: 1.4; }
+.tagline { margin: 6px 0 0; font-size: var(--step-2, 1.5rem); font-weight: 500; letter-spacing: -0.01em; color: var(--accent); line-height: 1.25; }
+.anim .hero .tagline { animation-delay: 0.12s; }
+.headline { margin-top: 14px; font-size: var(--step-1); font-weight: 600; color: var(--ink); max-width: 40em; line-height: 1.4; }
 .summary { margin-top: 14px; font-size: var(--step-0); max-width: 44em; color: var(--ink); }
 .hero-stats { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; max-width: 44em; }
 .hero-stats li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; }
@@ -608,7 +610,8 @@ details.more .pubs { margin-top: 12px; }
     <div>
       <p class="kicker">M.S. Information Systems · University of Cincinnati</p>
       <h1>Sashaank Suresh</h1>
-      <p class="headline">Data engineering, analytics &amp; AI · Nearly 3 years building data pipelines, integrations and reporting for a US FinTech client</p>
+      <p class="tagline">I turn messy data into systems people trust.</p>
+      <p class="headline">Data engineering &amp; integration · Nearly 3 years building pipelines and integrations for a US FinTech client</p>
       <p class="summary">M.S. Information Systems student at the University of Cincinnati with nearly 3 years building data integrations for a US FinTech client. Strongest in ETL/ELT pipelines, SQL and data quality, and in turning business requirements into working solutions with customers. I bring hands-on delivery experience, a team-lead mindset, and a growing focus on AI.</p>
       <ul class="hero-stats" aria-label="Results at Psiog Digital">
         <li><b>7</b><span>enterprise data migrations</span></li>
@@ -616,7 +619,7 @@ details.more .pubs { margin-top: 12px; }
         <li><b>15%</b><span>higher data accuracy</span></li>
         <li><b>55%</b><span>shorter delivery timelines</span></li>
       </ul>
-      <p class="looking"><b>Looking for:</b> Summer 2027 internships in data engineering, data analytics, BI, technical business or systems analysis, AI, and forward deployed engineering. Available May–August 2027, open to relocating.</p>
+      <p class="looking"><b>Looking for:</b> Summer 2027 internships in data engineering, plus analytics/BI and systems analysis roles. Growing interest in AI and forward deployed engineering. Available May–August 2027, open to relocating.</p>
       <div class="actions">
         <a class="btn primary" href="resume.pdf" target="_blank" rel="noopener" data-track="resume-open">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
@@ -651,11 +654,9 @@ details.more .pubs { margin-top: 12px; }
         <div class="lens" role="group" aria-labelledby="lens-label">
           <span class="lens-label" id="lens-label">Hiring for:</span>
           <button class="chip" type="button" aria-pressed="false" data-role="de">Data Engineering</button>
-          <button class="chip" type="button" aria-pressed="false" data-role="da">Data Analytics</button>
-          <button class="chip" type="button" aria-pressed="false" data-role="bi">Business Intelligence</button>
-          <button class="chip" type="button" aria-pressed="false" data-role="ba">Technical Business / Systems Analysis</button>
-          <button class="chip" type="button" aria-pressed="false" data-role="ai">AI &amp; Machine Learning</button>
-          <button class="chip" type="button" aria-pressed="false" data-role="fde">Forward Deployed Engineering</button>
+          <button class="chip" type="button" aria-pressed="false" data-role="da">Analytics &amp; BI</button>
+          <button class="chip" type="button" aria-pressed="false" data-role="ba">Business / Systems Analysis</button>
+          <button class="chip" type="button" aria-pressed="false" data-role="ai">AI &amp; Forward Deployed</button>
           <p class="lens-status" id="lens-status" aria-live="polite">Pick a role to highlight what matters most for it.</p>
         </div>
       </div>
@@ -668,7 +669,7 @@ details.more .pubs { margin-top: 12px; }
             <p class="chapter-meta">Aug 2026 – present · Cincinnati, OH · M.S. Information Systems, expected Dec 2027</p>
             <ul class="points">
               <li data-roles="ai">Earning a Graduate Certificate in AI in Business alongside coursework in cloud integration, systems analysis and ERP.<span class="match-tag">match</span></li>
-              <li data-roles="da bi">Teach Excel, Access, Word and Python labs to <strong>50+</strong> business students each semester.<span class="match-tag">match</span></li>
+              <li data-roles="da">Teach Excel, Access, Word and Python labs to <strong>50+</strong> business students each semester.<span class="match-tag">match</span></li>
               <li data-roles="ba">Help students fix spreadsheet, database query and Python problems, and plan lessons with faculty.<span class="match-tag">match</span></li>
             </ul>
           </div>
@@ -681,10 +682,10 @@ details.more .pubs { margin-top: 12px; }
             <p class="chapter-meta">Jun 2025 – Jun 2026 · Chennai, India</p>
             <ul class="points">
               <li data-roles="de ai">Increased data ingestion by <strong>75%</strong> and reduced implementation complexity by <strong>40%</strong> by designing ETL/ELT pipelines for financial data.<span class="match-tag">match</span></li>
-              <li data-roles="ba da de fde">Improved data accuracy by <strong>15%</strong> and cut rework by <strong>20%</strong> by turning stakeholder requirements into source-to-target mappings and SQL checks.<span class="match-tag">match</span></li>
-              <li data-roles="de ba fde">Cut delivery timelines by <strong>55%</strong> by leading a pod of integration developers and standardizing development and code review practices.<span class="match-tag">match</span></li>
+              <li data-roles="ba da de ai">Improved data accuracy by <strong>15%</strong> and cut rework by <strong>20%</strong> by turning stakeholder requirements into source-to-target mappings and SQL checks.<span class="match-tag">match</span></li>
+              <li data-roles="de ba ai">Cut delivery timelines by <strong>55%</strong> by leading a pod of integration developers and standardizing development and code review practices.<span class="match-tag">match</span></li>
             </ul>
-            <figure class="testimonial quote-short" data-roles="fde" aria-labelledby="quote-cap">
+            <figure class="testimonial quote-short" data-roles="ai" aria-labelledby="quote-cap">
               <blockquote><p>“Working over 20+ hours straight to resolve such a critical issue is no small feat, and your commitment quite literally kept our go-live on track.”</p></blockquote>
               <figcaption id="quote-cap"><b>Project Manager, PMP</b> · FinTech client engagement · June 2025<span class="quote-note">Excerpt from an email. Client and customer names removed for confidentiality.</span></figcaption>
             </figure>
@@ -697,8 +698,8 @@ details.more .pubs { margin-top: 12px; }
             <p class="job-org">Psiog Digital · integration team for a US-based FinTech client</p>
             <p class="chapter-meta">Jun 2024 – May 2025 · Chennai, India</p>
             <ul class="points">
-              <li data-roles="de fde">Delivered <strong>7</strong> enterprise data migrations from legacy systems to SaaS platforms with ETL workflows and data quality checks.<span class="match-tag">match</span></li>
-              <li data-roles="ba de fde">Raised application reliability from <strong>30% to 55%</strong> by turning business requirements into platform configurations, and earned the Boomi Professional Integration Developer certification.<span class="match-tag">match</span></li>
+              <li data-roles="de ai">Delivered <strong>7</strong> enterprise data migrations from legacy systems to SaaS platforms with ETL workflows and data quality checks.<span class="match-tag">match</span></li>
+              <li data-roles="ba de ai">Raised application reliability from <strong>30% to 55%</strong> by turning business requirements into platform configurations, and earned the Boomi Professional Integration Developer certification.<span class="match-tag">match</span></li>
             </ul>
           </div>
         </li>
@@ -709,7 +710,7 @@ details.more .pubs { margin-top: 12px; }
             <p class="job-org">Psiog Digital</p>
             <p class="chapter-meta">Aug 2023 – Jun 2024 · Chennai, India</p>
             <ul class="points">
-              <li data-roles="de bi da">Trained in DBMS, data warehousing, BI and ETL, then built SQL reporting and data integration jobs.<span class="match-tag">match</span></li>
+              <li data-roles="de da">Trained in DBMS, data warehousing, BI and ETL, then built SQL reporting and data integration jobs.<span class="match-tag">match</span></li>
               <li data-roles="">Shipped <b>E-Ritchie</b>, a multi-store e-commerce app (ReactJS, REST APIs, Firebase), and <b>Sweet Sixteen Alliance</b>, a flight booking system (ReactJS, C# .NET, SQL Server).<span class="match-tag">match</span></li>
             </ul>
           </div>
@@ -752,7 +753,7 @@ details.more .pubs { margin-top: 12px; }
       </ul>
       <h3 class="hl-h">Projects</h3>
       <div class="hl-grid">
-        <article class="project" data-roles="de ba fde">
+        <article class="project" data-roles="de ba ai">
           <div class="project-top"><h4><a href="https://booknests-f8fwfkgud7fgeccj.mexicocentral-01.azurewebsites.net/" target="_blank" rel="noopener" data-track="booknest-live">BookNest</a><span class="match-tag">match</span></h4><span class="when">Fall 2026</span></div>
           <p class="context">Live reading-tracker web app · team of 3 · Scrum Master</p>
           <ul class="points">
@@ -768,7 +769,7 @@ details.more .pubs { margin-top: 12px; }
             <li>Modeled it in UML (5 actors, 10 classes) and a 5-lane BPMN process.</li>
           </ul>
         </article>
-        <article class="project" data-roles="ai fde">
+        <article class="project" data-roles="ai">
           <div class="project-top"><h4>Ask-my-résumé AI assistant<span class="match-tag">match</span></h4><span class="when">Dec 2026</span></div>
           <p class="context">Personal project · this website</p>
           <ul class="points">
@@ -911,9 +912,9 @@ details.more .pubs { margin-top: 12px; }
       <div class="section-body">
         <dl class="skills">
           <div class="skill-row" data-roles="de"><dt>Data engineering<span class="match-tag">match</span></dt><dd>Python, SQL (advanced), T-SQL, ETL/ELT, data pipelines, source-to-target mapping, data modeling, data validation and quality, data migration, Azure Data Factory, SSIS</dd></div>
-          <div class="skill-row" data-roles="de da bi"><dt>Databases &amp; cloud<span class="match-tag">match</span></dt><dd>SQL Server, MySQL, Oracle Autonomous Database, Microsoft Azure, Azure App Service, Oracle Cloud Infrastructure (OCI)</dd></div>
-          <div class="skill-row" data-roles="da bi ai"><dt>Analytics, BI &amp; ML<span class="match-tag">match</span></dt><dd>Power BI, SSRS, Excel, Pandas, NumPy, data visualization, exploratory data analysis, TensorFlow, Scikit-learn, feature engineering</dd></div>
-          <div class="skill-row" data-roles="ba fde"><dt>Integration, analysis &amp; delivery<span class="match-tag">match</span></dt><dd>Boomi, REST APIs, OpenAPI, C#, .NET Core, ReactJS, requirements gathering, UML, BPMN, n8n, Git, GitHub Actions, Azure DevOps, Jira, Confluence</dd></div>
+          <div class="skill-row" data-roles="de da"><dt>Databases &amp; cloud<span class="match-tag">match</span></dt><dd>SQL Server, MySQL, Oracle Autonomous Database, Microsoft Azure, Azure App Service, Oracle Cloud Infrastructure (OCI)</dd></div>
+          <div class="skill-row" data-roles="da ai"><dt>Analytics, BI &amp; ML<span class="match-tag">match</span></dt><dd>Power BI, SSRS, Excel, Pandas, NumPy, data visualization, exploratory data analysis, TensorFlow, Scikit-learn, feature engineering</dd></div>
+          <div class="skill-row" data-roles="ba ai"><dt>Integration, analysis &amp; delivery<span class="match-tag">match</span></dt><dd>Boomi, REST APIs, OpenAPI, C#, .NET Core, ReactJS, requirements gathering, UML, BPMN, n8n, Git, GitHub Actions, Azure DevOps, Jira, Confluence</dd></div>
           <div class="skill-row" data-roles="de ai"><dt>Currently learning<span class="match-tag">match</span></dt><dd>Databricks, PySpark, Lakeflow, DevOps and CI/CD for data pipelines</dd></div>
         </dl>
         <p class="cert-note">Languages: English (full professional), Tamil (native), Hindi (limited working).</p>
@@ -1184,7 +1185,7 @@ details.more .pubs { margin-top: 12px; }
   })();
 
   /* ---------- Role lens ---------- */
-  var ROLE_NAMES = { de: "Data Engineering", da: "Data Analytics", bi: "Business Intelligence", ba: "Technical Business / Systems Analysis", ai: "AI & Machine Learning", fde: "Forward Deployed Engineering" };
+  var ROLE_NAMES = { de: "Data Engineering", da: "Analytics & BI", ba: "Business / Systems Analysis", ai: "AI & Forward Deployed" };
   var chips = Array.prototype.slice.call(document.querySelectorAll(".lens .chip"));
   var lensStatus = document.getElementById("lens-status");
   chips.forEach(function (c) {
